@@ -6,16 +6,26 @@ import '../store.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
-class ClientsScreen extends StatelessWidget {
+class ClientsScreen extends StatefulWidget {
   const ClientsScreen({super.key, required this.state});
   final AppState state;
+  @override
+  State<ClientsScreen> createState() => _ClientsScreenState();
+}
+
+class _ClientsScreenState extends State<ClientsScreen> {
+  String _query = '';
+  AppState get state => widget.state;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.clients,
-          style: const TextStyle(fontWeight: FontWeight.w600))),
+      appBar: AppBar(
+        title: Text(l10n.clients,
+            style: const TextStyle(fontWeight: FontWeight.w600)),
+        actions: [SyncBadgeButton(state: state)],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _newClient(context),
         backgroundColor: OrvikColors.action,
@@ -24,14 +34,48 @@ class ClientsScreen extends StatelessWidget {
         icon: const Icon(Icons.add),
         label: Text(l10n.newClient),
       ),
-      body: state.clients.isEmpty
-          ? EmptyState(icon: Icons.storefront_outlined, message: l10n.emptyClients)
-          : ListView.separated(
-              padding: const EdgeInsets.fromLTRB(18, 16, 18, 90),
-              itemCount: state.clients.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 10),
-              itemBuilder: (context, i) {
-                final client = state.clients[i];
+      body: Column(children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 4),
+          child: TextField(
+            onChanged: (value) => setState(() => _query = value),
+            decoration: InputDecoration(
+              hintText: l10n.searchClients,
+              prefixIcon: const Icon(Icons.search_outlined, size: 18),
+              filled: true,
+              fillColor: OrvikColors.surface,
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+              enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(6),
+                  borderSide:
+                      const BorderSide(color: OrvikColors.lineStrong)),
+              focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(6),
+                  borderSide: const BorderSide(
+                      color: OrvikColors.action, width: 1.5)),
+            ),
+          ),
+        ),
+        Expanded(
+          child: _filtered.isEmpty
+              ? EmptyState(
+                  icon: Icons.storefront_outlined,
+                  message: _query.isEmpty
+                      ? l10n.emptyClients
+                      : l10n.noResults,
+                  action: _query.isEmpty
+                      ? OrvikButton(
+                          label: l10n.newClient, icon: Icons.add,
+                          onPressed: () => _newClient(context))
+                      : null,
+                )
+              : ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(18, 12, 18, 90),
+                  itemCount: _filtered.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 10),
+                  itemBuilder: (context, i) {
+                    final client = _filtered[i];
                 return Material(
                   color: OrvikColors.surface,
                   borderRadius: BorderRadius.circular(6),
@@ -67,8 +111,21 @@ class ClientsScreen extends StatelessWidget {
                   ),
                 );
               },
-            ),
+              ),
+        ),
+      ]),
     );
+  }
+
+  List<Client> get _filtered {
+    final q = _query.trim().toLowerCase();
+    if (q.isEmpty) return state.clients;
+    return state.clients
+        .where((c) =>
+            c.name.toLowerCase().contains(q) ||
+            c.address.toLowerCase().contains(q) ||
+            c.phone.toLowerCase().contains(q))
+        .toList();
   }
 
   Future<void> _newClient(BuildContext context) async {
@@ -203,7 +260,7 @@ class _ClientDetailScreenState extends State<ClientDetailScreen> {
         )),
         if (_equipments.isEmpty)
           EmptyState(icon: Icons.precision_manufacturing_outlined,
-              message: l10n.emptyStock),
+              message: l10n.emptyEquipments),
         ..._equipments.map((equipment) => Container(
               margin: const EdgeInsets.fromLTRB(18, 0, 18, 10),
               padding: const EdgeInsets.all(14),

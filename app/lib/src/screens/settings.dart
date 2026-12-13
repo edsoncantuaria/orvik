@@ -15,8 +15,11 @@ class SettingsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final company = state.company;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.settings,
-          style: const TextStyle(fontWeight: FontWeight.w600))),
+      appBar: AppBar(
+        title: Text(l10n.settings,
+            style: const TextStyle(fontWeight: FontWeight.w600)),
+        actions: [SyncBadgeButton(state: state)],
+      ),
       body: ListView(padding: const EdgeInsets.only(bottom: 36), children: [
         SectionTitle(l10n.company),
         Container(

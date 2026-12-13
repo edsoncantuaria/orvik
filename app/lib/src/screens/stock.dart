@@ -1,20 +1,32 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../models.dart';
 import '../store.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
-class StockScreen extends StatelessWidget {
+class StockScreen extends StatefulWidget {
   const StockScreen({super.key, required this.state});
   final AppState state;
+  @override
+  State<StockScreen> createState() => _StockScreenState();
+}
+
+class _StockScreenState extends State<StockScreen> {
+  String _query = '';
+  bool _lowOnly = false;
+  AppState get state => widget.state;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.stock,
-          style: const TextStyle(fontWeight: FontWeight.w600))),
+      appBar: AppBar(
+        title: Text(l10n.stock,
+            style: const TextStyle(fontWeight: FontWeight.w600)),
+        actions: [SyncBadgeButton(state: state)],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _newPart(context),
         backgroundColor: OrvikColors.action,
@@ -23,14 +35,58 @@ class StockScreen extends StatelessWidget {
         icon: const Icon(Icons.add),
         label: Text(l10n.newPart),
       ),
-      body: state.parts.isEmpty
-          ? EmptyState(icon: Icons.inventory_2_outlined, message: l10n.emptyStock)
-          : ListView.separated(
-              padding: const EdgeInsets.fromLTRB(18, 16, 18, 90),
-              itemCount: state.parts.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 10),
-              itemBuilder: (context, i) {
-                final part = state.parts[i];
+      body: Column(children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 4),
+          child: TextField(
+            onChanged: (value) => setState(() => _query = value),
+            decoration: InputDecoration(
+              hintText: l10n.searchParts,
+              prefixIcon: const Icon(Icons.search_outlined, size: 18),
+              filled: true,
+              fillColor: OrvikColors.surface,
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+              enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(6),
+                  borderSide:
+                      const BorderSide(color: OrvikColors.lineStrong)),
+              focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(6),
+                  borderSide: const BorderSide(
+                      color: OrvikColors.action, width: 1.5)),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(18, 10, 18, 4),
+          child: Row(children: [
+            FilterChip(
+              label: Text(l10n.lowStock),
+              selected: _lowOnly,
+              onSelected: (value) => setState(() => _lowOnly = value),
+            ),
+          ]),
+        ),
+        Expanded(
+          child: _filtered.isEmpty
+              ? EmptyState(
+                  icon: Icons.inventory_2_outlined,
+                  message: _query.isEmpty && !_lowOnly
+                      ? l10n.emptyStock
+                      : l10n.noResults,
+                  action: _query.isEmpty && !_lowOnly
+                      ? OrvikButton(
+                          label: l10n.newPart, icon: Icons.add,
+                          onPressed: () => _newPart(context))
+                      : null,
+                )
+              : ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(18, 12, 18, 90),
+                  itemCount: _filtered.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 10),
+                  itemBuilder: (context, i) {
+                    final part = _filtered[i];
                 return Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
@@ -98,8 +154,21 @@ class StockScreen extends StatelessWidget {
                   ]),
                 );
               },
-            ),
+              ),
+        ),
+      ]),
     );
+  }
+
+  List<Part> get _filtered {
+    final q = _query.trim().toLowerCase();
+    return state.parts
+        .where((p) =>
+            (!_lowOnly || p.low) &&
+            (q.isEmpty ||
+                p.name.toLowerCase().contains(q) ||
+                p.sku.toLowerCase().contains(q)))
+        .toList();
   }
 
   Future<void> _newPart(BuildContext context) async {

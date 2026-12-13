@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../l10n/app_localizations.dart';
+import 'store.dart';
 import 'theme.dart';
 
 /// Own components in the Orvik identity: no native-looking controls.
@@ -293,6 +294,30 @@ void showToast(BuildContext context, String message, {bool error = false}) {
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
     margin: const EdgeInsets.all(16),
   ));
+}
+
+/// One sync badge for every AppBar: pending offline work, tap to sync.
+/// Replaces the rail-footer copy (same info in two places).
+class SyncBadgeButton extends StatelessWidget {
+  const SyncBadgeButton({super.key, required this.state});
+  final AppState state;
+
+  @override
+  Widget build(BuildContext context) {
+    if (state.pendingCount == 0) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context);
+    return IconButton(
+      tooltip: l10n.syncNow,
+      icon: Badge(
+        label: Text('${state.pendingCount}'),
+        child: const Icon(Icons.sync_outlined),
+      ),
+      onPressed: () async {
+        await state.syncNow();
+        if (context.mounted) showToast(context, l10n.syncedOk);
+      },
+    );
+  }
 }
 
 Future<bool> showConfirm(BuildContext context,
