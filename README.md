@@ -6,6 +6,10 @@ after, uses parts from stock, collects the client signature and charges —
 offline first, syncing when the signal returns, with conflicts shown
 instead of silently overwritten.
 
+Visual identity: deep-olive field with the day route as the page —
+numbered stops on a dashed road, light stamped job sheets, lime
+contained to the action, Barlow self-hosted.
+
 ![Landing](capturas/landing-1440.png)
 ![Day route](capturas/rota-1440.png)
 ![Job sheet](capturas/os-390.png)

@@ -2,9 +2,12 @@
 
 Ordens de serviço de campo que funcionam sem sinal. O técnico vê a rota
 do dia, abre cada ficha, marca o checklist, fotografa antes e depois, usa
-peças do estoque, colhe a assinatura do cliente e cobra — offline
-primeiro, sincronizando quando o sinal volta, com conflito visível em vez
-de sobrescrita silenciosa.
+peças do estoque, colhe a assinatura do cliente e cobra — offline primeiro, sincronizando quando o sinal volta, com conflito visível em vez de
+sobrescrita silenciosa.
+
+Identidade visual: campo oliva profundo com a rota do dia como página —
+paradas numeradas numa estrada tracejada, fichas claras carimbadas e
+lima contido na ação, Barlow auto-hospedada.
 
 ![Landing](capturas/landing-1440.png)
 ![Rota do dia](capturas/rota-1440.png)

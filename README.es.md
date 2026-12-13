@@ -6,6 +6,10 @@ antes y después, usa piezas del inventario, recoge la firma del cliente y
 cobra — sin conexión primero, sincronizando cuando vuelve la señal, con
 el conflicto visible en vez de una sobrescritura silenciosa.
 
+Identidad visual: campo oliva profundo con la ruta del día como página —
+paradas numeradas en un camino punteado, fichas claras selladas y lima
+contenido en la acción, Barlow autoalojada.
+
 ![Landing](capturas/landing-1440.png)
 ![Ruta del día](capturas/rota-1440.png)
 ![Ficha de la orden](capturas/os-390.png)
