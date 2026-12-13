@@ -50,7 +50,8 @@ void main() {
     await tester.pumpWidget(OrvikApp(state: state));
     await tester.pumpAndSettle();
     expect(find.text('Orvik'), findsOneWidget);
-    expect(find.text('Começar agora'), findsOneWidget);
+    // Primary CTA repeats on the closing band; at least one must exist.
+    expect(find.text('Montar a rota do dia'), findsWidgets);
     expect(find.text('Rota de hoje'), findsOneWidget);
     expect(find.text('Padaria Trigo Real'), findsOneWidget);
   });
@@ -64,7 +65,9 @@ void main() {
       home: const Scaffold(body: StatusStamp(status: 'concluida')),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('Done'), findsOneWidget);
+    // The stamp carries the uppercase word with tracking (identity rule),
+    // so the label reads DONE, never color alone.
+    expect(find.text('DONE'), findsOneWidget);
     expect(find.byType(Container), findsWidgets);
   });
 

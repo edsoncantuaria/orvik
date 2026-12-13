@@ -623,6 +623,112 @@ class _StopSheet extends StatelessWidget {
       (Icons.build_outlined, l10n.demoPartsTag),
       (Icons.payments_outlined, l10n.demoChargeTag),
     ];
+    // Stacked header on narrow sheets (mobile 390): the stamp settles
+    // under the title; wide sheets keep it on the corner. Screen width
+    // instead of LayoutBuilder: the sheet lives inside an IntrinsicHeight,
+    // which does not support intrinsic dimensions.
+    final narrow = MediaQuery.sizeOf(context).width < 480;
+    final header = narrow
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    time,
+                    style: tabular.copyWith(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: OrvikColors.action,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  const Icon(
+                    Icons.place_outlined,
+                    size: 14,
+                    color: OrvikColors.inkSoft,
+                  ),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: Text(
+                      place,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: OrvikColors.inkSoft,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                service,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: OrvikColors.ink,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Align(
+                alignment: Alignment.centerRight,
+                child: StatusStamp(status: status),
+              ),
+            ],
+          )
+        : Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          time,
+                          style: tabular.copyWith(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: OrvikColors.action,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        const Icon(
+                          Icons.place_outlined,
+                          size: 14,
+                          color: OrvikColors.inkSoft,
+                        ),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(
+                            place,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: OrvikColors.inkSoft,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      service,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: OrvikColors.ink,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              StatusStamp(status: status),
+            ],
+          );
     return Material(
       color: OrvikColors.surface,
       borderRadius: BorderRadius.circular(8),
@@ -635,58 +741,7 @@ class _StopSheet extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Text(
-                            time,
-                            style: tabular.copyWith(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: OrvikColors.action,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          const Icon(
-                            Icons.place_outlined,
-                            size: 14,
-                            color: OrvikColors.inkSoft,
-                          ),
-                          const SizedBox(width: 4),
-                          Flexible(
-                            child: Text(
-                              place,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 13,
-                                color: OrvikColors.inkSoft,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        service,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          color: OrvikColors.ink,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 10),
-                StatusStamp(status: status),
-              ],
-            ),
+            header,
             const SizedBox(height: 12),
             ...checks.map(
               (check) => Padding(
@@ -733,12 +788,17 @@ class _StopSheet extends StatelessWidget {
                         children: [
                           Icon(tag.$1, size: 14, color: OrvikColors.inkSoft),
                           const SizedBox(width: 6),
-                          Text(
-                            tag.$2,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: OrvikColors.inkSoft,
+                          Flexible(
+                            child: Text(
+                              tag.$2,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              softWrap: false,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: OrvikColors.inkSoft,
+                              ),
                             ),
                           ),
                         ],
@@ -777,6 +837,38 @@ class _OfflineStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final label = Row(
+      children: [
+        Icon(
+          offline ? Icons.cloud_off_outlined : Icons.sync_outlined,
+          size: 16,
+          color: offline ? OrvikColors.warn : OrvikColors.ok,
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            offline ? l10n.offlineProofLabel : l10n.syncedProofLabel,
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: OrvikColors.ink,
+            ),
+          ),
+        ),
+      ],
+    );
+    final toggle = TextButton(
+      onPressed: onToggle,
+      style: TextButton.styleFrom(
+        foregroundColor: OrvikColors.action,
+        minimumSize: const Size(0, 40),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+      ),
+      child: Text(
+        offline ? l10n.simulateSignal : l10n.simulateOffline,
+        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+      ),
+    );
     final child = Container(
       padding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
       decoration: BoxDecoration(
@@ -784,38 +876,16 @@ class _OfflineStrip extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
         border: Border.all(color: offline ? OrvikColors.warn : OrvikColors.ok),
       ),
-      child: Row(
-        children: [
-          Icon(
-            offline ? Icons.cloud_off_outlined : Icons.sync_outlined,
-            size: 16,
-            color: offline ? OrvikColors.warn : OrvikColors.ok,
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              offline ? l10n.offlineProofLabel : l10n.syncedProofLabel,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: OrvikColors.ink,
-              ),
-            ),
-          ),
-          TextButton(
-            onPressed: onToggle,
-            style: TextButton.styleFrom(
-              foregroundColor: OrvikColors.action,
-              minimumSize: const Size(0, 40),
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-            ),
-            child: Text(
-              offline ? l10n.simulateSignal : l10n.simulateOffline,
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
-            ),
-          ),
-        ],
-      ),
+      // Stacked on narrow screens so the action keeps a 44px target.
+      child: MediaQuery.sizeOf(context).width < 480
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                label,
+                Align(alignment: Alignment.centerLeft, child: toggle),
+              ],
+            )
+          : Row(children: [label, toggle]),
     );
     if (reduced) return child;
     return AnimatedSwitcher(
