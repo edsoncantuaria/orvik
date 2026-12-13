@@ -767,6 +767,72 @@ abstract class AppLocalizations {
   /// **'No parts yet.'**
   String get emptyStock;
 
+  /// No description provided for @emptyCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'No charges yet.'**
+  String get emptyCharges;
+
+  /// No description provided for @emptyDayOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'No jobs on this day.'**
+  String get emptyDayOrders;
+
+  /// No description provided for @emptyEquipments.
+  ///
+  /// In en, this message translates to:
+  /// **'No equipment yet.'**
+  String get emptyEquipments;
+
+  /// No description provided for @emptyQuotes.
+  ///
+  /// In en, this message translates to:
+  /// **'No quotes yet.'**
+  String get emptyQuotes;
+
+  /// No description provided for @copyPix.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Pix'**
+  String get copyPix;
+
+  /// No description provided for @moreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get moreActions;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches this search.'**
+  String get noResults;
+
+  /// No description provided for @openCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Open checkout'**
+  String get openCheckout;
+
+  /// No description provided for @pixCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Pix copied.'**
+  String get pixCopied;
+
+  /// No description provided for @searchClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get searchClients;
+
+  /// No description provided for @searchParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or SKU'**
+  String get searchParts;
+
   /// No description provided for @loading.
   ///
   /// In en, this message translates to:

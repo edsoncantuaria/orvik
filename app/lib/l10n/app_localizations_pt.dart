@@ -352,6 +352,39 @@ class AppLocalizationsPt extends AppLocalizations {
   String get emptyStock => 'Nenhuma peça ainda.';
 
   @override
+  String get emptyCharges => 'Nenhuma cobrança ainda.';
+
+  @override
+  String get emptyDayOrders => 'Nenhuma ordem neste dia.';
+
+  @override
+  String get emptyEquipments => 'Nenhum equipamento ainda.';
+
+  @override
+  String get emptyQuotes => 'Nenhum orçamento ainda.';
+
+  @override
+  String get copyPix => 'Copiar Pix';
+
+  @override
+  String get moreActions => 'Mais ações';
+
+  @override
+  String get noResults => 'Nada encontrado para esta busca.';
+
+  @override
+  String get openCheckout => 'Abrir checkout';
+
+  @override
+  String get pixCopied => 'Pix copiado.';
+
+  @override
+  String get searchClients => 'Buscar por nome';
+
+  @override
+  String get searchParts => 'Buscar por nome ou SKU';
+
+  @override
   String get loading => 'Carregando…';
 
   @override
@@ -721,6 +754,39 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get emptyStock => 'Nenhuma peça ainda.';
+
+  @override
+  String get emptyCharges => 'Nenhuma cobrança ainda.';
+
+  @override
+  String get emptyDayOrders => 'Nenhuma ordem neste dia.';
+
+  @override
+  String get emptyEquipments => 'Nenhum equipamento ainda.';
+
+  @override
+  String get emptyQuotes => 'Nenhum orçamento ainda.';
+
+  @override
+  String get copyPix => 'Copiar Pix';
+
+  @override
+  String get moreActions => 'Mais ações';
+
+  @override
+  String get noResults => 'Nada encontrado para esta busca.';
+
+  @override
+  String get openCheckout => 'Abrir checkout';
+
+  @override
+  String get pixCopied => 'Pix copiado.';
+
+  @override
+  String get searchClients => 'Buscar por nome';
+
+  @override
+  String get searchParts => 'Buscar por nome ou SKU';
 
   @override
   String get loading => 'Carregando…';

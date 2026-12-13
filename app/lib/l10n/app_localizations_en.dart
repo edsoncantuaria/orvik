@@ -351,6 +351,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyStock => 'No parts yet.';
 
   @override
+  String get emptyCharges => 'No charges yet.';
+
+  @override
+  String get emptyDayOrders => 'No jobs on this day.';
+
+  @override
+  String get emptyEquipments => 'No equipment yet.';
+
+  @override
+  String get emptyQuotes => 'No quotes yet.';
+
+  @override
+  String get copyPix => 'Copy Pix';
+
+  @override
+  String get moreActions => 'More actions';
+
+  @override
+  String get noResults => 'Nothing matches this search.';
+
+  @override
+  String get openCheckout => 'Open checkout';
+
+  @override
+  String get pixCopied => 'Pix copied.';
+
+  @override
+  String get searchClients => 'Search by name';
+
+  @override
+  String get searchParts => 'Search by name or SKU';
+
+  @override
   String get loading => 'Loading…';
 
   @override

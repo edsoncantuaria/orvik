@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 
 /// Orvik enterprise identity: white/#F7F8FA surfaces, #E3E6EA borders,
-/// Inter 13, dark-orange accent contained to action/focus/active marks.
+/// Inter 13, deep-olive accent (#1E4A14, projeto.json campo) contained
+/// to action/focus/active marks. Font stays Inter: projeto.json declares
+/// Barlow, but the app was built on Inter; changing the font is a
+/// separate decision, recorded, not done in this pass.
 /// Token names kept from the previous identity; values are the pattern.
 abstract final class OrvikColors {
   static const field = Color(0xFFFFFFFF); // sidebar/landing surface
   static const fieldDeep = Color(0xFF1F2328); // primary neutral
   static const fieldSoft = Color(0xFFEEF0F3); // hover/active surface
-  static const action = Color(0xFFB44A12); // dark orange accent
-  static const actionHover = Color(0xFF96400F);
-  static const lime = Color(0xFFB44A12); // accent (legacy name)
+  static const action = Color(0xFF1E4A14); // deep-olive accent
+  static const actionHover = Color(0xFF122E0B);
+  static const lime = Color(0xFFB9D96B); // contained lime (legacy name)
   static const cream = Color(0xFF1A1D21); // ink on light (legacy name)
   static const appBg = Color(0xFFF7F8FA);
   static const surface = Color(0xFFFFFFFF);
