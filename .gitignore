@@ -1,0 +1,15 @@
+node_modules/
+dist/
+data/
+*.db
+*.db-journal
+*.db-wal
+.env
+test-results/
+playwright-report/
+app/build/
+app/.dart_tool/
+app/.flutter-plugins-dependencies
+app/android/local.properties
+app/ios/Pods/
+.DS_Store
