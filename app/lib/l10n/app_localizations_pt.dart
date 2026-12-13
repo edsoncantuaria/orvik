@@ -26,7 +26,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get landingRoute => 'Rota de hoje';
 
   @override
-  String get startNow => 'Começar agora';
+  String get startNow => 'Montar a rota do dia';
 
   @override
   String get iHaveAccount => 'Acessar conta';
@@ -407,6 +407,69 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get demoNote => 'Dados de demonstração, fictícios';
+
+  @override
+  String get landingSupport =>
+      'Rota numerada, ficha completa e cobrança — mesmo sem sinal.';
+
+  @override
+  String get howOfflineWorks => 'Como funciona sem sinal';
+
+  @override
+  String get offlineProofLabel => 'Sem sinal — guardado neste aparelho';
+
+  @override
+  String get syncedProofLabel => 'Sinal de volta — sincronizado';
+
+  @override
+  String get simulateSignal => 'Simular retorno do sinal';
+
+  @override
+  String get simulateOffline => 'Simular queda de sinal';
+
+  @override
+  String stopLabel(int number) {
+    return 'Parada $number';
+  }
+
+  @override
+  String get prevStop => 'Parada anterior';
+
+  @override
+  String get nextStop => 'Próxima parada';
+
+  @override
+  String get demoStop1Service => 'Manutenção preventiva do split da loja';
+
+  @override
+  String get demoStop2Service => 'Troca de capacitor do condensador';
+
+  @override
+  String get demoStop3Service => 'Instalação de split 12.000 BTU';
+
+  @override
+  String get demoStop4Service => 'Reparo de vazamento na tubulação';
+
+  @override
+  String get demoCheck1 => 'Conferir energia e disjuntor';
+
+  @override
+  String get demoCheck2 => 'Fotografar antes do serviço';
+
+  @override
+  String get demoCheck3 => 'Testar com o cliente';
+
+  @override
+  String get demoPhotoTag => 'Antes e depois registrados';
+
+  @override
+  String get demoSignedTag => 'Assinatura coletada na tela';
+
+  @override
+  String get demoChargeTag => 'Pix · 3x · R\$ 380,00';
+
+  @override
+  String get demoPartsTag => 'Filtro de ar split · Capacitor 35uF';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -430,7 +493,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get landingRoute => 'Rota de hoje';
 
   @override
-  String get startNow => 'Começar agora';
+  String get startNow => 'Montar a rota do dia';
 
   @override
   String get iHaveAccount => 'Acessar conta';
@@ -811,4 +874,67 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get demoNote => 'Dados de demonstração, fictícios';
+
+  @override
+  String get landingSupport =>
+      'Rota numerada, ficha completa e cobrança — mesmo sem sinal.';
+
+  @override
+  String get howOfflineWorks => 'Como funciona sem sinal';
+
+  @override
+  String get offlineProofLabel => 'Sem sinal — guardado neste aparelho';
+
+  @override
+  String get syncedProofLabel => 'Sinal de volta — sincronizado';
+
+  @override
+  String get simulateSignal => 'Simular retorno do sinal';
+
+  @override
+  String get simulateOffline => 'Simular queda de sinal';
+
+  @override
+  String stopLabel(int number) {
+    return 'Parada $number';
+  }
+
+  @override
+  String get prevStop => 'Parada anterior';
+
+  @override
+  String get nextStop => 'Próxima parada';
+
+  @override
+  String get demoStop1Service => 'Manutenção preventiva do split da loja';
+
+  @override
+  String get demoStop2Service => 'Troca de capacitor do condensador';
+
+  @override
+  String get demoStop3Service => 'Instalação de split 12.000 BTU';
+
+  @override
+  String get demoStop4Service => 'Reparo de vazamento na tubulação';
+
+  @override
+  String get demoCheck1 => 'Conferir energia e disjuntor';
+
+  @override
+  String get demoCheck2 => 'Fotografar antes do serviço';
+
+  @override
+  String get demoCheck3 => 'Testar com o cliente';
+
+  @override
+  String get demoPhotoTag => 'Antes e depois registrados';
+
+  @override
+  String get demoSignedTag => 'Assinatura coletada na tela';
+
+  @override
+  String get demoChargeTag => 'Pix · 3x · R\$ 380,00';
+
+  @override
+  String get demoPartsTag => 'Filtro de ar split · Capacitor 35uF';
 }

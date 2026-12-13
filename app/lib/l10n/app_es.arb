@@ -5,7 +5,7 @@
   "landingTitle": "Día en la calle, en una sola ficha",
   "landingBody": "Ruta, ficha de cada trabajo, lista de verificación, fotos de antes y después, firma y cobro — incluso sin internet. Cuando vuelve la señal, sincronización de todo.",
   "landingRoute": "Ruta de hoy",
-  "startNow": "Empezar ahora",
+  "startNow": "Armar la ruta del día",
   "iHaveAccount": "Acceder a la cuenta",
   "loginTitle": "Entrar",
   "email": "Correo",
@@ -146,5 +146,32 @@
   "none": "Ninguno",
   "today": "Hoy",
   "search": "Buscar",
-  "demoNote": "Datos de demostración, ficticios"
+  "demoNote": "Datos de demostración, ficticios",
+  "landingSupport": "Ruta numerada, ficha completa y cobro — incluso sin señal.",
+  "howOfflineWorks": "Cómo funciona sin señal",
+  "offlineProofLabel": "Sin señal — guardado en este equipo",
+  "syncedProofLabel": "Señal de vuelta — sincronizado",
+  "simulateSignal": "Simular regreso de señal",
+  "simulateOffline": "Simular pérdida de señal",
+  "stopLabel": "Parada {number}",
+  "@stopLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "prevStop": "Parada anterior",
+  "nextStop": "Siguiente parada",
+  "demoStop1Service": "Mantenimiento preventivo del split del local",
+  "demoStop2Service": "Cambio de capacitor del condensador",
+  "demoStop3Service": "Instalación de split 12.000 BTU",
+  "demoStop4Service": "Reparación de fuga en la tubería",
+  "demoCheck1": "Revisar energía y disyuntor",
+  "demoCheck2": "Fotografiar antes del trabajo",
+  "demoCheck3": "Probar con el cliente",
+  "demoPhotoTag": "Antes y después registrados",
+  "demoSignedTag": "Firma recogida en pantalla",
+  "demoChargeTag": "Pix · 3x · R$ 380,00",
+  "demoPartsTag": "Filtro de aire split · Capacitor 35uF"
 }

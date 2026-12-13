@@ -134,7 +134,7 @@ abstract class AppLocalizations {
   /// No description provided for @startNow.
   ///
   /// In en, this message translates to:
-  /// **'Start now'**
+  /// **'Build today\'s route'**
   String get startNow;
 
   /// No description provided for @iHaveAccount.
@@ -880,6 +880,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Demo data, fictional'**
   String get demoNote;
+
+  /// No description provided for @landingSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbered route, full job sheet and charging — even without signal.'**
+  String get landingSupport;
+
+  /// No description provided for @howOfflineWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'How offline sync works'**
+  String get howOfflineWorks;
+
+  /// No description provided for @offlineProofLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'No signal — saved on this device'**
+  String get offlineProofLabel;
+
+  /// No description provided for @syncedProofLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Signal back — synced'**
+  String get syncedProofLabel;
+
+  /// No description provided for @simulateSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate signal return'**
+  String get simulateSignal;
+
+  /// No description provided for @simulateOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate signal loss'**
+  String get simulateOffline;
+
+  /// No description provided for @stopLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop {number}'**
+  String stopLabel(int number);
+
+  /// No description provided for @prevStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous stop'**
+  String get prevStop;
+
+  /// No description provided for @nextStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Next stop'**
+  String get nextStop;
+
+  /// No description provided for @demoStop1Service.
+  ///
+  /// In en, this message translates to:
+  /// **'Store split unit preventive service'**
+  String get demoStop1Service;
+
+  /// No description provided for @demoStop2Service.
+  ///
+  /// In en, this message translates to:
+  /// **'Condenser capacitor replacement'**
+  String get demoStop2Service;
+
+  /// No description provided for @demoStop3Service.
+  ///
+  /// In en, this message translates to:
+  /// **'12,000 BTU split unit installation'**
+  String get demoStop3Service;
+
+  /// No description provided for @demoStop4Service.
+  ///
+  /// In en, this message translates to:
+  /// **'Piping leak repair'**
+  String get demoStop4Service;
+
+  /// No description provided for @demoCheck1.
+  ///
+  /// In en, this message translates to:
+  /// **'Check power and breaker'**
+  String get demoCheck1;
+
+  /// No description provided for @demoCheck2.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph before service'**
+  String get demoCheck2;
+
+  /// No description provided for @demoCheck3.
+  ///
+  /// In en, this message translates to:
+  /// **'Test with client'**
+  String get demoCheck3;
+
+  /// No description provided for @demoPhotoTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Before & after captured'**
+  String get demoPhotoTag;
+
+  /// No description provided for @demoSignedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature captured on screen'**
+  String get demoSignedTag;
+
+  /// No description provided for @demoChargeTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Pix · 3x · R\$ 380.00'**
+  String get demoChargeTag;
+
+  /// No description provided for @demoPartsTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Split air filter · 35uF capacitor'**
+  String get demoPartsTag;
 }
 
 class _AppLocalizationsDelegate

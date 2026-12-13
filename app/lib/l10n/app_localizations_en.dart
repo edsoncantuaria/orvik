@@ -26,7 +26,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get landingRoute => 'Today\'s route';
 
   @override
-  String get startNow => 'Start now';
+  String get startNow => 'Build today\'s route';
 
   @override
   String get iHaveAccount => 'Access account';
@@ -406,4 +406,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoNote => 'Demo data, fictional';
+
+  @override
+  String get landingSupport =>
+      'Numbered route, full job sheet and charging — even without signal.';
+
+  @override
+  String get howOfflineWorks => 'How offline sync works';
+
+  @override
+  String get offlineProofLabel => 'No signal — saved on this device';
+
+  @override
+  String get syncedProofLabel => 'Signal back — synced';
+
+  @override
+  String get simulateSignal => 'Simulate signal return';
+
+  @override
+  String get simulateOffline => 'Simulate signal loss';
+
+  @override
+  String stopLabel(int number) {
+    return 'Stop $number';
+  }
+
+  @override
+  String get prevStop => 'Previous stop';
+
+  @override
+  String get nextStop => 'Next stop';
+
+  @override
+  String get demoStop1Service => 'Store split unit preventive service';
+
+  @override
+  String get demoStop2Service => 'Condenser capacitor replacement';
+
+  @override
+  String get demoStop3Service => '12,000 BTU split unit installation';
+
+  @override
+  String get demoStop4Service => 'Piping leak repair';
+
+  @override
+  String get demoCheck1 => 'Check power and breaker';
+
+  @override
+  String get demoCheck2 => 'Photograph before service';
+
+  @override
+  String get demoCheck3 => 'Test with client';
+
+  @override
+  String get demoPhotoTag => 'Before & after captured';
+
+  @override
+  String get demoSignedTag => 'Signature captured on screen';
+
+  @override
+  String get demoChargeTag => 'Pix · 3x · R\$ 380.00';
+
+  @override
+  String get demoPartsTag => 'Split air filter · 35uF capacitor';
 }

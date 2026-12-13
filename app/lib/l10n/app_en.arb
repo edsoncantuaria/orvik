@@ -5,7 +5,7 @@
   "landingTitle": "Day on the road, in one sheet",
   "landingBody": "Route, a sheet for each job, checklist, before-and-after photos, signature and charging — even offline. When the signal returns, everything syncs.",
   "landingRoute": "Today's route",
-  "startNow": "Start now",
+  "startNow": "Build today's route",
   "iHaveAccount": "Access account",
   "loginTitle": "Sign in",
   "email": "Email",
@@ -146,5 +146,32 @@
   "none": "None",
   "today": "Today",
   "search": "Search",
-  "demoNote": "Demo data, fictional"
+  "demoNote": "Demo data, fictional",
+  "landingSupport": "Numbered route, full job sheet and charging — even without signal.",
+  "howOfflineWorks": "How offline sync works",
+  "offlineProofLabel": "No signal — saved on this device",
+  "syncedProofLabel": "Signal back — synced",
+  "simulateSignal": "Simulate signal return",
+  "simulateOffline": "Simulate signal loss",
+  "stopLabel": "Stop {number}",
+  "@stopLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "prevStop": "Previous stop",
+  "nextStop": "Next stop",
+  "demoStop1Service": "Store split unit preventive service",
+  "demoStop2Service": "Condenser capacitor replacement",
+  "demoStop3Service": "12,000 BTU split unit installation",
+  "demoStop4Service": "Piping leak repair",
+  "demoCheck1": "Check power and breaker",
+  "demoCheck2": "Photograph before service",
+  "demoCheck3": "Test with client",
+  "demoPhotoTag": "Before & after captured",
+  "demoSignedTag": "Signature captured on screen",
+  "demoChargeTag": "Pix · 3x · R$ 380.00",
+  "demoPartsTag": "Split air filter · 35uF capacitor"
 }

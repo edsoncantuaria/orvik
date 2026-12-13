@@ -26,7 +26,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get landingRoute => 'Ruta de hoy';
 
   @override
-  String get startNow => 'Empezar ahora';
+  String get startNow => 'Armar la ruta del día';
 
   @override
   String get iHaveAccount => 'Acceder a la cuenta';
@@ -408,4 +408,67 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get demoNote => 'Datos de demostración, ficticios';
+
+  @override
+  String get landingSupport =>
+      'Ruta numerada, ficha completa y cobro — incluso sin señal.';
+
+  @override
+  String get howOfflineWorks => 'Cómo funciona sin señal';
+
+  @override
+  String get offlineProofLabel => 'Sin señal — guardado en este equipo';
+
+  @override
+  String get syncedProofLabel => 'Señal de vuelta — sincronizado';
+
+  @override
+  String get simulateSignal => 'Simular regreso de señal';
+
+  @override
+  String get simulateOffline => 'Simular pérdida de señal';
+
+  @override
+  String stopLabel(int number) {
+    return 'Parada $number';
+  }
+
+  @override
+  String get prevStop => 'Parada anterior';
+
+  @override
+  String get nextStop => 'Siguiente parada';
+
+  @override
+  String get demoStop1Service => 'Mantenimiento preventivo del split del local';
+
+  @override
+  String get demoStop2Service => 'Cambio de capacitor del condensador';
+
+  @override
+  String get demoStop3Service => 'Instalación de split 12.000 BTU';
+
+  @override
+  String get demoStop4Service => 'Reparación de fuga en la tubería';
+
+  @override
+  String get demoCheck1 => 'Revisar energía y disyuntor';
+
+  @override
+  String get demoCheck2 => 'Fotografiar antes del trabajo';
+
+  @override
+  String get demoCheck3 => 'Probar con el cliente';
+
+  @override
+  String get demoPhotoTag => 'Antes y después registrados';
+
+  @override
+  String get demoSignedTag => 'Firma recogida en pantalla';
+
+  @override
+  String get demoChargeTag => 'Pix · 3x · R\$ 380,00';
+
+  @override
+  String get demoPartsTag => 'Filtro de aire split · Capacitor 35uF';
 }

@@ -99,7 +99,7 @@ test('cobrança em abas com menu de relatórios', async ({ page }) => {
 test('largura 390 sem overflow horizontal na landing', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${WEB}/?semantics=1`);
-  await expect(page.getByText('Começar agora')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('Montar a rota do dia')).toBeVisible({ timeout: 30_000 });
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);

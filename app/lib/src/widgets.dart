@@ -7,7 +7,7 @@ import 'store.dart';
 import 'theme.dart';
 
 /// Own components in the Orvik identity: no native-looking controls.
-/// Radius 6, 1px border, flat white surfaces, dot + label for every state.
+/// Radius 6-8, no pills, rotated status stamp with word + geometric mark.
 
 /// Bandeiras flag-icons 4x3 (lipis, MIT) embutidas como asset:
 /// pt-BR=Brasil, EN=EUA, ES=Espanha. Sem emoji e sem rede.
@@ -20,6 +20,33 @@ const languageOptions = <({String code, String short, String name, String flag})
 ({String code, String short, String name, String flag}) languageOptionOf(String code) =>
     languageOptions.firstWhere((o) => o.code == code,
         orElse: () => languageOptions.first);
+
+/// Brand mark: deep-olive badge with contained lime route icon.
+class OrvikLogoMark extends StatelessWidget {
+  const OrvikLogoMark({super.key, this.size = 30, this.onDark = false});
+  final double size;
+  final bool onDark;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: onDark ? OrvikColors.fieldDeep : OrvikColors.field,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(
+          color: onDark ? OrvikColors.fieldLine : OrvikColors.fieldDeep,
+        ),
+      ),
+      child: Icon(
+        Icons.route_outlined,
+        color: OrvikColors.lime,
+        size: size * 0.56,
+      ),
+    );
+  }
+}
 
 class FlagIcon extends StatelessWidget {
   const FlagIcon({super.key, required this.asset});
@@ -43,40 +70,59 @@ class FlagIcon extends StatelessWidget {
 
 /// Botao compacto bandeira + codigo que abre o modal de idiomas.
 class LanguageButton extends StatelessWidget {
-  const LanguageButton({super.key, required this.localeCode, required this.label,
-      required this.onPick});
+  const LanguageButton({
+    super.key,
+    required this.localeCode,
+    required this.label,
+    required this.onPick,
+    this.onDark = false,
+  });
   final String localeCode;
   final String label;
   final ValueChanged<String> onPick;
+  final bool onDark;
 
   @override
   Widget build(BuildContext context) {
     final current = languageOptionOf(localeCode);
+    final fg = onDark ? OrvikColors.onField : OrvikColors.ink;
+    final border = onDark ? OrvikColors.fieldLine : OrvikColors.lineStrong;
+    final bg = onDark ? OrvikColors.fieldDeep : Colors.transparent;
     return Semantics(
       button: true,
       label: '$label: ${current.name}',
-      child: InkWell(
+      child: Material(
+        color: bg,
         borderRadius: BorderRadius.circular(6),
-        onTap: () async {
-          final code = await showLanguageSelector(context,
-              title: label, current: localeCode);
-          if (code != null) onPick(code);
-        },
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-          decoration: BoxDecoration(
-            border: Border.all(color: OrvikColors.lineStrong),
-            borderRadius: BorderRadius.circular(6),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(6),
+          onTap: () async {
+            final code = await showLanguageSelector(context,
+                title: label, current: localeCode);
+            if (code != null) onPick(code);
+          },
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 40),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              border: Border.all(color: border),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              FlagIcon(asset: current.flag),
+              const SizedBox(width: 6),
+              Text(current.short,
+                  style: TextStyle(
+                      color: fg,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.5)),
+              const SizedBox(width: 2),
+              Icon(Icons.expand_more,
+                  size: 14,
+                  color: onDark ? OrvikColors.onFieldSoft : OrvikColors.inkSoft),
+            ]),
           ),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            FlagIcon(asset: current.flag),
-            const SizedBox(width: 6),
-            Text(current.short,
-                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600,
-                    letterSpacing: 0.4)),
-            const SizedBox(width: 2),
-            const Icon(Icons.expand_more, size: 14, color: OrvikColors.inkSoft),
-          ]),
         ),
       ),
     );
@@ -96,7 +142,7 @@ Future<String?> showLanguageSelector(BuildContext context,
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
         child: Column(mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+          Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
           ...languageOptions.map((option) => Semantics(
                 button: true,
@@ -109,13 +155,12 @@ Future<String?> showLanguageSelector(BuildContext context,
                   tileColor: option.code == current
                       ? OrvikColors.surfaceAlt : null,
                   leading: FlagIcon(asset: option.flag),
-                  title: Text(option.short,
-                      style: TextStyle(fontSize: 13,
+                  title: Text('${option.short} · ${option.name}',
+                      style: TextStyle(fontSize: 14,
                           fontWeight: option.code == current
-                              ? FontWeight.w600 : FontWeight.w500,
-                          letterSpacing: 0.4)),
+                              ? FontWeight.w600 : FontWeight.w500)),
                   trailing: option.code == current
-                      ? const Icon(Icons.check, size: 16)
+                      ? const Icon(Icons.check, size: 18, color: OrvikColors.action)
                       : null,
                   onTap: () => Navigator.pop(ctx, option.code),
                 ),
@@ -127,44 +172,82 @@ Future<String?> showLanguageSelector(BuildContext context,
 }
 
 class OrvikButton extends StatelessWidget {
-  const OrvikButton({super.key, required this.label, required this.onPressed,
-    this.icon, this.filled = true, this.onDark = false, this.danger = false});
+  const OrvikButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.filled = true,
+    this.onDark = false,
+    this.danger = false,
+    this.large = false,
+  });
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
-  final bool filled, onDark, danger;
+  final bool filled, onDark, danger, large;
 
   @override
   Widget build(BuildContext context) {
-    final bg = danger
-        ? OrvikColors.danger
-        : filled
-            ? OrvikColors.action
-            : Colors.transparent;
-    final fg = filled
-        ? Colors.white
-        : OrvikColors.ink;
+    final Color bg;
+    final Color fg;
+    final Color? border;
+    if (danger) {
+      bg = OrvikColors.danger;
+      fg = Colors.white;
+      border = null;
+    } else if (onDark) {
+      bg = filled ? OrvikColors.lime : Colors.transparent;
+      fg = filled ? OrvikColors.limeInk : OrvikColors.onField;
+      border = filled ? null : OrvikColors.fieldLine;
+    } else {
+      bg = filled ? OrvikColors.action : Colors.transparent;
+      fg = filled ? Colors.white : OrvikColors.ink;
+      border = filled ? null : OrvikColors.lineStrong;
+    }
+
     return Material(
       color: onPressed == null ? bg.withValues(alpha: 0.45) : bg,
       borderRadius: BorderRadius.circular(6),
       child: InkWell(
         onTap: onPressed,
         borderRadius: BorderRadius.circular(6),
+        hoverColor: onDark
+            ? (filled
+                ? Colors.white.withValues(alpha: 0.12)
+                : OrvikColors.fieldSoft)
+            : (filled
+                ? Colors.white.withValues(alpha: 0.08)
+                : OrvikColors.surfaceAlt),
         child: Container(
-          constraints: const BoxConstraints(minHeight: 40),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          constraints: BoxConstraints(minHeight: large ? 48 : 42),
+          padding: EdgeInsets.symmetric(
+              horizontal: large ? 20 : 14, vertical: large ? 12 : 8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(6),
-            border: filled
-                ? null
-                : Border.all(color: OrvikColors.lineStrong),
+            border: border == null ? null : Border.all(color: border),
           ),
-          child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (icon != null) ...[Icon(icon, size: 16, color: fg), const SizedBox(width: 6)],
-              Flexible(child: Text(label,
-                  style: TextStyle(color: fg, fontWeight: FontWeight.w500, fontSize: 13))),
-            ]),
+              if (icon != null) ...[
+                Icon(icon, size: large ? 18 : 16, color: fg),
+                const SizedBox(width: 8),
+              ],
+              Flexible(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    color: fg,
+                    fontWeight: FontWeight.w700,
+                    fontSize: large ? 15 : 14,
+                    letterSpacing: 0.1,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -187,14 +270,14 @@ class OrvikField extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(label, style: const TextStyle(
-            fontWeight: FontWeight.w500, fontSize: 13, color: OrvikColors.ink)),
+            fontWeight: FontWeight.w600, fontSize: 13, color: OrvikColors.ink)),
         const SizedBox(height: 4),
         TextField(
           controller: controller,
           keyboardType: keyboardType,
           obscureText: obscure,
           maxLines: maxLines,
-          style: const TextStyle(fontSize: 13),
+          style: const TextStyle(fontSize: 14),
           decoration: InputDecoration(
             hintText: hint,
             filled: true,
@@ -213,41 +296,107 @@ class OrvikField extends StatelessWidget {
   }
 }
 
-/// Status chip: gray surface, 6px semantic dot, plain label.
+/// Signature rotated status stamp: crisp rectangular frame (radius 4-6, never pill),
+/// geometric icon + uppercase word with tracking, and stamp-settle animation
+/// (transform + opacity only, disabled under reducedMotion).
 class StatusStamp extends StatelessWidget {
-  const StatusStamp({super.key, required this.status, this.small = false});
+  const StatusStamp({
+    super.key,
+    required this.status,
+    this.small = false,
+    this.angled = true,
+    this.animate = true,
+  });
   final String status;
   final bool small;
+  final bool angled;
+  final bool animate;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final (label, color) = switch (status) {
-      'a_caminho' => (l10n.statusOnTheWay, OrvikColors.warn),
-      'em_execucao' => (l10n.statusWorking, OrvikColors.action),
-      'pausada' => (l10n.statusPaused, OrvikColors.warn),
-      'concluida' => (l10n.statusDone, OrvikColors.ok),
-      'cancelada' => (l10n.statusCancelled, OrvikColors.danger),
-      _ => (l10n.statusScheduled, OrvikColors.inkSoft),
+    final (label, color, icon) = switch (status) {
+      'a_caminho' => (
+        l10n.statusOnTheWay,
+        OrvikColors.warn,
+        Icons.directions_car_outlined,
+      ),
+      'em_execucao' => (
+        l10n.statusWorking,
+        OrvikColors.action,
+        Icons.build_outlined,
+      ),
+      'pausada' => (
+        l10n.statusPaused,
+        OrvikColors.warn,
+        Icons.pause_outlined,
+      ),
+      'concluida' => (
+        l10n.statusDone,
+        OrvikColors.ok,
+        Icons.verified_outlined,
+      ),
+      'cancelada' => (
+        l10n.statusCancelled,
+        OrvikColors.danger,
+        Icons.close_outlined,
+      ),
+      _ => (
+        l10n.statusScheduled,
+        OrvikColors.inkSoft,
+        Icons.schedule_outlined,
+      ),
     };
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+
+    final targetAngle = angled ? -0.044 : 0.0; // ~ -2.5 deg
+    final stamp = Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: small ? 8 : 11,
+        vertical: small ? 4 : 6,
+      ),
       decoration: BoxDecoration(
-        border: Border.all(color: OrvikColors.line),
-        borderRadius: BorderRadius.circular(999),
-        color: OrvikColors.surfaceAlt,
+        color: color.withValues(alpha: 0.09),
+        border: Border.all(color: color, width: small ? 1.25 : 1.6),
+        borderRadius: BorderRadius.circular(5),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Container(
-          width: 6, height: 6,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        Icon(icon, size: small ? 13 : 15, color: color),
+        const SizedBox(width: 5),
+        Text(
+          label.toUpperCase(),
+          style: TextStyle(
+            color: color,
+            fontWeight: FontWeight.w700,
+            fontSize: small ? 11 : 12,
+            letterSpacing: 0.7,
+            height: 1.0,
+          ),
         ),
-        const SizedBox(width: 6),
-        Text(label,
-            style: const TextStyle(
-                color: OrvikColors.ink, fontWeight: FontWeight.w500,
-                fontSize: 12)),
       ]),
+    );
+
+    if (!animate || reducedMotion(context)) {
+      return Transform.rotate(angle: targetAngle, child: stamp);
+    }
+
+    return TweenAnimationBuilder<double>(
+      key: ValueKey('stamp-$status'),
+      tween: Tween(begin: 0.0, end: 1.0),
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
+      builder: (context, t, child) {
+        final scale = 1.18 - (0.18 * t);
+        final angle = angled ? (-0.11 + (0.066 * t)) : 0.0;
+        final opacity = (0.35 + (0.65 * t)).clamp(0.0, 1.0);
+        return Opacity(
+          opacity: opacity,
+          child: Transform.rotate(
+            angle: angle,
+            child: Transform.scale(scale: scale, child: child),
+          ),
+        );
+      },
+      child: stamp,
     );
   }
 }
@@ -285,9 +434,9 @@ void showToast(BuildContext context, String message, {bool error = false}) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
     content: Row(children: [
       Icon(error ? Icons.error_outline : Icons.check_circle_outline,
-          color: Colors.white, size: 16),
+          color: error ? Colors.white : OrvikColors.lime, size: 16),
       const SizedBox(width: 10),
-      Expanded(child: Text(message, style: const TextStyle(fontFamily: 'Inter', fontSize: 13))),
+      Expanded(child: Text(message, style: const TextStyle(fontFamily: 'Barlow', fontSize: 13))),
     ]),
     backgroundColor: error ? OrvikColors.danger : OrvikColors.fieldDeep,
     behavior: SnackBarBehavior.floating,
@@ -332,9 +481,9 @@ Future<bool> showConfirm(BuildContext context,
         padding: const EdgeInsets.all(20),
         child: Column(mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+          Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 10),
-          Text(body, style: const TextStyle(fontSize: 13, color: OrvikColors.inkSoft)),
+          Text(body, style: const TextStyle(fontSize: 14, color: OrvikColors.inkSoft)),
           const SizedBox(height: 20),
           Row(mainAxisAlignment: MainAxisAlignment.end, children: [
             OrvikButton(label: l10n.cancel, filled: false,
@@ -363,12 +512,12 @@ Future<T?> showSelector<T>(BuildContext context,
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
         child: Column(mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+          Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
           ...options.map((option) => ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: option.$3 == null ? null : Icon(option.$3, size: 16, color: OrvikColors.inkSoft),
-                title: Text(option.$2, style: const TextStyle(fontSize: 13)),
+                title: Text(option.$2, style: const TextStyle(fontSize: 14)),
                 onTap: () => Navigator.pop(ctx, option.$1),
               )),
         ]),
@@ -462,7 +611,7 @@ class SectionTitle extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
         child: Row(children: [
           Expanded(child: Text(text,
-              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600))),
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700))),
           ?trailing,
         ]),
       );
@@ -480,7 +629,7 @@ class EmptyState extends StatelessWidget {
           Icon(icon, size: 28, color: OrvikColors.inkSoft),
           const SizedBox(height: 14),
           Text(message, textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 13, color: OrvikColors.inkSoft)),
+              style: const TextStyle(fontSize: 14, color: OrvikColors.inkSoft)),
           if (action != null) ...[const SizedBox(height: 18), action!],
         ]),
       );
