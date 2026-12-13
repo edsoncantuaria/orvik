@@ -92,28 +92,10 @@ class _LanguageMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return InkWell(
-      borderRadius: BorderRadius.circular(6),
-      onTap: () async {
-        final code = await showSelector<String>(context, title: l10n.language, options: [
-          ('pt', 'Português (Brasil)', Icons.language_outlined),
-          ('en', 'English', Icons.language_outlined),
-          ('es', 'Español', Icons.language_outlined),
-        ]);
-        if (code != null) await state.setLocale(code);
-      },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-        decoration: BoxDecoration(
-            border: Border.all(color: OrvikColors.lineStrong),
-            borderRadius: BorderRadius.circular(6)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.language_outlined, color: OrvikColors.cream, size: 18),
-          const SizedBox(width: 7),
-          Text(state.localeCode.toUpperCase(),
-              style: const TextStyle(color: OrvikColors.cream, fontWeight: FontWeight.w600)),
-        ]),
-      ),
+    return LanguageButton(
+      localeCode: state.localeCode,
+      label: l10n.language,
+      onPick: (code) => state.setLocale(code),
     );
   }
 }
