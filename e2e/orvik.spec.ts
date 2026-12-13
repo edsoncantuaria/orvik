@@ -22,8 +22,8 @@ async function waitLabel(page: Page, label: string) {
 
 async function login(page: Page) {
   await page.goto(`${WEB}/?semantics=1`);
-  await expect(page.getByText('Acessar conta')).toBeVisible({ timeout: 30_000 });
-  await page.getByText('Acessar conta').click();
+  await expect(page.getByText('Acessar conta').first()).toBeVisible({ timeout: 30_000 });
+  await page.getByText('Acessar conta').first().click();
   await expect(page.getByRole('button', { name: 'Entrar' })).toBeVisible();
   const fields = page.locator('input');
   await page.waitForTimeout(600);
@@ -40,7 +40,8 @@ test('landing mostra a rota do dia e entra na conta', async ({ page }) => {
   await expect(page.getByText('Dia na rua, numa ficha só')).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText('Rota de hoje')).toBeVisible();
   await login(page);
-  await waitLabel(page, 'A caminho');
+  // The stamp renders the status word uppercase (identity rule).
+  await waitLabel(page, 'A CAMINHO');
   await waitLabel(page, 'Padaria Trigo Real');
 });
 
@@ -99,7 +100,8 @@ test('cobrança em abas com menu de relatórios', async ({ page }) => {
 test('largura 390 sem overflow horizontal na landing', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${WEB}/?semantics=1`);
-  await expect(page.getByText('Montar a rota do dia')).toBeVisible({ timeout: 30_000 });
+  // CTA repeats on the closing band; any instance proves it renders.
+  await expect(page.getByText('Montar a rota do dia').first()).toBeVisible({ timeout: 30_000 });
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
