@@ -9,4 +9,4 @@
    regenerate `capturas/` when the interface changes
    (`npm run screenshots`).
 4. New user-facing text goes into all ARB files in `app/lib/l10n/`
-   (en, pt, pt_BR, es), first person where the user is speaking.
+   (en, pt, pt_BR, es), impersonal voice; first person only in legal consent.

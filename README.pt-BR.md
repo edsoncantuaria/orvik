@@ -17,7 +17,7 @@ de sobrescrita silenciosa.
   celular e trilho no web largo. Só componentes próprios: seletor,
   calendário, fonte de foto, modal de confirmação, aviso e carimbo de
   status. Barlow self-hosted. pt-BR, inglês e espanhol (gen-l10n, ARB),
-  texto em primeira pessoa.
+  texto impessoal.
 - **API** (`server/`): Hono em Node com `node:sqlite`. Contas de gestor e
   técnico, cookie de sessão HttpOnly mais token guardado em armazenamento
   seguro no aparelho, recuperação de senha por SMTP.
