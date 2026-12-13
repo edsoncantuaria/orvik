@@ -11,61 +11,127 @@ import '../widgets.dart';
 /// Quotes with a signed client-approval link, charges via Pix, Mercado
 /// Pago or Stripe (1-12 installments, partial payments, receipt) and CSV
 /// reports. Providers are configured on the server by env.
-class BillingScreen extends StatelessWidget {
+class BillingScreen extends StatefulWidget {
   const BillingScreen({super.key, required this.state});
   final AppState state;
+  @override
+  State<BillingScreen> createState() => _BillingScreenState();
+}
+
+class _BillingScreenState extends State<BillingScreen> {
+  int _tab = 0;
+  AppState get state => widget.state;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.billing,
-          style: const TextStyle(fontWeight: FontWeight.w600))),
-      body: ListView(padding: const EdgeInsets.only(bottom: 36), children: [
-        SectionTitle(l10n.quotes, trailing: OrvikButton(
-          label: l10n.newQuote, filled: false, icon: Icons.add,
-          onPressed: () => _newQuote(context),
-        )),
-        if (state.quotes.isEmpty)
-          EmptyState(icon: Icons.request_quote_outlined, message: l10n.emptyStock),
-        ...state.quotes.map((quote) => _sheet(context,
-              title: quote.title,
-              subtitle: quote.clientName,
-              trailing: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                Text(money(quote.totalCents, state.localeCode),
-                    style: tabular.copyWith(fontWeight: FontWeight.w600, fontSize: 13)),
-                Text(quote.status, style: TextStyle(
-                    color: quote.status == 'aprovado'
-                        ? OrvikColors.ok
-                        : OrvikColors.warn,
-                    fontWeight: FontWeight.w600)),
-              ]),
-            )),
-        SectionTitle(l10n.charges, trailing: OrvikButton(
-          label: l10n.newCharge, filled: false, icon: Icons.add,
-          onPressed: () => _newCharge(context),
-        )),
-        if (state.charges.isEmpty)
-          EmptyState(icon: Icons.payments_outlined, message: l10n.emptyStock),
-        ...state.charges.map((charge) => _chargeCard(context, charge)),
-        SectionTitle(l10n.reports),
+      appBar: AppBar(
+        title: Text(l10n.billing,
+            style: const TextStyle(fontWeight: FontWeight.w600)),
+        actions: [
+          SyncBadgeButton(state: state),
+          PopupMenuButton<String>(
+            tooltip: l10n.reports,
+            icon: const Icon(Icons.more_vert_outlined),
+            onSelected: (value) {
+              final url = value == 'orders'
+                  ? '${state.api.baseUrl}/api/reports/orders.csv'
+                  : '${state.api.baseUrl}/api/reports/charges.csv';
+              launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                  value: 'orders', child: Text(l10n.downloadOrdersCsv)),
+              PopupMenuItem(
+                  value: 'charges', child: Text(l10n.downloadChargesCsv)),
+            ],
+          ),
+        ],
+      ),
+      body: Column(children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          child: Wrap(spacing: 10, runSpacing: 10, children: [
-            OrvikButton(label: l10n.downloadOrdersCsv, filled: false,
-                icon: Icons.download_outlined,
-                onPressed: () => launchUrl(
-                    Uri.parse('${state.api.baseUrl}/api/reports/orders.csv'),
-                    mode: LaunchMode.externalApplication)),
-            OrvikButton(label: l10n.downloadChargesCsv, filled: false,
-                icon: Icons.download_outlined,
-                onPressed: () => launchUrl(
-                    Uri.parse('${state.api.baseUrl}/api/reports/charges.csv'),
-                    mode: LaunchMode.externalApplication)),
-          ]),
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 4),
+          child: SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<int>(
+              segments: [
+                ButtonSegment(value: 0, label: Text(l10n.quotes)),
+                ButtonSegment(value: 1, label: Text(l10n.charges)),
+              ],
+              selected: {_tab},
+              onSelectionChanged: (value) =>
+                  setState(() => _tab = value.first),
+              style: ButtonStyle(
+                backgroundColor: WidgetStateProperty.resolveWith((states) =>
+                    states.contains(WidgetState.selected)
+                        ? OrvikColors.action
+                        : OrvikColors.surface),
+                foregroundColor: WidgetStateProperty.resolveWith((states) =>
+                    states.contains(WidgetState.selected)
+                        ? Colors.white
+                        : OrvikColors.ink),
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          child: _tab == 0 ? _quotesTab(context) : _chargesTab(context),
         ),
       ]),
     );
+  }
+
+  Widget _quotesTab(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return ListView(padding: const EdgeInsets.only(bottom: 36), children: [
+      SectionTitle(l10n.quotes, trailing: OrvikButton(
+        label: l10n.newQuote, filled: false, icon: Icons.add,
+        onPressed: () => _newQuote(context),
+      )),
+      if (state.quotes.isEmpty)
+        EmptyState(
+          icon: Icons.request_quote_outlined,
+          message: l10n.emptyQuotes,
+          action: OrvikButton(
+            label: l10n.newQuote, icon: Icons.add,
+            onPressed: () => _newQuote(context),
+          ),
+        ),
+      ...state.quotes.map((quote) => _sheet(context,
+            title: quote.title,
+            subtitle: quote.clientName,
+            trailing: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              Text(money(quote.totalCents, state.localeCode),
+                  style: tabular.copyWith(fontWeight: FontWeight.w600, fontSize: 13)),
+              Text(quote.status, style: TextStyle(
+                  color: quote.status == 'aprovado'
+                      ? OrvikColors.ok
+                      : OrvikColors.warn,
+                  fontWeight: FontWeight.w600)),
+            ]),
+          )),
+    ]);
+  }
+
+  Widget _chargesTab(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return ListView(padding: const EdgeInsets.only(bottom: 36), children: [
+      SectionTitle(l10n.charges, trailing: OrvikButton(
+        label: l10n.newCharge, filled: false, icon: Icons.add,
+        onPressed: () => _newCharge(context),
+      )),
+      if (state.charges.isEmpty)
+        EmptyState(
+          icon: Icons.payments_outlined,
+          message: l10n.emptyCharges,
+          action: OrvikButton(
+            label: l10n.newCharge, icon: Icons.add,
+            onPressed: () => _newCharge(context),
+          ),
+        ),
+      ...state.charges.map((charge) => _chargeCard(context, charge)),
+    ]);
   }
 
   Widget _sheet(BuildContext context,
@@ -90,6 +156,9 @@ class BillingScreen extends StatelessWidget {
 
   Widget _chargeCard(BuildContext context, Charge charge) {
     final l10n = AppLocalizations.of(context);
+    final hasCheckout = charge.checkoutUrl != null;
+    final canPay = charge.remainingCents > 0;
+    final primary = hasCheckout ? 'checkout' : (canPay ? 'pay' : 'receipt');
     return Container(
       margin: const EdgeInsets.fromLTRB(18, 0, 18, 10),
       padding: const EdgeInsets.all(15),
@@ -120,24 +189,77 @@ class BillingScreen extends StatelessWidget {
             style: tabular.copyWith(color: OrvikColors.inkSoft)),
         if (charge.pixPayload != null) ...[
           const SizedBox(height: 10),
-          SelectableText(charge.pixPayload!,
-              style: const TextStyle(fontSize: 12, color: OrvikColors.inkSoft)),
+          OrvikButton(
+            label: l10n.copyPix, filled: false,
+            icon: Icons.content_copy_outlined,
+            onPressed: () async {
+              await Clipboard.setData(
+                  ClipboardData(text: charge.pixPayload!));
+              if (context.mounted) showToast(context, l10n.pixCopied);
+            },
+          ),
         ],
         const SizedBox(height: 12),
-        Wrap(spacing: 10, runSpacing: 10, children: [
-          if (charge.checkoutUrl != null)
-            OrvikButton(label: l10n.billing, icon: Icons.open_in_new_outlined,
-                onPressed: () => launchUrl(Uri.parse(charge.checkoutUrl!),
-                    mode: LaunchMode.externalApplication)),
-          if (charge.remainingCents > 0)
-            OrvikButton(label: l10n.payPartial, filled: false,
-                icon: Icons.payments_outlined,
-                onPressed: () => _payPartial(context, charge)),
-          OrvikButton(label: l10n.receipt, filled: false,
-              icon: Icons.receipt_long_outlined,
-              onPressed: () => _showReceipt(context, charge)),
+        Row(children: [
+          Expanded(child: _primaryChargeAction(context, charge)),
+          const SizedBox(width: 10),
+          PopupMenuButton<String>(
+            tooltip: l10n.moreActions,
+            icon: const Icon(Icons.more_vert_outlined),
+            onSelected: (value) async {
+              if (value == 'checkout' && charge.checkoutUrl != null) {
+                await launchUrl(Uri.parse(charge.checkoutUrl!),
+                    mode: LaunchMode.externalApplication);
+              } else if (value == 'pay') {
+                await _payPartial(context, charge);
+              } else if (value == 'receipt') {
+                await _showReceipt(context, charge);
+              }
+            },
+            itemBuilder: (context) => [
+              if (hasCheckout && primary != 'checkout')
+                PopupMenuItem(
+                    value: 'checkout', child: Text(l10n.openCheckout)),
+              if (canPay && primary != 'pay')
+                PopupMenuItem(value: 'pay', child: Text(l10n.payPartial)),
+              if (primary != 'receipt')
+                PopupMenuItem(value: 'receipt', child: Text(l10n.receipt)),
+            ],
+          ),
         ]),
       ]),
+    );
+  }
+
+  Widget _primaryChargeAction(BuildContext context, Charge charge) {
+    final l10n = AppLocalizations.of(context);
+    if (charge.checkoutUrl != null) {
+      return SizedBox(
+        width: double.infinity,
+        child: OrvikButton(
+          label: l10n.openCheckout, icon: Icons.open_in_new_outlined,
+          onPressed: () => launchUrl(Uri.parse(charge.checkoutUrl!),
+              mode: LaunchMode.externalApplication),
+        ),
+      );
+    }
+    if (charge.remainingCents > 0) {
+      return SizedBox(
+        width: double.infinity,
+        child: OrvikButton(
+          label: l10n.payPartial, filled: false,
+          icon: Icons.payments_outlined,
+          onPressed: () => _payPartial(context, charge),
+        ),
+      );
+    }
+    return SizedBox(
+      width: double.infinity,
+      child: OrvikButton(
+        label: l10n.receipt, filled: false,
+        icon: Icons.receipt_long_outlined,
+        onPressed: () => _showReceipt(context, charge),
+      ),
     );
   }
 
