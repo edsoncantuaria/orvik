@@ -16,23 +16,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tagline => 'Órdenes de servicio de campo que funcionan sin señal';
 
   @override
-  String get landingTitle => 'Mi día en la calle, en una sola ficha';
+  String get landingTitle => 'Día en la calle, en una sola ficha';
 
   @override
   String get landingBody =>
-      'Veo mi ruta, abro cada ficha, marco la lista, fotografío antes y después, recojo la firma y cobro — incluso sin internet. Cuando vuelve la señal, sincronizo todo.';
+      'Ruta, ficha de cada trabajo, lista de verificación, fotos de antes y después, firma y cobro — incluso sin internet. Cuando vuelve la señal, sincronización de todo.';
 
   @override
   String get landingRoute => 'Ruta de hoy';
 
   @override
-  String get startNow => 'Empiezo ahora';
+  String get startNow => 'Empezar ahora';
 
   @override
-  String get iHaveAccount => 'Ya tengo cuenta';
+  String get iHaveAccount => 'Acceder a la cuenta';
 
   @override
-  String get loginTitle => 'Entro en mi ruta';
+  String get loginTitle => 'Entrar';
 
   @override
   String get email => 'Correo';
@@ -44,26 +44,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get enter => 'Entrar';
 
   @override
-  String get createAccount => 'Creo la cuenta de mi empresa';
+  String get createAccount => 'Crear cuenta de la empresa';
 
   @override
   String get companyName => 'Nombre de la empresa';
 
   @override
-  String get yourName => 'Mi nombre';
+  String get yourName => 'Nombre';
 
   @override
-  String get forgotPassword => 'Olvidé mi contraseña';
+  String get forgotPassword => 'Recuperar contraseña';
 
   @override
-  String get recoverTitle => 'Recupero mi contraseña';
+  String get recoverTitle => 'Recuperar contraseña';
 
   @override
   String get recoverBody =>
-      'Escribo mi correo y recibo un enlace para elegir una nueva contraseña.';
+      'Correo para recibir un enlace de nueva contraseña.';
 
   @override
-  String get sendRecovery => 'Enviarme el enlace';
+  String get sendRecovery => 'Enviar enlace';
 
   @override
   String get recoverySent =>
@@ -73,7 +73,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get back => 'Volver';
 
   @override
-  String get routeToday => 'Mi ruta';
+  String get routeToday => 'Ruta';
 
   @override
   String get agenda => 'Agenda';
@@ -99,7 +99,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get syncNow => 'Sincronizo ahora';
+  String get syncNow => 'Sincronizar ahora';
 
   @override
   String get syncedOk => 'Todo sincronizado.';
@@ -109,17 +109,17 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get conflictBody =>
-      'Esta ficha cambió en el servidor mientras trabajaba sin conexión. Reviso ambas versiones antes de decidir.';
+      'Esta ficha cambió en el servidor durante el trabajo sin conexión. Revisar ambas versiones antes de decidir.';
 
   @override
   String get savedOffline =>
-      'Guardado en este equipo. Sincronizo cuando vuelva la señal.';
+      'Guardado en este equipo. Sincronización cuando vuelva la señal.';
 
   @override
   String get newOrder => 'Nueva orden';
 
   @override
-  String get orderTitle => '¿Qué voy a hacer?';
+  String get orderTitle => 'Trabajo';
 
   @override
   String get client => 'Cliente';
@@ -152,10 +152,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get photosAfter => 'Fotos de después';
 
   @override
-  String get takePhoto => 'Tomo una foto';
+  String get takePhoto => 'Tomar foto';
 
   @override
-  String get chooseGallery => 'Elijo de la galería';
+  String get chooseGallery => 'Elegir de la galería';
 
   @override
   String get signature => 'Firma del cliente';
@@ -176,7 +176,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cancel => 'Cancelar';
 
   @override
-  String get partsUsed => 'Piezas que usé';
+  String get partsUsed => 'Piezas utilizadas';
 
   @override
   String get addPart => 'Agregar pieza';
@@ -206,19 +206,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get statusCancelled => 'Cancelada';
 
   @override
-  String get iAmOnTheWay => 'Estoy en camino';
+  String get iAmOnTheWay => 'En camino';
 
   @override
-  String get iStarted => 'Empecé el trabajo';
+  String get iStarted => 'Iniciar trabajo';
 
   @override
-  String get iPause => 'Pauso';
+  String get iPause => 'Pausar';
 
   @override
-  String get iFinish => 'Terminé el trabajo';
+  String get iFinish => 'Terminar trabajo';
 
   @override
-  String get openMap => 'Abrir en mi mapa';
+  String get openMap => 'Abrir en el mapa';
 
   @override
   String get newClient => 'Nuevo cliente';
@@ -299,7 +299,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get method => 'Método';
 
   @override
-  String get payPartial => 'Registro un pago';
+  String get payPartial => 'Registrar pago';
 
   @override
   String get receipt => 'Recibo';
@@ -340,11 +340,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get roleManager => 'Gestor';
 
   @override
-  String get logout => 'Salgo de la cuenta';
+  String get logout => 'Salir de la cuenta';
 
   @override
   String get emptyRoute =>
-      'Ninguna orden en mi ruta de hoy. Agrego la primera.';
+      'Ninguna orden en la ruta de hoy. Agregar la primera.';
 
   @override
   String get emptyClients => 'Ningún cliente todavía.';
@@ -356,7 +356,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get loading => 'Cargando…';
 
   @override
-  String get errorGeneric => 'Algo salió mal. Intento de nuevo.';
+  String get errorGeneric => 'Algo salió mal. Intentar de nuevo.';
 
   @override
   String get retry => 'Intentar de nuevo';

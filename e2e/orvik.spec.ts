@@ -22,9 +22,9 @@ async function waitLabel(page: Page, label: string) {
 
 async function login(page: Page) {
   await page.goto(`${WEB}/?semantics=1`);
-  await expect(page.getByText('Já tenho conta')).toBeVisible({ timeout: 30_000 });
-  await page.getByText('Já tenho conta').click();
-  await expect(page.getByText('Entro na minha rota')).toBeVisible();
+  await expect(page.getByText('Acessar conta')).toBeVisible({ timeout: 30_000 });
+  await page.getByText('Acessar conta').click();
+  await expect(page.getByText('Entrar')).toBeVisible();
   const fields = page.locator('input');
   await page.waitForTimeout(600);
   await fields.nth(0).fill(demo.email);
@@ -37,7 +37,7 @@ async function login(page: Page) {
 
 test('landing mostra a rota do dia e entra na conta', async ({ page }) => {
   await page.goto(`${WEB}/?semantics=1`);
-  await expect(page.getByText('Meu dia na rua, numa ficha só')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('Dia na rua, numa ficha só')).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText('Rota de hoje')).toBeVisible();
   await login(page);
   await waitLabel(page, 'A caminho');
@@ -64,7 +64,7 @@ test('ficha da OS abre com checklist e fotos', async ({ page }) => {
 test('largura 390 sem overflow horizontal na landing', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${WEB}/?semantics=1`);
-  await expect(page.getByText('Eu começo agora')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('Começar agora')).toBeVisible({ timeout: 30_000 });
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);

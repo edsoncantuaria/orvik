@@ -116,13 +116,13 @@ abstract class AppLocalizations {
   /// No description provided for @landingTitle.
   ///
   /// In en, this message translates to:
-  /// **'My day on the road, in one sheet'**
+  /// **'Day on the road, in one sheet'**
   String get landingTitle;
 
   /// No description provided for @landingBody.
   ///
   /// In en, this message translates to:
-  /// **'I see my route, open each job sheet, tick the checklist, photograph before and after, collect the signature and charge — even offline. When the signal returns, I sync everything.'**
+  /// **'Route, a sheet for each job, checklist, before-and-after photos, signature and charging — even offline. When the signal returns, everything syncs.'**
   String get landingBody;
 
   /// No description provided for @landingRoute.
@@ -134,19 +134,19 @@ abstract class AppLocalizations {
   /// No description provided for @startNow.
   ///
   /// In en, this message translates to:
-  /// **'I start now'**
+  /// **'Start now'**
   String get startNow;
 
   /// No description provided for @iHaveAccount.
   ///
   /// In en, this message translates to:
-  /// **'I already have an account'**
+  /// **'Access account'**
   String get iHaveAccount;
 
   /// No description provided for @loginTitle.
   ///
   /// In en, this message translates to:
-  /// **'I sign in to my route'**
+  /// **'Sign in'**
   String get loginTitle;
 
   /// No description provided for @email.
@@ -170,7 +170,7 @@ abstract class AppLocalizations {
   /// No description provided for @createAccount.
   ///
   /// In en, this message translates to:
-  /// **'I create my company account'**
+  /// **'Create company account'**
   String get createAccount;
 
   /// No description provided for @companyName.
@@ -182,31 +182,31 @@ abstract class AppLocalizations {
   /// No description provided for @yourName.
   ///
   /// In en, this message translates to:
-  /// **'My name'**
+  /// **'Name'**
   String get yourName;
 
   /// No description provided for @forgotPassword.
   ///
   /// In en, this message translates to:
-  /// **'I forgot my password'**
+  /// **'Recover password'**
   String get forgotPassword;
 
   /// No description provided for @recoverTitle.
   ///
   /// In en, this message translates to:
-  /// **'I recover my password'**
+  /// **'Recover password'**
   String get recoverTitle;
 
   /// No description provided for @recoverBody.
   ///
   /// In en, this message translates to:
-  /// **'I enter my email and receive a link to choose a new password.'**
+  /// **'Email to receive a new-password link.'**
   String get recoverBody;
 
   /// No description provided for @sendRecovery.
   ///
   /// In en, this message translates to:
-  /// **'Send me the link'**
+  /// **'Send link'**
   String get sendRecovery;
 
   /// No description provided for @recoverySent.
@@ -224,7 +224,7 @@ abstract class AppLocalizations {
   /// No description provided for @routeToday.
   ///
   /// In en, this message translates to:
-  /// **'My route'**
+  /// **'Route'**
   String get routeToday;
 
   /// No description provided for @agenda.
@@ -272,7 +272,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncNow.
   ///
   /// In en, this message translates to:
-  /// **'I sync now'**
+  /// **'Sync now'**
   String get syncNow;
 
   /// No description provided for @syncedOk.
@@ -290,13 +290,13 @@ abstract class AppLocalizations {
   /// No description provided for @conflictBody.
   ///
   /// In en, this message translates to:
-  /// **'This sheet changed on the server while I worked offline. I review both versions before deciding.'**
+  /// **'This sheet changed on the server during offline work. Review both versions before deciding.'**
   String get conflictBody;
 
   /// No description provided for @savedOffline.
   ///
   /// In en, this message translates to:
-  /// **'Saved on this device. I sync when the signal returns.'**
+  /// **'Saved on this device. Sync when the signal returns.'**
   String get savedOffline;
 
   /// No description provided for @newOrder.
@@ -308,7 +308,7 @@ abstract class AppLocalizations {
   /// No description provided for @orderTitle.
   ///
   /// In en, this message translates to:
-  /// **'What am I going to do?'**
+  /// **'Job'**
   String get orderTitle;
 
   /// No description provided for @client.
@@ -374,13 +374,13 @@ abstract class AppLocalizations {
   /// No description provided for @takePhoto.
   ///
   /// In en, this message translates to:
-  /// **'I take a photo'**
+  /// **'Take photo'**
   String get takePhoto;
 
   /// No description provided for @chooseGallery.
   ///
   /// In en, this message translates to:
-  /// **'I choose from the gallery'**
+  /// **'Choose from gallery'**
   String get chooseGallery;
 
   /// No description provided for @signature.
@@ -422,7 +422,7 @@ abstract class AppLocalizations {
   /// No description provided for @partsUsed.
   ///
   /// In en, this message translates to:
-  /// **'Parts I used'**
+  /// **'Parts used'**
   String get partsUsed;
 
   /// No description provided for @addPart.
@@ -482,31 +482,31 @@ abstract class AppLocalizations {
   /// No description provided for @iAmOnTheWay.
   ///
   /// In en, this message translates to:
-  /// **'I am on my way'**
+  /// **'On the way'**
   String get iAmOnTheWay;
 
   /// No description provided for @iStarted.
   ///
   /// In en, this message translates to:
-  /// **'I started the job'**
+  /// **'Start job'**
   String get iStarted;
 
   /// No description provided for @iPause.
   ///
   /// In en, this message translates to:
-  /// **'I pause'**
+  /// **'Pause'**
   String get iPause;
 
   /// No description provided for @iFinish.
   ///
   /// In en, this message translates to:
-  /// **'I finished the job'**
+  /// **'Finish job'**
   String get iFinish;
 
   /// No description provided for @openMap.
   ///
   /// In en, this message translates to:
-  /// **'Open in my map app'**
+  /// **'Open in map app'**
   String get openMap;
 
   /// No description provided for @newClient.
@@ -668,7 +668,7 @@ abstract class AppLocalizations {
   /// No description provided for @payPartial.
   ///
   /// In en, this message translates to:
-  /// **'I record a payment'**
+  /// **'Record payment'**
   String get payPartial;
 
   /// No description provided for @receipt.
@@ -746,13 +746,13 @@ abstract class AppLocalizations {
   /// No description provided for @logout.
   ///
   /// In en, this message translates to:
-  /// **'I sign out'**
+  /// **'Sign out'**
   String get logout;
 
   /// No description provided for @emptyRoute.
   ///
   /// In en, this message translates to:
-  /// **'No jobs on my route today. I add the first one.'**
+  /// **'No jobs on the route today. Add the first one.'**
   String get emptyRoute;
 
   /// No description provided for @emptyClients.
@@ -776,7 +776,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorGeneric.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong. I try again.'**
+  /// **'Something went wrong. Try again.'**
   String get errorGeneric;
 
   /// No description provided for @retry.

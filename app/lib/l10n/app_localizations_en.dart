@@ -16,23 +16,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tagline => 'Field service orders that work without signal';
 
   @override
-  String get landingTitle => 'My day on the road, in one sheet';
+  String get landingTitle => 'Day on the road, in one sheet';
 
   @override
   String get landingBody =>
-      'I see my route, open each job sheet, tick the checklist, photograph before and after, collect the signature and charge — even offline. When the signal returns, I sync everything.';
+      'Route, a sheet for each job, checklist, before-and-after photos, signature and charging — even offline. When the signal returns, everything syncs.';
 
   @override
   String get landingRoute => 'Today\'s route';
 
   @override
-  String get startNow => 'I start now';
+  String get startNow => 'Start now';
 
   @override
-  String get iHaveAccount => 'I already have an account';
+  String get iHaveAccount => 'Access account';
 
   @override
-  String get loginTitle => 'I sign in to my route';
+  String get loginTitle => 'Sign in';
 
   @override
   String get email => 'Email';
@@ -44,26 +44,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enter => 'Sign in';
 
   @override
-  String get createAccount => 'I create my company account';
+  String get createAccount => 'Create company account';
 
   @override
   String get companyName => 'Company name';
 
   @override
-  String get yourName => 'My name';
+  String get yourName => 'Name';
 
   @override
-  String get forgotPassword => 'I forgot my password';
+  String get forgotPassword => 'Recover password';
 
   @override
-  String get recoverTitle => 'I recover my password';
+  String get recoverTitle => 'Recover password';
 
   @override
-  String get recoverBody =>
-      'I enter my email and receive a link to choose a new password.';
+  String get recoverBody => 'Email to receive a new-password link.';
 
   @override
-  String get sendRecovery => 'Send me the link';
+  String get sendRecovery => 'Send link';
 
   @override
   String get recoverySent =>
@@ -73,7 +72,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get back => 'Back';
 
   @override
-  String get routeToday => 'My route';
+  String get routeToday => 'Route';
 
   @override
   String get agenda => 'Agenda';
@@ -99,7 +98,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get syncNow => 'I sync now';
+  String get syncNow => 'Sync now';
 
   @override
   String get syncedOk => 'Everything is synced.';
@@ -109,17 +108,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conflictBody =>
-      'This sheet changed on the server while I worked offline. I review both versions before deciding.';
+      'This sheet changed on the server during offline work. Review both versions before deciding.';
 
   @override
   String get savedOffline =>
-      'Saved on this device. I sync when the signal returns.';
+      'Saved on this device. Sync when the signal returns.';
 
   @override
   String get newOrder => 'New job';
 
   @override
-  String get orderTitle => 'What am I going to do?';
+  String get orderTitle => 'Job';
 
   @override
   String get client => 'Client';
@@ -152,10 +151,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photosAfter => 'Photos after';
 
   @override
-  String get takePhoto => 'I take a photo';
+  String get takePhoto => 'Take photo';
 
   @override
-  String get chooseGallery => 'I choose from the gallery';
+  String get chooseGallery => 'Choose from gallery';
 
   @override
   String get signature => 'Client signature';
@@ -176,7 +175,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancel => 'Cancel';
 
   @override
-  String get partsUsed => 'Parts I used';
+  String get partsUsed => 'Parts used';
 
   @override
   String get addPart => 'Add part';
@@ -206,19 +205,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusCancelled => 'Cancelled';
 
   @override
-  String get iAmOnTheWay => 'I am on my way';
+  String get iAmOnTheWay => 'On the way';
 
   @override
-  String get iStarted => 'I started the job';
+  String get iStarted => 'Start job';
 
   @override
-  String get iPause => 'I pause';
+  String get iPause => 'Pause';
 
   @override
-  String get iFinish => 'I finished the job';
+  String get iFinish => 'Finish job';
 
   @override
-  String get openMap => 'Open in my map app';
+  String get openMap => 'Open in map app';
 
   @override
   String get newClient => 'New client';
@@ -299,7 +298,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get method => 'Method';
 
   @override
-  String get payPartial => 'I record a payment';
+  String get payPartial => 'Record payment';
 
   @override
   String get receipt => 'Receipt';
@@ -340,10 +339,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roleManager => 'Manager';
 
   @override
-  String get logout => 'I sign out';
+  String get logout => 'Sign out';
 
   @override
-  String get emptyRoute => 'No jobs on my route today. I add the first one.';
+  String get emptyRoute => 'No jobs on the route today. Add the first one.';
 
   @override
   String get emptyClients => 'No clients yet.';
@@ -355,7 +354,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loading => 'Loading…';
 
   @override
-  String get errorGeneric => 'Something went wrong. I try again.';
+  String get errorGeneric => 'Something went wrong. Try again.';
 
   @override
   String get retry => 'Try again';
