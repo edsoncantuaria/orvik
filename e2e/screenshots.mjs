@@ -28,7 +28,7 @@ async function shot(name, width, height, actions) {
 
 async function login(page) {
   await page.getByText('Acessar conta').click();
-  await page.getByText('Entrar').waitFor({ timeout: 30_000 });
+  await page.getByRole('button', { name: 'Entrar' }).waitFor({ timeout: 30_000 });
   const fields = page.locator('input');
   await page.waitForTimeout(600);
   await fields.nth(0).fill(demo.email);

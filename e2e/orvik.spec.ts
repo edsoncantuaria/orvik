@@ -24,7 +24,7 @@ async function login(page: Page) {
   await page.goto(`${WEB}/?semantics=1`);
   await expect(page.getByText('Acessar conta')).toBeVisible({ timeout: 30_000 });
   await page.getByText('Acessar conta').click();
-  await expect(page.getByText('Entrar')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Entrar' })).toBeVisible();
   const fields = page.locator('input');
   await page.waitForTimeout(600);
   await fields.nth(0).fill(demo.email);
@@ -59,6 +59,41 @@ test('ficha da OS abre com checklist e fotos', async ({ page }) => {
   await page.mouse.up();
   await page.waitForTimeout(800);
   await waitLabel(page, 'Fotos de antes');
+});
+
+test('rota sem aba Agenda: seletor de dias e Nova ordem no topo', async ({ page }) => {
+  await login(page);
+  await expect(page.getByText('Nova ordem')).toBeVisible();
+  const hasAgenda = await page.evaluate(() =>
+    [...document.querySelectorAll('flt-semantics')]
+      .some((el) => (el.getAttribute('aria-label') ?? '').trim() === 'Agenda'));
+  expect(hasAgenda).toBe(false);
+  await waitLabel(page, 'Padaria Trigo Real');
+});
+
+test('clientes com busca filtra a lista', async ({ page }) => {
+  await login(page);
+  await page.getByText('Clientes').first().click();
+  await waitLabel(page, 'Padaria Trigo Real');
+  const search = page.locator('input').first();
+  await search.fill('Padaria');
+  await page.waitForTimeout(800);
+  const hasClinica = await page.evaluate(() =>
+    [...document.querySelectorAll('flt-semantics')]
+      .some((el) => (el.getAttribute('aria-label') ?? '').includes('Clínica Vida Plena')));
+  expect(hasClinica).toBe(false);
+  await waitLabel(page, 'Padaria Trigo Real');
+  await search.fill('zzz-inexistente');
+  await expect(page.getByText('Nada encontrado para esta busca.')).toBeVisible({ timeout: 30_000 });
+});
+
+test('cobrança em abas com menu de relatórios', async ({ page }) => {
+  await login(page);
+  await page.getByText('Cobrança').first().click();
+  await expect(page.getByRole('button', { name: 'Orçamentos', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Cobranças', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Cobranças', exact: true }).click();
+  await expect(page.getByRole('button', { name: /Nova cobrança/ })).toBeVisible();
 });
 
 test('largura 390 sem overflow horizontal na landing', async ({ page }) => {
