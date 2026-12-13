@@ -41,7 +41,7 @@ void main() {
     expect(restored.payload['status'], 'concluida');
   });
 
-  testWidgets('landing shows route sheet and first-person actions in pt-BR',
+  testWidgets('landing shows route sheet and neutral actions in pt-BR',
       (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
@@ -50,7 +50,7 @@ void main() {
     await tester.pumpWidget(OrvikApp(state: state));
     await tester.pumpAndSettle();
     expect(find.text('Orvik'), findsOneWidget);
-    expect(find.text('Eu começo agora'), findsOneWidget);
+    expect(find.text('Começar agora'), findsOneWidget);
     expect(find.text('Rota de hoje'), findsOneWidget);
     expect(find.text('Padaria Trigo Real'), findsOneWidget);
   });

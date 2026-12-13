@@ -17,7 +17,7 @@ async function shot(name, width, height, actions) {
     }
   });
   await page.goto(`${WEB}/?semantics=1`);
-  await page.getByText('Meu dia na rua, numa ficha só').waitFor({ timeout: 30_000 });
+  await page.getByText('Dia na rua, numa ficha só').waitFor({ timeout: 30_000 });
   await page.waitForTimeout(600);
   if (actions) await actions(page);
   await page.waitForTimeout(600);
@@ -27,8 +27,8 @@ async function shot(name, width, height, actions) {
 }
 
 async function login(page) {
-  await page.getByText('Já tenho conta').click();
-  await page.getByText('Entro na minha rota').waitFor({ timeout: 30_000 });
+  await page.getByText('Acessar conta').click();
+  await page.getByText('Entrar').waitFor({ timeout: 30_000 });
   const fields = page.locator('input');
   await page.waitForTimeout(600);
   await fields.nth(0).fill(demo.email);

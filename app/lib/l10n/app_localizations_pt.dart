@@ -16,23 +16,23 @@ class AppLocalizationsPt extends AppLocalizations {
   String get tagline => 'Ordens de serviço de campo que funcionam sem sinal';
 
   @override
-  String get landingTitle => 'Meu dia na rua, numa ficha só';
+  String get landingTitle => 'Dia na rua, numa ficha só';
 
   @override
   String get landingBody =>
-      'Vejo minha rota, abro cada ficha, marco o checklist, fotografo antes e depois, colho a assinatura e cobro — mesmo sem internet. Quando o sinal volta, sincronizo tudo.';
+      'Rota, ficha de cada serviço, checklist, fotos de antes e depois, assinatura e cobrança — mesmo sem internet. Com o sinal de volta, sincronização de tudo.';
 
   @override
   String get landingRoute => 'Rota de hoje';
 
   @override
-  String get startNow => 'Eu começo agora';
+  String get startNow => 'Começar agora';
 
   @override
-  String get iHaveAccount => 'Já tenho conta';
+  String get iHaveAccount => 'Acessar conta';
 
   @override
-  String get loginTitle => 'Entro na minha rota';
+  String get loginTitle => 'Entrar';
 
   @override
   String get email => 'E-mail';
@@ -44,26 +44,25 @@ class AppLocalizationsPt extends AppLocalizations {
   String get enter => 'Entrar';
 
   @override
-  String get createAccount => 'Crio a conta da minha empresa';
+  String get createAccount => 'Criar conta da empresa';
 
   @override
   String get companyName => 'Nome da empresa';
 
   @override
-  String get yourName => 'Meu nome';
+  String get yourName => 'Nome';
 
   @override
-  String get forgotPassword => 'Esqueci minha senha';
+  String get forgotPassword => 'Recuperar senha';
 
   @override
-  String get recoverTitle => 'Recupero minha senha';
+  String get recoverTitle => 'Recuperar senha';
 
   @override
-  String get recoverBody =>
-      'Informo meu e-mail e recebo um link para escolher uma nova senha.';
+  String get recoverBody => 'E-mail para receber um link de nova senha.';
 
   @override
-  String get sendRecovery => 'Enviar o link para mim';
+  String get sendRecovery => 'Enviar link';
 
   @override
   String get recoverySent =>
@@ -73,7 +72,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get back => 'Voltar';
 
   @override
-  String get routeToday => 'Minha rota';
+  String get routeToday => 'Rota';
 
   @override
   String get agenda => 'Agenda';
@@ -99,7 +98,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get syncNow => 'Sincronizo agora';
+  String get syncNow => 'Sincronizar agora';
 
   @override
   String get syncedOk => 'Tudo sincronizado.';
@@ -109,17 +108,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get conflictBody =>
-      'Esta ficha mudou no servidor enquanto eu trabalhava offline. Reviso as duas versões antes de decidir.';
+      'Esta ficha mudou no servidor durante o trabalho offline. Revisar as duas versões antes de decidir.';
 
   @override
   String get savedOffline =>
-      'Guardado neste aparelho. Sincronizo quando o sinal voltar.';
+      'Guardado neste aparelho. Sincronização quando o sinal voltar.';
 
   @override
   String get newOrder => 'Nova ordem';
 
   @override
-  String get orderTitle => 'O que vou fazer?';
+  String get orderTitle => 'Serviço';
 
   @override
   String get client => 'Cliente';
@@ -152,10 +151,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get photosAfter => 'Fotos de depois';
 
   @override
-  String get takePhoto => 'Tiro uma foto';
+  String get takePhoto => 'Tirar foto';
 
   @override
-  String get chooseGallery => 'Escolho da galeria';
+  String get chooseGallery => 'Escolher da galeria';
 
   @override
   String get signature => 'Assinatura do cliente';
@@ -176,7 +175,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get cancel => 'Cancelar';
 
   @override
-  String get partsUsed => 'Peças que usei';
+  String get partsUsed => 'Peças utilizadas';
 
   @override
   String get addPart => 'Adicionar peça';
@@ -206,19 +205,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get statusCancelled => 'Cancelada';
 
   @override
-  String get iAmOnTheWay => 'Estou a caminho';
+  String get iAmOnTheWay => 'A caminho';
 
   @override
-  String get iStarted => 'Comecei o serviço';
+  String get iStarted => 'Iniciar serviço';
 
   @override
-  String get iPause => 'Pauso';
+  String get iPause => 'Pausar';
 
   @override
-  String get iFinish => 'Concluí o serviço';
+  String get iFinish => 'Concluir serviço';
 
   @override
-  String get openMap => 'Abrir no meu mapa';
+  String get openMap => 'Abrir no mapa';
 
   @override
   String get newClient => 'Novo cliente';
@@ -299,7 +298,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get method => 'Método';
 
   @override
-  String get payPartial => 'Registro um pagamento';
+  String get payPartial => 'Registrar pagamento';
 
   @override
   String get receipt => 'Recibo';
@@ -340,11 +339,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get roleManager => 'Gestor';
 
   @override
-  String get logout => 'Saio da conta';
+  String get logout => 'Sair da conta';
 
   @override
   String get emptyRoute =>
-      'Nenhuma ordem na minha rota de hoje. Adiciono a primeira.';
+      'Nenhuma ordem na rota de hoje. Adicionar a primeira.';
 
   @override
   String get emptyClients => 'Nenhum cliente ainda.';
@@ -356,7 +355,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get loading => 'Carregando…';
 
   @override
-  String get errorGeneric => 'Algo deu errado. Tento de novo.';
+  String get errorGeneric => 'Algo deu errado. Tentar de novo.';
 
   @override
   String get retry => 'Tentar de novo';
@@ -388,23 +387,23 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get tagline => 'Ordens de serviço de campo que funcionam sem sinal';
 
   @override
-  String get landingTitle => 'Meu dia na rua, numa ficha só';
+  String get landingTitle => 'Dia na rua, numa ficha só';
 
   @override
   String get landingBody =>
-      'Vejo minha rota, abro cada ficha, marco o checklist, fotografo antes e depois, colho a assinatura e cobro — mesmo sem internet. Quando o sinal volta, sincronizo tudo.';
+      'Rota, ficha de cada serviço, checklist, fotos de antes e depois, assinatura e cobrança — mesmo sem internet. Com o sinal de volta, sincronização de tudo.';
 
   @override
   String get landingRoute => 'Rota de hoje';
 
   @override
-  String get startNow => 'Eu começo agora';
+  String get startNow => 'Começar agora';
 
   @override
-  String get iHaveAccount => 'Já tenho conta';
+  String get iHaveAccount => 'Acessar conta';
 
   @override
-  String get loginTitle => 'Entro na minha rota';
+  String get loginTitle => 'Entrar';
 
   @override
   String get email => 'E-mail';
@@ -416,26 +415,25 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get enter => 'Entrar';
 
   @override
-  String get createAccount => 'Crio a conta da minha empresa';
+  String get createAccount => 'Criar conta da empresa';
 
   @override
   String get companyName => 'Nome da empresa';
 
   @override
-  String get yourName => 'Meu nome';
+  String get yourName => 'Nome';
 
   @override
-  String get forgotPassword => 'Esqueci minha senha';
+  String get forgotPassword => 'Recuperar senha';
 
   @override
-  String get recoverTitle => 'Recupero minha senha';
+  String get recoverTitle => 'Recuperar senha';
 
   @override
-  String get recoverBody =>
-      'Informo meu e-mail e recebo um link para escolher uma nova senha.';
+  String get recoverBody => 'E-mail para receber um link de nova senha.';
 
   @override
-  String get sendRecovery => 'Enviar o link para mim';
+  String get sendRecovery => 'Enviar link';
 
   @override
   String get recoverySent =>
@@ -445,7 +443,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get back => 'Voltar';
 
   @override
-  String get routeToday => 'Minha rota';
+  String get routeToday => 'Rota';
 
   @override
   String get agenda => 'Agenda';
@@ -471,7 +469,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get syncNow => 'Sincronizo agora';
+  String get syncNow => 'Sincronizar agora';
 
   @override
   String get syncedOk => 'Tudo sincronizado.';
@@ -481,17 +479,17 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get conflictBody =>
-      'Esta ficha mudou no servidor enquanto eu trabalhava offline. Reviso as duas versões antes de decidir.';
+      'Esta ficha mudou no servidor durante o trabalho offline. Revisar as duas versões antes de decidir.';
 
   @override
   String get savedOffline =>
-      'Guardado neste aparelho. Sincronizo quando o sinal voltar.';
+      'Guardado neste aparelho. Sincronização quando o sinal voltar.';
 
   @override
   String get newOrder => 'Nova ordem';
 
   @override
-  String get orderTitle => 'O que vou fazer?';
+  String get orderTitle => 'Serviço';
 
   @override
   String get client => 'Cliente';
@@ -524,10 +522,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get photosAfter => 'Fotos de depois';
 
   @override
-  String get takePhoto => 'Tiro uma foto';
+  String get takePhoto => 'Tirar foto';
 
   @override
-  String get chooseGallery => 'Escolho da galeria';
+  String get chooseGallery => 'Escolher da galeria';
 
   @override
   String get signature => 'Assinatura do cliente';
@@ -548,7 +546,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get cancel => 'Cancelar';
 
   @override
-  String get partsUsed => 'Peças que usei';
+  String get partsUsed => 'Peças utilizadas';
 
   @override
   String get addPart => 'Adicionar peça';
@@ -578,19 +576,19 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get statusCancelled => 'Cancelada';
 
   @override
-  String get iAmOnTheWay => 'Estou a caminho';
+  String get iAmOnTheWay => 'A caminho';
 
   @override
-  String get iStarted => 'Comecei o serviço';
+  String get iStarted => 'Iniciar serviço';
 
   @override
-  String get iPause => 'Pauso';
+  String get iPause => 'Pausar';
 
   @override
-  String get iFinish => 'Concluí o serviço';
+  String get iFinish => 'Concluir serviço';
 
   @override
-  String get openMap => 'Abrir no meu mapa';
+  String get openMap => 'Abrir no mapa';
 
   @override
   String get newClient => 'Novo cliente';
@@ -671,7 +669,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get method => 'Método';
 
   @override
-  String get payPartial => 'Registro um pagamento';
+  String get payPartial => 'Registrar pagamento';
 
   @override
   String get receipt => 'Recibo';
@@ -712,11 +710,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get roleManager => 'Gestor';
 
   @override
-  String get logout => 'Saio da conta';
+  String get logout => 'Sair da conta';
 
   @override
   String get emptyRoute =>
-      'Nenhuma ordem na minha rota de hoje. Adiciono a primeira.';
+      'Nenhuma ordem na rota de hoje. Adicionar a primeira.';
 
   @override
   String get emptyClients => 'Nenhum cliente ainda.';
@@ -728,7 +726,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get loading => 'Carregando…';
 
   @override
-  String get errorGeneric => 'Algo deu errado. Tento de novo.';
+  String get errorGeneric => 'Algo deu errado. Tentar de novo.';
 
   @override
   String get retry => 'Tentar de novo';

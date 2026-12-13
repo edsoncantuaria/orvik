@@ -27,8 +27,7 @@
 - **Map**: no embedded map and no invented geolocation. The route stop
   links out through `MAP_LINK_TEMPLATE` with the typed address.
 - **i18n**: gen-l10n with `app_en.arb` as template, `app_pt.arb`,
-  `app_pt_BR.arb` and `app_es.arb`; first-person copy where the user is
-  the one speaking ("I am on my way", "Estou a caminho").
+  `app_pt_BR.arb` and `app_es.arb`; neutral copy in interface labels ("On the way", "A caminho").
 - **Semantics opt-in**: `?semantics=1` forces the accessibility tree on
   web, which the Playwright suite and screenshots use; it is also what a
   screen-reader user gets when enabling accessibility.
