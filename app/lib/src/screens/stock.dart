@@ -1,0 +1,159 @@
+import 'package:flutter/material.dart';
+
+import '../../l10n/app_localizations.dart';
+import '../store.dart';
+import '../theme.dart';
+import '../widgets.dart';
+
+class StockScreen extends StatelessWidget {
+  const StockScreen({super.key, required this.state});
+  final AppState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.stock,
+          style: const TextStyle(fontWeight: FontWeight.w700))),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _newPart(context),
+        backgroundColor: OrvikColors.action,
+        foregroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
+        icon: const Icon(Icons.add),
+        label: Text(l10n.newPart),
+      ),
+      body: state.parts.isEmpty
+          ? EmptyState(icon: Icons.inventory_2_outlined, message: l10n.emptyStock)
+          : ListView.separated(
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 90),
+              itemCount: state.parts.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 10),
+              itemBuilder: (context, i) {
+                final part = state.parts[i];
+                return Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: OrvikColors.surface,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: OrvikColors.line),
+                  ),
+                  child: Row(children: [
+                    InkWell(
+                      onTap: () async {
+                        final file = await pickPhoto(context);
+                        if (file == null) return;
+                        await state.api.uploadPhoto('/api/parts/${part.id}/photo',
+                            await file.readAsBytes(), file.name);
+                        await state.refreshAll();
+                      },
+                      child: PhotoThumb(url: state.api.mediaUrl(part.photoPath),
+                          size: 52, label: part.name),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(part.name, style: const TextStyle(
+                          fontSize: 16.5, fontWeight: FontWeight.w700)),
+                      Text('${part.sku} · ${money(part.priceCents, state.localeCode)}',
+                          style: tabular.copyWith(color: OrvikColors.inkSoft)),
+                      if (part.low)
+                        Row(children: [
+                          const Icon(Icons.warning_amber_outlined,
+                              size: 16, color: OrvikColors.warn),
+                          const SizedBox(width: 5),
+                          Text(l10n.lowStock, style: const TextStyle(
+                              color: OrvikColors.warn, fontWeight: FontWeight.w600)),
+                        ]),
+                    ])),
+                    Column(children: [
+                      Text('${part.stock}',
+                          style: tabular.copyWith(
+                              fontSize: 22, fontWeight: FontWeight.w700,
+                              color: part.low ? OrvikColors.warn : OrvikColors.ink)),
+                      Text(l10n.stockQty, style: const TextStyle(
+                          fontSize: 12, color: OrvikColors.inkSoft)),
+                    ]),
+                    const SizedBox(width: 6),
+                    Column(children: [
+                      IconButton(
+                        icon: const Icon(Icons.add_circle_outline,
+                            color: OrvikColors.action),
+                        onPressed: () async {
+                          await state.api
+                              .post('/api/parts/${part.id}/stock', {'delta': 1});
+                          await state.refreshAll();
+                        },
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.remove_circle_outline,
+                            color: OrvikColors.inkSoft),
+                        onPressed: () async {
+                          await state.api
+                              .post('/api/parts/${part.id}/stock', {'delta': -1});
+                          await state.refreshAll();
+                        },
+                      ),
+                    ]),
+                  ]),
+                );
+              },
+            ),
+    );
+  }
+
+  Future<void> _newPart(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final name = TextEditingController();
+    final sku = TextEditingController();
+    final stock = TextEditingController(text: '0');
+    final minStock = TextEditingController(text: '1');
+    final price = TextEditingController(text: '0');
+    await showModalBottomSheet<void>(
+      context: context, isScrollControlled: true,
+      backgroundColor: OrvikColors.surface,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(8))),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(20, 20, 20,
+              20 + MediaQuery.viewInsetsOf(ctx).bottom),
+          child: SingleChildScrollView(
+            child: Column(mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(l10n.newPart,
+                  style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 18),
+              OrvikField(label: l10n.parts, controller: name),
+              OrvikField(label: l10n.sku, controller: sku),
+              Row(children: [
+                Expanded(child: OrvikField(label: l10n.stockQty, controller: stock,
+                    keyboardType: TextInputType.number)),
+                const SizedBox(width: 14),
+                Expanded(child: OrvikField(label: l10n.minStock, controller: minStock,
+                    keyboardType: TextInputType.number)),
+              ]),
+              OrvikField(label: '${l10n.price} (R\$)', controller: price,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true)),
+              SizedBox(width: double.infinity, child: OrvikButton(
+                label: l10n.save, icon: Icons.inventory_2_outlined,
+                onPressed: () async {
+                  final priceValue =
+                      double.tryParse(price.text.replaceAll(',', '.')) ?? 0;
+                  await state.api.post('/api/parts', {
+                    'name': name.text, 'sku': sku.text,
+                    'stock': int.tryParse(stock.text) ?? 0,
+                    'minStock': int.tryParse(minStock.text) ?? 0,
+                    'priceCents': (priceValue * 100).round(),
+                  });
+                  await state.refreshAll();
+                  if (ctx.mounted) Navigator.pop(ctx);
+                },
+              )),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}
