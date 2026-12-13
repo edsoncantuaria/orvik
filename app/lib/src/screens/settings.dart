@@ -16,7 +16,7 @@ class SettingsScreen extends StatelessWidget {
     final company = state.company;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settings,
-          style: const TextStyle(fontWeight: FontWeight.w700))),
+          style: const TextStyle(fontWeight: FontWeight.w600))),
       body: ListView(padding: const EdgeInsets.only(bottom: 36), children: [
         SectionTitle(l10n.company),
         Container(
@@ -24,7 +24,7 @@ class SettingsScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: OrvikColors.surface,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(6),
             border: Border.all(color: OrvikColors.line),
           ),
           child: Row(children: [
@@ -56,7 +56,7 @@ class SettingsScreen extends StatelessWidget {
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
               Text(company?.name ?? 'Orvik', style: const TextStyle(
-                  fontSize: 18, fontWeight: FontWeight.w700)),
+                  fontSize: 15, fontWeight: FontWeight.w600)),
               Text('${state.user?.name ?? ''} · '
                   '${state.user?.isManager == true ? l10n.roleManager : l10n.roleTechnician}',
                   style: const TextStyle(color: OrvikColors.inkSoft)),
@@ -71,7 +71,7 @@ class SettingsScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: OrvikColors.surface,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(6),
             border: Border.all(color: OrvikColors.line),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -96,7 +96,7 @@ class SettingsScreen extends StatelessWidget {
                   ])),
               const SizedBox(height: 6),
               Text(l10n.conflictBody,
-                  style: const TextStyle(color: OrvikColors.inkSoft, fontSize: 14)),
+                  style: const TextStyle(color: OrvikColors.inkSoft, fontSize: 13)),
             ],
             const SizedBox(height: 14),
             OrvikButton(label: l10n.syncNow, icon: Icons.sync_outlined,
@@ -115,23 +115,23 @@ class SettingsScreen extends StatelessWidget {
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: OrvikColors.surface,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(6),
                 border: Border.all(color: OrvikColors.line),
               ),
               child: Row(children: [
                 CircleAvatar(
                   backgroundColor: OrvikColors.surfaceAlt,
                   child: Text(member.name.isEmpty ? '?' : member.name[0],
-                      style: const TextStyle(color: OrvikColors.field,
-                          fontWeight: FontWeight.w700)),
+                      style: const TextStyle(color: OrvikColors.ink,
+                          fontWeight: FontWeight.w600)),
                 ),
                 const SizedBox(width: 13),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                   Text(member.name, style: const TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.w700)),
+                      fontSize: 13, fontWeight: FontWeight.w600)),
                   Text(member.email, style: const TextStyle(
-                      color: OrvikColors.inkSoft, fontSize: 14)),
+                      color: OrvikColors.inkSoft, fontSize: 13)),
                 ])),
                 Text(member.isManager ? l10n.roleManager : l10n.roleTechnician,
                     style: const TextStyle(fontWeight: FontWeight.w600,
@@ -151,7 +151,7 @@ class SettingsScreen extends StatelessWidget {
                 selectedColor: OrvikColors.surfaceAlt,
                 side: const BorderSide(color: OrvikColors.line),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(7)),
+                    borderRadius: BorderRadius.circular(6)),
                 onSelected: (_) => state.setLocale(code),
               ),
           ]),
@@ -193,7 +193,7 @@ class SettingsScreen extends StatelessWidget {
               child: Column(mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(l10n.newUser,
-                    style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700)),
+                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 18),
                 OrvikField(label: l10n.yourName, controller: name),
                 OrvikField(label: l10n.email, controller: email,
@@ -205,7 +205,7 @@ class SettingsScreen extends StatelessWidget {
                     selected: role == 'tecnico',
                     selectedColor: OrvikColors.surfaceAlt,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(7)),
+                        borderRadius: BorderRadius.circular(6)),
                     onSelected: (_) => setState(() => role = 'tecnico'),
                   ),
                   ChoiceChip(
@@ -213,7 +213,7 @@ class SettingsScreen extends StatelessWidget {
                     selected: role == 'gestor',
                     selectedColor: OrvikColors.surfaceAlt,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(7)),
+                        borderRadius: BorderRadius.circular(6)),
                     onSelected: (_) => setState(() => role = 'gestor'),
                   ),
                 ]),

@@ -1,31 +1,33 @@
 import 'package:flutter/material.dart';
 
-/// Orvik identity: deep olive field (hue ~109) on the landing, dense neutral
-/// app with olive/lime as contained accent. Radius 6-8, thin borders,
-/// tabular numbers, AA contrast, reduced-motion respected by callers.
+/// Orvik enterprise identity: white/#F7F8FA surfaces, #E3E6EA borders,
+/// Inter 13, dark-orange accent contained to action/focus/active marks.
+/// Token names kept from the previous identity; values are the pattern.
 abstract final class OrvikColors {
-  static const field = Color(0xFF1E4A14); // oliva profundo, matiz 109
-  static const fieldDeep = Color(0xFF122E0B);
-  static const fieldSoft = Color(0xFF2C5A1E);
-  static const action = Color(0xFF3F6B1A);
-  static const lime = Color(0xFFB9D96B);
-  static const cream = Color(0xFFF2F0DF);
-  static const appBg = Color(0xFFE9EBE2);
-  static const surface = Color(0xFFF8F9F4);
-  static const surfaceAlt = Color(0xFFEFF1E6);
-  static const ink = Color(0xFF1B2114);
-  static const inkSoft = Color(0xFF4E5942);
-  static const line = Color(0xFFD3D8C6);
-  static const ok = Color(0xFF3F6B1A);
-  static const warn = Color(0xFF7A5A08);
-  static const danger = Color(0xFFA33B12);
+  static const field = Color(0xFFFFFFFF); // sidebar/landing surface
+  static const fieldDeep = Color(0xFF1F2328); // primary neutral
+  static const fieldSoft = Color(0xFFEEF0F3); // hover/active surface
+  static const action = Color(0xFFB44A12); // dark orange accent
+  static const actionHover = Color(0xFF96400F);
+  static const lime = Color(0xFFB44A12); // accent (legacy name)
+  static const cream = Color(0xFF1A1D21); // ink on light (legacy name)
+  static const appBg = Color(0xFFF7F8FA);
+  static const surface = Color(0xFFFFFFFF);
+  static const surfaceAlt = Color(0xFFF7F8FA);
+  static const ink = Color(0xFF1A1D21);
+  static const inkSoft = Color(0xFF5F6B7A);
+  static const line = Color(0xFFE3E6EA);
+  static const lineStrong = Color(0xFFC9D1D9);
+  static const ok = Color(0xFF1A7F37);
+  static const warn = Color(0xFFB54708);
+  static const danger = Color(0xFFB42318);
 }
 
 ThemeData orvikTheme() {
   const scheme = ColorScheme.light(
     primary: OrvikColors.action,
     onPrimary: Colors.white,
-    secondary: OrvikColors.field,
+    secondary: OrvikColors.fieldDeep,
     surface: OrvikColors.surface,
     onSurface: OrvikColors.ink,
     error: OrvikColors.danger,
@@ -34,23 +36,89 @@ ThemeData orvikTheme() {
   final base = ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    fontFamily: 'Barlow',
+    fontFamily: 'Inter',
     scaffoldBackgroundColor: OrvikColors.appBg,
   );
   return base.copyWith(
-    textTheme: base.textTheme.apply(
-      fontFamily: 'Barlow',
-      bodyColor: OrvikColors.ink,
-      displayColor: OrvikColors.ink,
-    ),
+    textTheme: base.textTheme
+        .apply(
+          fontFamily: 'Inter',
+          bodyColor: OrvikColors.ink,
+          displayColor: OrvikColors.ink,
+        )
+        .copyWith(
+          bodyMedium: const TextStyle(fontSize: 13, height: 1.45),
+          bodyLarge: const TextStyle(fontSize: 13, height: 1.45),
+          titleMedium: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+          ),
+          titleLarge: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
     appBarTheme: const AppBarTheme(
       backgroundColor: OrvikColors.surface,
       foregroundColor: OrvikColors.ink,
       elevation: 0,
       scrolledUnderElevation: 0,
+      titleTextStyle: TextStyle(
+        fontFamily: 'Inter',
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        color: OrvikColors.ink,
+      ),
       shape: Border(bottom: BorderSide(color: OrvikColors.line)),
     ),
     dividerTheme: const DividerThemeData(color: OrvikColors.line, thickness: 1),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: OrvikColors.surface,
+      indicatorColor: OrvikColors.fieldSoft,
+      elevation: 0,
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => TextStyle(
+          fontFamily: 'Inter',
+          fontSize: 12,
+          fontWeight: states.contains(WidgetState.selected)
+              ? FontWeight.w600
+              : FontWeight.w400,
+          color: states.contains(WidgetState.selected)
+              ? OrvikColors.ink
+              : OrvikColors.inkSoft,
+        ),
+      ),
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(
+          size: 18,
+          color: states.contains(WidgetState.selected)
+              ? OrvikColors.action
+              : OrvikColors.inkSoft,
+        ),
+      ),
+    ),
+    checkboxTheme: CheckboxThemeData(
+      fillColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? OrvikColors.action
+            : Colors.transparent,
+      ),
+      side: const BorderSide(color: OrvikColors.lineStrong),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? Colors.white
+            : OrvikColors.inkSoft,
+      ),
+      trackColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? OrvikColors.action
+            : OrvikColors.fieldSoft,
+      ),
+      trackOutlineColor: const WidgetStatePropertyAll(OrvikColors.line),
+    ),
   );
 }
 

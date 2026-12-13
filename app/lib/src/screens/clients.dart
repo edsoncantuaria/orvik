@@ -15,12 +15,12 @@ class ClientsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.clients,
-          style: const TextStyle(fontWeight: FontWeight.w700))),
+          style: const TextStyle(fontWeight: FontWeight.w600))),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _newClient(context),
         backgroundColor: OrvikColors.action,
         foregroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         icon: const Icon(Icons.add),
         label: Text(l10n.newClient),
       ),
@@ -34,15 +34,15 @@ class ClientsScreen extends StatelessWidget {
                 final client = state.clients[i];
                 return Material(
                   color: OrvikColors.surface,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(6),
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(6),
                     onTap: () => Navigator.push(context, MaterialPageRoute(
                         builder: (_) => ClientDetailScreen(state: state, client: client))),
                     child: Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(6),
                         border: Border.all(color: OrvikColors.line),
                       ),
                       child: Row(children: [
@@ -52,13 +52,13 @@ class ClientsScreen extends StatelessWidget {
                         Expanded(child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text(client.name, style: const TextStyle(
-                              fontSize: 17, fontWeight: FontWeight.w700)),
+                              fontSize: 14, fontWeight: FontWeight.w600)),
                           if (client.address.isNotEmpty)
                             Text(client.address, style: const TextStyle(
-                                color: OrvikColors.inkSoft, fontSize: 14.5)),
+                                color: OrvikColors.inkSoft, fontSize: 13)),
                           if (client.phone.isNotEmpty)
                             Text(client.phone, style: tabular.copyWith(
-                                color: OrvikColors.inkSoft, fontSize: 14)),
+                                color: OrvikColors.inkSoft, fontSize: 13)),
                         ])),
                         const Icon(Icons.chevron_right_outlined,
                             color: OrvikColors.inkSoft),
@@ -90,7 +90,7 @@ class ClientsScreen extends StatelessWidget {
             child: Column(mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(l10n.newClient,
-                  style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700)),
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
               const SizedBox(height: 18),
               OrvikField(label: l10n.clientName, controller: name),
               OrvikField(label: l10n.address, controller: address),
@@ -159,14 +159,14 @@ class _ClientDetailScreenState extends State<ClientDetailScreen> {
     final client = widget.client;
     return Scaffold(
       appBar: AppBar(title: Text(client.name,
-          style: const TextStyle(fontWeight: FontWeight.w700))),
+          style: const TextStyle(fontWeight: FontWeight.w600))),
       body: ListView(padding: const EdgeInsets.only(bottom: 36), children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(18, 18, 18, 0),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             InkWell(
               onTap: _uploadFacade,
-              borderRadius: BorderRadius.circular(7),
+              borderRadius: BorderRadius.circular(6),
               child: Stack(children: [
                 PhotoThumb(url: widget.state.api.mediaUrl(_photoPath), size: 104,
                     label: client.name),
@@ -191,7 +191,7 @@ class _ClientDetailScreenState extends State<ClientDetailScreen> {
                   color: OrvikColors.inkSoft)),
               const SizedBox(height: 8),
               if (client.address.isNotEmpty) Text(client.address,
-                  style: const TextStyle(fontSize: 15.5)),
+                  style: const TextStyle(fontSize: 13)),
               if (client.phone.isNotEmpty) Text(client.phone, style: tabular),
               if (client.email.isNotEmpty) Text(client.email),
             ])),
@@ -209,7 +209,7 @@ class _ClientDetailScreenState extends State<ClientDetailScreen> {
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: OrvikColors.surface,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(6),
                 border: Border.all(color: OrvikColors.line),
               ),
               child: Row(children: [
@@ -230,7 +230,7 @@ class _ClientDetailScreenState extends State<ClientDetailScreen> {
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                   Text(equipment.name, style: const TextStyle(
-                      fontSize: 16.5, fontWeight: FontWeight.w700)),
+                      fontSize: 16.5, fontWeight: FontWeight.w600)),
                   Text([equipment.brand, equipment.model, equipment.serial]
                       .where((v) => v.isNotEmpty).join(' · '),
                       style: const TextStyle(color: OrvikColors.inkSoft)),
@@ -260,7 +260,7 @@ class _ClientDetailScreenState extends State<ClientDetailScreen> {
             child: Column(mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(l10n.newEquipment,
-                  style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700)),
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
               const SizedBox(height: 18),
               OrvikField(label: l10n.equipment, controller: name),
               OrvikField(label: l10n.brand, controller: brand),

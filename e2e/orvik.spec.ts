@@ -40,7 +40,7 @@ test('landing mostra a rota do dia e entra na conta', async ({ page }) => {
   await expect(page.getByText('Meu dia na rua, numa ficha só')).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText('Rota de hoje')).toBeVisible();
   await login(page);
-  await waitLabel(page, 'A CAMINHO');
+  await waitLabel(page, 'A caminho');
   await waitLabel(page, 'Padaria Trigo Real');
 });
 

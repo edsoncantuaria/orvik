@@ -13,9 +13,8 @@ import 'order_form.dart';
 import 'settings.dart';
 import 'stock.dart';
 
-/// App shell: standard bottom bar on the phone, rail on wide screens.
-/// The main screen is the day route: a vertical line of stops, each stop
-/// a job sheet with its status stamp.
+/// App shell: white bottom bar on the phone, white rail on wide screens.
+/// The day route is list + detail on wide screens.
 class ShellScreen extends StatefulWidget {
   const ShellScreen({super.key, required this.state});
   final AppState state;
@@ -69,7 +68,7 @@ class _ShellScreenState extends State<ShellScreen> {
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
         backgroundColor: OrvikColors.surface,
-        indicatorColor: OrvikColors.surfaceAlt,
+        indicatorColor: OrvikColors.fieldSoft,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         destinations: destinations
             .map((d) => NavigationDestination(icon: Icon(d.$1), label: d.$2))
@@ -90,25 +89,28 @@ class _Rail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 228,
-      color: OrvikColors.field,
-      padding: const EdgeInsets.fromLTRB(16, 22, 16, 18),
+      width: 220,
+      decoration: const BoxDecoration(
+        color: OrvikColors.surface,
+        border: Border(right: BorderSide(color: OrvikColors.line)),
+      ),
+      padding: const EdgeInsets.fromLTRB(12, 16, 12, 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Container(
-            width: 36, height: 36,
+            width: 28, height: 28,
             decoration: BoxDecoration(
-                color: OrvikColors.lime, borderRadius: BorderRadius.circular(7)),
-            child: const Icon(Icons.route_outlined, color: OrvikColors.fieldDeep, size: 21),
+                color: OrvikColors.fieldDeep, borderRadius: BorderRadius.circular(6)),
+            child: const Icon(Icons.route_outlined, color: Colors.white, size: 16),
           ),
           const SizedBox(width: 10),
           const Text('Orvik', style: TextStyle(
-              color: OrvikColors.cream, fontSize: 22, fontWeight: FontWeight.w700)),
+              color: OrvikColors.cream, fontSize: 15, fontWeight: FontWeight.w600)),
         ]),
         const SizedBox(height: 8),
-        Text(company, style: const TextStyle(color: Color(0xFFC9D8B2), fontSize: 14),
+        Text(company, style: const TextStyle(color: OrvikColors.inkSoft, fontSize: 13),
             overflow: TextOverflow.ellipsis),
-        const SizedBox(height: 26),
+        const SizedBox(height: 20),
         ...destinations.indexed.map((entry) {
           final (i, d) = entry;
           final active = i == selected;
@@ -116,19 +118,20 @@ class _Rail extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 4),
             child: Material(
               color: active ? OrvikColors.fieldSoft : Colors.transparent,
-              borderRadius: BorderRadius.circular(7),
+              borderRadius: BorderRadius.circular(6),
               child: InkWell(
                 onTap: () => onSelect(i),
-                borderRadius: BorderRadius.circular(7),
+                borderRadius: BorderRadius.circular(6),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                   child: Row(children: [
-                    Icon(d.$1, size: 21,
-                        color: active ? OrvikColors.lime : OrvikColors.cream),
+                    Icon(d.$1, size: 16,
+                        color: active ? OrvikColors.action : OrvikColors.inkSoft),
                     const SizedBox(width: 12),
                     Text(d.$2, style: TextStyle(
-                        color: OrvikColors.cream, fontSize: 15.5,
-                        fontWeight: active ? FontWeight.w700 : FontWeight.w500)),
+                        color: active ? OrvikColors.ink : OrvikColors.inkSoft,
+                        fontSize: 13,
+                        fontWeight: active ? FontWeight.w600 : FontWeight.w400)),
                   ]),
                 ),
               ),
@@ -138,11 +141,11 @@ class _Rail extends StatelessWidget {
         const Spacer(),
         if (pending > 0)
           Row(children: [
-            const Icon(Icons.cloud_off_outlined, color: OrvikColors.lime, size: 18),
+            const Icon(Icons.cloud_off_outlined, color: OrvikColors.action, size: 16),
             const SizedBox(width: 8),
             Expanded(child: Text(
                 AppLocalizations.of(context).pendingSync(pending),
-                style: const TextStyle(color: Color(0xFFC9D8B2), fontSize: 13))),
+                style: const TextStyle(color: OrvikColors.inkSoft, fontSize: 13))),
           ]),
       ]),
     );
@@ -159,7 +162,7 @@ class RouteScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(l10n.routeToday, style: const TextStyle(fontWeight: FontWeight.w700)),
+          Text(l10n.routeToday, style: const TextStyle(fontWeight: FontWeight.w600)),
           Text(state.today, style: tabular.copyWith(
               fontSize: 13, color: OrvikColors.inkSoft)),
         ]),
@@ -196,13 +199,109 @@ class RouteScreen extends StatelessWidget {
                     onPressed: () => showNewOrder(context, state)),
                 ),
               ])
-            : ListView.builder(
-                padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
-                itemCount: state.route.length,
-                itemBuilder: (context, i) => _StopCard(
-                    state: state, order: state.route[i], index: i,
-                    last: i == state.route.length - 1),
+            : _RouteBody(state: state),
+      ),
+    );
+  }
+}
+
+/// List + detail: on wide screens the next stop stays open beside the list.
+class _RouteBody extends StatelessWidget {
+  const _RouteBody({required this.state});
+  final AppState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final list = ListView.builder(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+      itemCount: state.route.length,
+      itemBuilder: (context, i) => _StopCard(
+          state: state, order: state.route[i], index: i,
+          last: i == state.route.length - 1),
+    );
+    if (MediaQuery.sizeOf(context).width < 1100) return list;
+    final next = state.route.firstWhere(
+      (o) => o.status != 'concluida' && o.status != 'cancelada',
+      orElse: () => state.route.first,
+    );
+    return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Expanded(flex: 5, child: list),
+      Expanded(
+        flex: 4,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(0, 16, 16, 28),
+          child: _RouteDetail(state: state, order: next),
+        ),
+      ),
+    ]);
+  }
+}
+
+class _RouteDetail extends StatelessWidget {
+  const _RouteDetail({required this.state, required this.order});
+  final AppState state;
+  final WorkOrder order;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    Widget row(String label, String value) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            SizedBox(
+              width: 120,
+              child: Text(label,
+                  style: const TextStyle(
+                      fontSize: 12, color: OrvikColors.inkSoft)),
+            ),
+            Expanded(child: Text(value, style: const TextStyle(fontSize: 13))),
+          ]),
+        );
+    return Material(
+      color: OrvikColors.surface,
+      borderRadius: BorderRadius.circular(6),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(6),
+        onTap: () => Navigator.push(context, MaterialPageRoute(
+            builder: (_) => OrderDetailScreen(state: state, order: order))),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(color: OrvikColors.line),
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              PhotoThumb(
+                  url: state.api.mediaUrl(order.clientPhoto), size: 40,
+                  label: order.clientName),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('${order.scheduledTime} · ${order.code}',
+                      style: tabular.copyWith(
+                          fontSize: 12, color: OrvikColors.inkSoft)),
+                  Text(order.title,
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.w600)),
+                ]),
               ),
+              StatusStamp(status: order.status, small: true),
+            ]),
+            const SizedBox(height: 8),
+            const Divider(height: 1),
+            row(l10n.client, order.clientName),
+            if (order.effectiveAddress.isNotEmpty)
+              row(l10n.address, order.effectiveAddress),
+            if ((order.equipmentName ?? '').isNotEmpty)
+              row(l10n.equipment, order.equipmentName!),
+            if (order.description.isNotEmpty)
+              row(l10n.description, order.description),
+            row(l10n.checklist,
+                '${order.checklist.where((c) => c.done).length}/${order.checklist.length}'),
+          ]),
+        ),
       ),
     );
   }
@@ -222,45 +321,45 @@ class _StopCard extends StatelessWidget {
     return IntrinsicHeight(
       child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         SizedBox(
-          width: 40,
+          width: 32,
           child: Column(children: [
             Container(
-              width: 32, height: 32, alignment: Alignment.center,
+              width: 24, height: 24, alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: active ? OrvikColors.action : OrvikColors.surface,
                 shape: BoxShape.circle,
                 border: Border.all(
-                    color: active ? OrvikColors.action : OrvikColors.line, width: 1.6),
+                    color: active ? OrvikColors.action : OrvikColors.line, width: 1),
               ),
               child: Text('${index + 1}',
-                  style: tabular.copyWith(fontWeight: FontWeight.w700,
+                  style: tabular.copyWith(fontWeight: FontWeight.w600,
                       color: active ? Colors.white : OrvikColors.ink)),
             ),
             if (!last)
-              Expanded(child: Container(width: 2, color: OrvikColors.line)),
+              Expanded(child: Container(width: 1, color: OrvikColors.line)),
           ]),
         ),
         const SizedBox(width: 12),
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.only(bottom: 14),
+            padding: const EdgeInsets.only(bottom: 8),
             child: Material(
               color: OrvikColors.surface,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(6),
               child: InkWell(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(6),
                 onTap: () => Navigator.push(context, MaterialPageRoute(
                     builder: (_) => OrderDetailScreen(state: state, order: order))),
                 child: Container(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(6),
                     border: Border.all(color: OrvikColors.line),
                   ),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [
                       PhotoThumb(
-                          url: state.api.mediaUrl(order.clientPhoto), size: 46,
+                          url: state.api.mediaUrl(order.clientPhoto), size: 40,
                           label: order.clientName),
                       const SizedBox(width: 12),
                       Expanded(child: Column(
@@ -269,9 +368,9 @@ class _StopCard extends StatelessWidget {
                             style: tabular.copyWith(fontSize: 13,
                                 color: OrvikColors.inkSoft, fontWeight: FontWeight.w600)),
                         Text(order.title, style: const TextStyle(
-                            fontSize: 17, fontWeight: FontWeight.w700)),
+                            fontSize: 14, fontWeight: FontWeight.w600)),
                         Text(order.clientName, style: const TextStyle(
-                            fontSize: 14.5, color: OrvikColors.inkSoft)),
+                            fontSize: 13, color: OrvikColors.inkSoft)),
                       ])),
                       if (MediaQuery.sizeOf(context).width >= 600)
                         StatusStamp(status: order.status, small: true),
@@ -284,18 +383,18 @@ class _StopCard extends StatelessWidget {
                     if (order.effectiveAddress.isNotEmpty) ...[
                       const SizedBox(height: 10),
                       Row(children: [
-                        const Icon(Icons.place_outlined, size: 17,
-                            color: OrvikColors.action),
+                        const Icon(Icons.place_outlined, size: 16,
+                            color: OrvikColors.inkSoft),
                         const SizedBox(width: 6),
                         Expanded(child: Text(order.effectiveAddress,
-                            style: const TextStyle(fontSize: 14),
+                            style: const TextStyle(fontSize: 13),
                             overflow: TextOverflow.ellipsis)),
                       ]),
                     ],
                     if (order.conflictNote != null) ...[
                       const SizedBox(height: 10),
                       Row(children: [
-                        const Icon(Icons.warning_amber_outlined, size: 18,
+                        const Icon(Icons.warning_amber_outlined, size: 16,
                             color: OrvikColors.danger),
                         const SizedBox(width: 6),
                         Expanded(child: Text(

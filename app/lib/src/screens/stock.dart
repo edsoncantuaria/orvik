@@ -14,12 +14,12 @@ class StockScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.stock,
-          style: const TextStyle(fontWeight: FontWeight.w700))),
+          style: const TextStyle(fontWeight: FontWeight.w600))),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _newPart(context),
         backgroundColor: OrvikColors.action,
         foregroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         icon: const Icon(Icons.add),
         label: Text(l10n.newPart),
       ),
@@ -35,7 +35,7 @@ class StockScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: OrvikColors.surface,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(6),
                     border: Border.all(color: OrvikColors.line),
                   ),
                   child: Row(children: [
@@ -54,7 +54,7 @@ class StockScreen extends StatelessWidget {
                     Expanded(child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(part.name, style: const TextStyle(
-                          fontSize: 16.5, fontWeight: FontWeight.w700)),
+                          fontSize: 16.5, fontWeight: FontWeight.w600)),
                       Text('${part.sku} · ${money(part.priceCents, state.localeCode)}',
                           style: tabular.copyWith(color: OrvikColors.inkSoft)),
                       if (part.low)
@@ -69,7 +69,7 @@ class StockScreen extends StatelessWidget {
                     Column(children: [
                       Text('${part.stock}',
                           style: tabular.copyWith(
-                              fontSize: 22, fontWeight: FontWeight.w700,
+                              fontSize: 20, fontWeight: FontWeight.w600,
                               color: part.low ? OrvikColors.warn : OrvikColors.ink)),
                       Text(l10n.stockQty, style: const TextStyle(
                           fontSize: 12, color: OrvikColors.inkSoft)),
@@ -122,7 +122,7 @@ class StockScreen extends StatelessWidget {
             child: Column(mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(l10n.newPart,
-                  style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700)),
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
               const SizedBox(height: 18),
               OrvikField(label: l10n.parts, controller: name),
               OrvikField(label: l10n.sku, controller: sku),

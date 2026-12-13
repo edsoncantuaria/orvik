@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 
-export const API_PORT = 18787;
+export const API_PORT = 8787;
 export const WEB_PORT = 18788;
 export const API = `http://localhost:${API_PORT}`;
 export const WEB = `http://localhost:${WEB_PORT}`;

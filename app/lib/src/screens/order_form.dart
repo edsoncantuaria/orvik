@@ -30,7 +30,7 @@ Future<void> showNewOrder(BuildContext context, AppState state) async {
             child: Column(mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(l10n.newOrder,
-                  style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700)),
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
               const SizedBox(height: 18),
               OrvikField(label: l10n.orderTitle, controller: title),
               _PickerRow(
@@ -108,20 +108,20 @@ class _PickerRow extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(label, style: const TextStyle(
-            fontWeight: FontWeight.w600, fontSize: 14, color: OrvikColors.inkSoft)),
+            fontWeight: FontWeight.w600, fontSize: 13, color: OrvikColors.inkSoft)),
         const SizedBox(height: 6),
         InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(7),
+          borderRadius: BorderRadius.circular(6),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
             decoration: BoxDecoration(
               color: OrvikColors.surface,
-              borderRadius: BorderRadius.circular(7),
+              borderRadius: BorderRadius.circular(6),
               border: Border.all(color: OrvikColors.line),
             ),
             child: Row(children: [
-              Expanded(child: Text(value, style: const TextStyle(fontSize: 16))),
+              Expanded(child: Text(value, style: const TextStyle(fontSize: 13))),
               const Icon(Icons.expand_more_outlined, color: OrvikColors.inkSoft),
             ]),
           ),

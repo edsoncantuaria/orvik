@@ -72,7 +72,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
     final after = _order.photos.where((p) => p.kind == 'depois').toList();
     return Scaffold(
       appBar: AppBar(title: Text('${_order.code} · ${_order.scheduledTime}',
-          style: tabular.copyWith(fontWeight: FontWeight.w700))),
+          style: tabular.copyWith(fontWeight: FontWeight.w600))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 36),
         children: [
@@ -81,7 +81,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
               color: OrvikColors.surface,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(6),
               border: Border.all(color: OrvikColors.line),
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -92,19 +92,19 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                   Text(_order.title, style: const TextStyle(
-                      fontSize: 21, fontWeight: FontWeight.w700, height: 1.15)),
+                      fontSize: 17, fontWeight: FontWeight.w600, height: 1.15)),
                   const SizedBox(height: 4),
                   Text(_order.clientName, style: const TextStyle(
-                      fontSize: 15.5, color: OrvikColors.inkSoft)),
+                      fontSize: 13, color: OrvikColors.inkSoft)),
                   if (_order.equipmentName != null)
                     Text(_order.equipmentName!, style: const TextStyle(
-                        fontSize: 14.5, color: OrvikColors.inkSoft)),
+                        fontSize: 13, color: OrvikColors.inkSoft)),
                 ])),
                 StatusStamp(status: _order.status),
               ]),
               if (_order.description.isNotEmpty) ...[
                 const SizedBox(height: 12),
-                Text(_order.description, style: const TextStyle(fontSize: 15.5)),
+                Text(_order.description, style: const TextStyle(fontSize: 13)),
               ],
               if (_order.effectiveAddress.isNotEmpty) ...[
                 const SizedBox(height: 14),
@@ -112,7 +112,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                   const Icon(Icons.place_outlined, color: OrvikColors.action, size: 19),
                   const SizedBox(width: 7),
                   Expanded(child: Text(_order.effectiveAddress,
-                      style: const TextStyle(fontSize: 15))),
+                      style: const TextStyle(fontSize: 13))),
                   if (_order.mapUrl != null)
                     OrvikButton(label: l10n.openMap, filled: false,
                         icon: Icons.navigation_outlined,
@@ -125,8 +125,8 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                 Container(
                   padding: const EdgeInsets.all(13),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF7E8DF),
-                    borderRadius: BorderRadius.circular(7),
+                    color: OrvikColors.surfaceAlt,
+                    borderRadius: BorderRadius.circular(6),
                     border: Border.all(color: OrvikColors.danger),
                   ),
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -135,8 +135,8 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                     Expanded(child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(l10n.conflictTitle, style: const TextStyle(
-                          fontWeight: FontWeight.w700, color: OrvikColors.danger)),
-                      Text(l10n.conflictBody, style: const TextStyle(fontSize: 14)),
+                          fontWeight: FontWeight.w600, color: OrvikColors.danger)),
+                      Text(l10n.conflictBody, style: const TextStyle(fontSize: 13)),
                       Text(_order.conflictNote!, style: const TextStyle(
                           fontSize: 13, color: OrvikColors.inkSoft)),
                     ])),
@@ -168,7 +168,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             margin: const EdgeInsets.symmetric(horizontal: 18),
             decoration: BoxDecoration(
               color: OrvikColors.surface,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(6),
               border: Border.all(color: OrvikColors.line),
             ),
             child: Column(children: [
@@ -177,7 +177,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                     activeColor: OrvikColors.action,
                     controlAffinity: ListTileControlAffinity.leading,
                     title: Text(item.label,
-                        style: TextStyle(fontSize: 15.5,
+                        style: TextStyle(fontSize: 13,
                             decoration: item.done ? TextDecoration.lineThrough : null)),
                     onChanged: (value) async {
                       await state.toggleChecklist(_order, item, value ?? false);
@@ -215,13 +215,13 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
               onAdd: () => _addPhoto('depois')),
           SectionTitle(l10n.partsUsed,
               trailing: Text(money(_order.partsTotalCents, state.localeCode),
-                  style: tabular.copyWith(fontWeight: FontWeight.w700))),
+                  style: tabular.copyWith(fontWeight: FontWeight.w600))),
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 18),
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: OrvikColors.surface,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(6),
               border: Border.all(color: OrvikColors.line),
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -229,7 +229,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                     padding: const EdgeInsets.only(bottom: 8),
                     child: Row(children: [
                       Expanded(child: Text('${part.quantity} × ${part.partName}',
-                          style: const TextStyle(fontSize: 15.5))),
+                          style: const TextStyle(fontSize: 13))),
                       Text(money(part.quantity * part.unitPriceCents, state.localeCode),
                           style: tabular),
                     ]),
@@ -299,12 +299,12 @@ class _PhotoRow extends StatelessWidget {
                 )),
             InkWell(
               onTap: onAdd,
-              borderRadius: BorderRadius.circular(7),
+              borderRadius: BorderRadius.circular(6),
               child: Container(
                 width: 96, height: 96,
                 decoration: BoxDecoration(
                   color: OrvikColors.surface,
-                  borderRadius: BorderRadius.circular(7),
+                  borderRadius: BorderRadius.circular(6),
                   border: Border.all(color: OrvikColors.line),
                 ),
                 child: const Column(mainAxisAlignment: MainAxisAlignment.center,

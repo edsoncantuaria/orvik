@@ -41,7 +41,9 @@ jobs:
         working-directory: app
       - run: flutter build apk --release
         working-directory: app
+      # APK artifact is a convenience copy; storage quota must not fail CI.
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: orvik-apk
           path: app/build/app/outputs/flutter-apk/app-release.apk

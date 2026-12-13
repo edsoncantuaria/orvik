@@ -60,7 +60,7 @@ class _AuthScreenState extends State<AuthScreen> {
             constraints: const BoxConstraints(maxWidth: 440),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(_register ? l10n.createAccount : l10n.loginTitle,
-                  style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700)),
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
               const SizedBox(height: 24),
               if (_register) ...[
                 OrvikField(label: l10n.companyName, controller: _company),
@@ -132,7 +132,7 @@ class _RecoverScreenState extends State<RecoverScreen> {
             constraints: const BoxConstraints(maxWidth: 440),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(l10n.recoverBody,
-                  style: const TextStyle(fontSize: 16, color: OrvikColors.inkSoft)),
+                  style: const TextStyle(fontSize: 13, color: OrvikColors.inkSoft)),
               const SizedBox(height: 22),
               OrvikField(label: l10n.email, controller: _email,
                   keyboardType: TextInputType.emailAddress),

@@ -20,7 +20,7 @@ class BillingScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.billing,
-          style: const TextStyle(fontWeight: FontWeight.w700))),
+          style: const TextStyle(fontWeight: FontWeight.w600))),
       body: ListView(padding: const EdgeInsets.only(bottom: 36), children: [
         SectionTitle(l10n.quotes, trailing: OrvikButton(
           label: l10n.newQuote, filled: false, icon: Icons.add,
@@ -33,7 +33,7 @@ class BillingScreen extends StatelessWidget {
               subtitle: quote.clientName,
               trailing: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
                 Text(money(quote.totalCents, state.localeCode),
-                    style: tabular.copyWith(fontWeight: FontWeight.w700, fontSize: 16)),
+                    style: tabular.copyWith(fontWeight: FontWeight.w600, fontSize: 13)),
                 Text(quote.status, style: TextStyle(
                     color: quote.status == 'aprovado'
                         ? OrvikColors.ok
@@ -75,12 +75,12 @@ class BillingScreen extends StatelessWidget {
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
         color: OrvikColors.surface,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: OrvikColors.line),
       ),
       child: Row(children: [
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700)),
+          Text(title, style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w600)),
           Text(subtitle, style: const TextStyle(color: OrvikColors.inkSoft)),
         ])),
         trailing,
@@ -95,20 +95,20 @@ class BillingScreen extends StatelessWidget {
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
         color: OrvikColors.surface,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: OrvikColors.line),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(charge.description.isEmpty ? l10n.charges : charge.description,
-                style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700)),
+                style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w600)),
             Text('${charge.clientName} · ${charge.method} · ${charge.installments}x',
                 style: const TextStyle(color: OrvikColors.inkSoft)),
           ])),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Text(money(charge.amountCents, state.localeCode),
-                style: tabular.copyWith(fontWeight: FontWeight.w700, fontSize: 16)),
+                style: tabular.copyWith(fontWeight: FontWeight.w600, fontSize: 13)),
             Text(charge.status, style: TextStyle(
                 color: charge.status == 'paga' ? OrvikColors.ok : OrvikColors.warn,
                 fontWeight: FontWeight.w600)),
@@ -150,14 +150,14 @@ class BillingScreen extends StatelessWidget {
     await showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         backgroundColor: OrvikColors.surface,
         child: Padding(
           padding: const EdgeInsets.all(22),
           child: Column(mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(l10n.receipt,
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
             const SizedBox(height: 10),
             Text('${receipt['companyName']} → ${receipt['clientName']}'),
             Text(l10n.paidOf(money((receipt['paidCents'] as num).toInt(), state.localeCode),
@@ -202,7 +202,7 @@ class BillingScreen extends StatelessWidget {
           child: Column(mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(l10n.payPartial,
-                style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700)),
+                style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
             const SizedBox(height: 18),
             OrvikField(label: '${l10n.amount} (R\$)', controller: amount,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true)),
@@ -242,7 +242,7 @@ class BillingScreen extends StatelessWidget {
               child: Column(mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(l10n.newQuote,
-                    style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700)),
+                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 18),
                 OrvikField(label: l10n.orderTitle, controller: title),
                 InkWell(
@@ -256,7 +256,7 @@ class BillingScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
                     margin: const EdgeInsets.only(bottom: 14),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(7),
+                      borderRadius: BorderRadius.circular(6),
                       border: Border.all(color: OrvikColors.line),
                     ),
                     child: Row(children: [
@@ -317,11 +317,11 @@ class BillingScreen extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 14),
               child: InkWell(
                 onTap: onTap,
-                borderRadius: BorderRadius.circular(7),
+                borderRadius: BorderRadius.circular(6),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(7),
+                    borderRadius: BorderRadius.circular(6),
                     border: Border.all(color: OrvikColors.line),
                   ),
                   child: Row(children: [
@@ -341,7 +341,7 @@ class BillingScreen extends StatelessWidget {
               child: Column(mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(l10n.newCharge,
-                    style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700)),
+                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 18),
                 OrvikField(label: l10n.description, controller: description),
                 picker(l10n.client, client?.name ?? l10n.select, () async {

@@ -54,7 +54,7 @@ class SignatureBlockState extends State<SignatureBlock> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: OrvikColors.surface,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(6),
           border: Border.all(color: OrvikColors.line),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -75,7 +75,7 @@ class SignatureBlockState extends State<SignatureBlock> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: OrvikColors.surface,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: OrvikColors.line),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -89,7 +89,7 @@ class SignatureBlockState extends State<SignatureBlock> {
               height: 150, width: double.infinity,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(7),
+                borderRadius: BorderRadius.circular(6),
                 border: Border.all(color: OrvikColors.line),
               ),
               child: CustomPaint(

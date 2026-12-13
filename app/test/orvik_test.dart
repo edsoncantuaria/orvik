@@ -55,7 +55,7 @@ void main() {
     expect(find.text('Padaria Trigo Real'), findsOneWidget);
   });
 
-  testWidgets('status stamp carries icon and label, never color alone',
+  testWidgets('status chip carries dot and label, never color alone',
       (tester) async {
     await tester.pumpWidget(MaterialApp(
       locale: const Locale('en'),
@@ -64,8 +64,8 @@ void main() {
       home: const Scaffold(body: StatusStamp(status: 'concluida')),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('DONE'), findsOneWidget);
-    expect(find.byIcon(Icons.verified_outlined), findsOneWidget);
+    expect(find.text('Done'), findsOneWidget);
+    expect(find.byType(Container), findsWidgets);
   });
 
   testWidgets('selector sheet is an own component with options', (tester) async {

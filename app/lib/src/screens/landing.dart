@@ -6,9 +6,7 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'auth.dart';
 
-/// Landing on the deep olive field. The metaphor is the day route itself:
-/// a vertical line of stops with job-sheet stamps, full width, no hero
-/// split and no card grid.
+/// Neutral landing: white surface, contained route table, thin accent.
 class LandingScreen extends StatelessWidget {
   const LandingScreen({super.key, required this.state});
   final AppState state;
@@ -29,36 +27,36 @@ class LandingScreen extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Row(children: [
                     Container(
-                      width: 40, height: 40,
+                      width: 28, height: 28,
                       decoration: BoxDecoration(
-                          color: OrvikColors.lime, borderRadius: BorderRadius.circular(7)),
+                          color: OrvikColors.fieldDeep, borderRadius: BorderRadius.circular(6)),
                       child: const Icon(Icons.route_outlined,
-                          color: OrvikColors.fieldDeep, size: 24),
+                          color: Colors.white, size: 16),
                     ),
                     const SizedBox(width: 12),
                     const Text('Orvik',
-                        style: TextStyle(color: OrvikColors.cream, fontSize: 26,
-                            fontWeight: FontWeight.w700, letterSpacing: 0.2)),
+                        style: TextStyle(color: OrvikColors.cream, fontSize: 15,
+                            fontWeight: FontWeight.w600, letterSpacing: 0.2)),
                     const Spacer(),
                     _LanguageMenu(state: state),
                   ]),
-                  SizedBox(height: wide ? 64 : 40),
+                  SizedBox(height: wide ? 48 : 32),
                   Text(l10n.tagline.toUpperCase(),
-                      style: const TextStyle(color: OrvikColors.lime, fontSize: 13,
-                          fontWeight: FontWeight.w700, letterSpacing: 1.6)),
-                  const SizedBox(height: 16),
+                      style: const TextStyle(color: OrvikColors.inkSoft, fontSize: 11,
+                          fontWeight: FontWeight.w600, letterSpacing: 0.8)),
+                  const SizedBox(height: 12),
                   Text(l10n.landingTitle,
                       style: TextStyle(color: OrvikColors.cream,
-                          fontSize: wide ? 58 : 40, height: 1.04,
-                          fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 18),
+                          fontSize: wide ? 32 : 26, height: 1.15,
+                          fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 12),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 640),
                     child: Text(l10n.landingBody,
-                        style: const TextStyle(color: Color(0xFFD8E4C4),
-                            fontSize: 18, height: 1.45)),
+                        style: const TextStyle(color: OrvikColors.inkSoft,
+                            fontSize: 15, height: 1.45)),
                   ),
-                  const SizedBox(height: 30),
+                  const SizedBox(height: 20),
                   Wrap(spacing: 12, runSpacing: 12, children: [
                     OrvikButton(
                       label: l10n.startNow, icon: Icons.route_outlined, onDark: true,
@@ -71,12 +69,12 @@ class LandingScreen extends StatelessWidget {
                           builder: (_) => AuthScreen(state: state, register: false))),
                     ),
                   ]),
-                  SizedBox(height: wide ? 64 : 44),
+                  SizedBox(height: wide ? 40 : 32),
                   _RouteSheet(l10n: l10n),
                   const SizedBox(height: 14),
                   Text(l10n.demoNote,
-                      style: const TextStyle(color: Color(0xFFB9CBA0), fontSize: 13)),
-                  SizedBox(height: wide ? 56 : 36),
+                      style: const TextStyle(color: OrvikColors.inkSoft, fontSize: 13)),
+                  SizedBox(height: wide ? 40 : 32),
                   _FeatureRows(l10n: l10n, wide: wide),
                 ]),
               ),
@@ -95,7 +93,7 @@ class _LanguageMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return InkWell(
-      borderRadius: BorderRadius.circular(7),
+      borderRadius: BorderRadius.circular(6),
       onTap: () async {
         final code = await showSelector<String>(context, title: l10n.language, options: [
           ('pt', 'Português (Brasil)', Icons.language_outlined),
@@ -107,8 +105,8 @@ class _LanguageMenu extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
         decoration: BoxDecoration(
-            border: Border.all(color: OrvikColors.fieldSoft),
-            borderRadius: BorderRadius.circular(7)),
+            border: Border.all(color: OrvikColors.lineStrong),
+            borderRadius: BorderRadius.circular(6)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           const Icon(Icons.language_outlined, color: OrvikColors.cream, size: 18),
           const SizedBox(width: 7),
@@ -135,17 +133,17 @@ class _RouteSheet extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: OrvikColors.surface,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: OrvikColors.fieldDeep),
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: OrvikColors.line),
       ),
-      padding: const EdgeInsets.fromLTRB(22, 18, 22, 10),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.route_outlined, color: OrvikColors.action),
+          const Icon(Icons.route_outlined, size: 16, color: OrvikColors.action),
           const SizedBox(width: 9),
           Expanded(child: Text(l10n.landingRoute,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600))),
         ]),
         const SizedBox(height: 6),
         ...stops.indexed.map((entry) {
@@ -153,10 +151,10 @@ class _RouteSheet extends StatelessWidget {
           return IntrinsicHeight(
             child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               SizedBox(
-                width: 34,
+                width: 28,
                 child: Column(children: [
                   Container(
-                    width: 26, height: 26, alignment: Alignment.center,
+                    width: 22, height: 22, alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: i == 1 ? OrvikColors.action : OrvikColors.surfaceAlt,
                       shape: BoxShape.circle,
@@ -164,24 +162,24 @@ class _RouteSheet extends StatelessWidget {
                     ),
                     child: Text('${i + 1}',
                         style: tabular.copyWith(
-                            fontWeight: FontWeight.w700, fontSize: 13,
+                            fontWeight: FontWeight.w600, fontSize: 13,
                             color: i == 1 ? Colors.white : OrvikColors.ink)),
                   ),
                   if (i < stops.length - 1)
-                    Expanded(child: Container(width: 2, color: OrvikColors.line)),
+                    Expanded(child: Container(width: 1, color: OrvikColors.line)),
                 ]),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.only(bottom: 18, top: 2),
+                  padding: const EdgeInsets.only(bottom: 12, top: 2),
                   child: Row(children: [
                     Text(stop.$1,
                         style: tabular.copyWith(
-                            fontWeight: FontWeight.w700, fontSize: 15)),
+                            fontWeight: FontWeight.w600, fontSize: 13)),
                     const SizedBox(width: 14),
                     Expanded(child: Text(stop.$2,
-                        style: const TextStyle(fontSize: 16), maxLines: 2)),
+                        style: const TextStyle(fontSize: 13), maxLines: 2)),
                     StatusStamp(status: stop.$3, small: true),
                   ]),
                 ),
@@ -208,17 +206,17 @@ class _FeatureRows extends StatelessWidget {
       (Icons.payments_outlined, l10n.billing, l10n.installments),
     ];
     final children = rows.map((row) => Container(
-          padding: const EdgeInsets.symmetric(vertical: 16),
+          padding: const EdgeInsets.symmetric(vertical: 14),
           decoration: const BoxDecoration(
-              border: Border(top: BorderSide(color: OrvikColors.fieldSoft))),
+              border: Border(top: BorderSide(color: OrvikColors.line))),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(row.$1, color: OrvikColors.lime, size: 24),
+            Icon(row.$1, color: OrvikColors.action, size: 18),
             const SizedBox(width: 14),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(row.$2, style: const TextStyle(
-                  color: OrvikColors.cream, fontSize: 17, fontWeight: FontWeight.w700)),
+                  color: OrvikColors.cream, fontSize: 14, fontWeight: FontWeight.w600)),
               const SizedBox(height: 3),
-              Text(row.$3, style: const TextStyle(color: Color(0xFFC9D8B2), fontSize: 15)),
+              Text(row.$3, style: const TextStyle(color: OrvikColors.inkSoft, fontSize: 13)),
             ])),
           ]),
         )).toList();

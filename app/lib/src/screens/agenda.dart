@@ -45,7 +45,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
     final monday = _day.subtract(Duration(days: _day.weekday - 1));
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.agenda, style: const TextStyle(fontWeight: FontWeight.w700)),
+        title: Text(l10n.agenda, style: const TextStyle(fontWeight: FontWeight.w600)),
         actions: [
           IconButton(
             tooltip: l10n.newOrder,
@@ -71,12 +71,12 @@ class _AgendaScreenState extends State<AgendaScreen> {
                       setState(() => _day = date);
                       _load();
                     },
-                    borderRadius: BorderRadius.circular(7),
+                    borderRadius: BorderRadius.circular(6),
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       decoration: BoxDecoration(
                         color: selected ? OrvikColors.action : OrvikColors.surface,
-                        borderRadius: BorderRadius.circular(7),
+                        borderRadius: BorderRadius.circular(6),
                         border: Border.all(
                             color: isToday && !selected
                                 ? OrvikColors.action
@@ -85,7 +85,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
                       child: Column(children: [
                         Text('${date.day}',
                             style: tabular.copyWith(
-                                fontSize: 17, fontWeight: FontWeight.w700,
+                                fontSize: 14, fontWeight: FontWeight.w600,
                                 color: selected ? Colors.white : OrvikColors.ink)),
                         Text(date.month.toString().padLeft(2, '0'),
                             style: tabular.copyWith(
@@ -115,28 +115,28 @@ class _AgendaScreenState extends State<AgendaScreen> {
                         final order = _orders[i];
                         return Material(
                           color: OrvikColors.surface,
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(6),
                           child: InkWell(
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(6),
                             onTap: () => Navigator.push(context, MaterialPageRoute(
                                 builder: (_) => OrderDetailScreen(
                                     state: widget.state, order: order))),
                             child: Container(
                               padding: const EdgeInsets.all(14),
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
+                                borderRadius: BorderRadius.circular(6),
                                 border: Border.all(color: OrvikColors.line),
                               ),
                               child: Row(children: [
                                 Text(order.scheduledTime,
                                     style: tabular.copyWith(
-                                        fontWeight: FontWeight.w700, fontSize: 16)),
+                                        fontWeight: FontWeight.w600, fontSize: 13)),
                                 const SizedBox(width: 14),
                                 Expanded(child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(order.title, style: const TextStyle(
-                                          fontSize: 16, fontWeight: FontWeight.w700)),
+                                          fontSize: 13, fontWeight: FontWeight.w600)),
                                       Text(order.clientName, style: const TextStyle(
                                           color: OrvikColors.inkSoft)),
                                     ])),

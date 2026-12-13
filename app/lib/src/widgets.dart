@@ -5,7 +5,7 @@ import '../l10n/app_localizations.dart';
 import 'theme.dart';
 
 /// Own components in the Orvik identity: no native-looking controls.
-/// Radius 7, thin border, flat surfaces, icon + label for every state.
+/// Radius 6, 1px border, flat white surfaces, dot + label for every state.
 
 class OrvikButton extends StatelessWidget {
   const OrvikButton({super.key, required this.label, required this.onPressed,
@@ -20,31 +20,31 @@ class OrvikButton extends StatelessWidget {
     final bg = danger
         ? OrvikColors.danger
         : filled
-            ? (onDark ? OrvikColors.lime : OrvikColors.action)
+            ? OrvikColors.action
             : Colors.transparent;
     final fg = filled
-        ? (onDark ? OrvikColors.fieldDeep : Colors.white)
-        : (onDark ? OrvikColors.cream : OrvikColors.field);
+        ? Colors.white
+        : OrvikColors.ink;
     return Material(
       color: onPressed == null ? bg.withValues(alpha: 0.45) : bg,
-      borderRadius: BorderRadius.circular(7),
+      borderRadius: BorderRadius.circular(6),
       child: InkWell(
         onTap: onPressed,
-        borderRadius: BorderRadius.circular(7),
+        borderRadius: BorderRadius.circular(6),
         child: Container(
-          constraints: const BoxConstraints(minHeight: 48),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          constraints: const BoxConstraints(minHeight: 40),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(7),
+            borderRadius: BorderRadius.circular(6),
             border: filled
                 ? null
-                : Border.all(color: onDark ? OrvikColors.lime : OrvikColors.line),
+                : Border.all(color: OrvikColors.lineStrong),
           ),
           child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (icon != null) ...[Icon(icon, size: 19, color: fg), const SizedBox(width: 8)],
+              if (icon != null) ...[Icon(icon, size: 16, color: fg), const SizedBox(width: 6)],
               Flexible(child: Text(label,
-                  style: TextStyle(color: fg, fontWeight: FontWeight.w600, fontSize: 16))),
+                  style: TextStyle(color: fg, fontWeight: FontWeight.w500, fontSize: 13))),
             ]),
         ),
       ),
@@ -65,28 +65,28 @@ class OrvikField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(label, style: const TextStyle(
-            fontWeight: FontWeight.w600, fontSize: 14, color: OrvikColors.inkSoft)),
-        const SizedBox(height: 6),
+            fontWeight: FontWeight.w500, fontSize: 13, color: OrvikColors.ink)),
+        const SizedBox(height: 4),
         TextField(
           controller: controller,
           keyboardType: keyboardType,
           obscureText: obscure,
           maxLines: maxLines,
-          style: const TextStyle(fontSize: 16),
+          style: const TextStyle(fontSize: 13),
           decoration: InputDecoration(
             hintText: hint,
             filled: true,
             fillColor: OrvikColors.surface,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(7),
-              borderSide: const BorderSide(color: OrvikColors.line)),
+              borderRadius: BorderRadius.circular(6),
+              borderSide: const BorderSide(color: OrvikColors.lineStrong)),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(7),
-              borderSide: const BorderSide(color: OrvikColors.action, width: 2)),
+              borderRadius: BorderRadius.circular(6),
+              borderSide: const BorderSide(color: OrvikColors.action, width: 1.5)),
           ),
         ),
       ]),
@@ -94,7 +94,7 @@ class OrvikField extends StatelessWidget {
   }
 }
 
-/// Status stamp: rotated outline label, the job-sheet signature element.
+/// Status chip: gray surface, 6px semantic dot, plain label.
 class StatusStamp extends StatelessWidget {
   const StatusStamp({super.key, required this.status, this.small = false});
   final String status;
@@ -103,31 +103,32 @@ class StatusStamp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final (label, icon, color) = switch (status) {
-      'a_caminho' => (l10n.statusOnTheWay, Icons.directions_car_outlined, OrvikColors.warn),
-      'em_execucao' => (l10n.statusWorking, Icons.handyman_outlined, OrvikColors.action),
-      'pausada' => (l10n.statusPaused, Icons.pause_circle_outline, OrvikColors.warn),
-      'concluida' => (l10n.statusDone, Icons.verified_outlined, OrvikColors.ok),
-      'cancelada' => (l10n.statusCancelled, Icons.block_outlined, OrvikColors.danger),
-      _ => (l10n.statusScheduled, Icons.event_outlined, OrvikColors.inkSoft),
+    final (label, color) = switch (status) {
+      'a_caminho' => (l10n.statusOnTheWay, OrvikColors.warn),
+      'em_execucao' => (l10n.statusWorking, OrvikColors.action),
+      'pausada' => (l10n.statusPaused, OrvikColors.warn),
+      'concluida' => (l10n.statusDone, OrvikColors.ok),
+      'cancelada' => (l10n.statusCancelled, OrvikColors.danger),
+      _ => (l10n.statusScheduled, OrvikColors.inkSoft),
     };
-    return Transform.rotate(
-      angle: -0.035,
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: small ? 7 : 9, vertical: small ? 3 : 4),
-        decoration: BoxDecoration(
-          border: Border.all(color: color, width: 1.6),
-          borderRadius: BorderRadius.circular(4),
-          color: OrvikColors.surface.withValues(alpha: 0.85),
-        ),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: small ? 13 : 15, color: color),
-          const SizedBox(width: 5),
-          Text(label.toUpperCase(),
-              style: TextStyle(color: color, fontWeight: FontWeight.w700,
-                  fontSize: small ? 11 : 12, letterSpacing: 0.6)),
-        ]),
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        border: Border.all(color: OrvikColors.line),
+        borderRadius: BorderRadius.circular(999),
+        color: OrvikColors.surfaceAlt,
       ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Container(
+          width: 6, height: 6,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 6),
+        Text(label,
+            style: const TextStyle(
+                color: OrvikColors.ink, fontWeight: FontWeight.w500,
+                fontSize: 12)),
+      ]),
     );
   }
 }
@@ -140,14 +141,14 @@ class PhotoThumb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(7);
+    final radius = BorderRadius.circular(6);
     if (url.isEmpty) {
       return Container(
         width: size, height: size,
         decoration: BoxDecoration(
             color: OrvikColors.surfaceAlt, borderRadius: radius,
             border: Border.all(color: OrvikColors.line)),
-        child: const Icon(Icons.photo_outlined, color: OrvikColors.inkSoft, size: 22),
+        child: const Icon(Icons.photo_outlined, color: OrvikColors.inkSoft, size: 18),
       );
     }
     return ClipRRect(
@@ -165,13 +166,13 @@ void showToast(BuildContext context, String message, {bool error = false}) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
     content: Row(children: [
       Icon(error ? Icons.error_outline : Icons.check_circle_outline,
-          color: Colors.white, size: 19),
+          color: Colors.white, size: 16),
       const SizedBox(width: 10),
-      Expanded(child: Text(message, style: const TextStyle(fontFamily: 'Barlow'))),
+      Expanded(child: Text(message, style: const TextStyle(fontFamily: 'Inter', fontSize: 13))),
     ]),
-    backgroundColor: error ? OrvikColors.danger : OrvikColors.field,
+    backgroundColor: error ? OrvikColors.danger : OrvikColors.fieldDeep,
     behavior: SnackBarBehavior.floating,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
     margin: const EdgeInsets.all(16),
   ));
 }
@@ -182,15 +183,15 @@ Future<bool> showConfirm(BuildContext context,
   final result = await showDialog<bool>(
     context: context,
     builder: (ctx) => Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
       backgroundColor: OrvikColors.surface,
       child: Padding(
-        padding: const EdgeInsets.all(22),
+        padding: const EdgeInsets.all(20),
         child: Column(mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+          Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
           const SizedBox(height: 10),
-          Text(body, style: const TextStyle(fontSize: 15, color: OrvikColors.inkSoft)),
+          Text(body, style: const TextStyle(fontSize: 13, color: OrvikColors.inkSoft)),
           const SizedBox(height: 20),
           Row(mainAxisAlignment: MainAxisAlignment.end, children: [
             OrvikButton(label: l10n.cancel, filled: false,
@@ -219,12 +220,12 @@ Future<T?> showSelector<T>(BuildContext context,
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
         child: Column(mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
+          Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           ...options.map((option) => ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: option.$3 == null ? null : Icon(option.$3, color: OrvikColors.action),
-                title: Text(option.$2, style: const TextStyle(fontSize: 16)),
+                leading: option.$3 == null ? null : Icon(option.$3, size: 16, color: OrvikColors.inkSoft),
+                title: Text(option.$2, style: const TextStyle(fontSize: 13)),
                 onTap: () => Navigator.pop(ctx, option.$1),
               )),
         ]),
@@ -266,7 +267,7 @@ Future<DateTime?> pickDay(BuildContext context, DateTime initial) async {
                   onPressed: () => setState(
                       () => month = DateTime(month.year, month.month - 1))),
               Text('${month.month.toString().padLeft(2, '0')}/${month.year}',
-                  style: tabular.copyWith(fontSize: 17, fontWeight: FontWeight.w700)),
+                  style: tabular.copyWith(fontSize: 14, fontWeight: FontWeight.w600)),
               IconButton(
                   icon: const Icon(Icons.chevron_right),
                   onPressed: () => setState(
@@ -286,13 +287,13 @@ Future<DateTime?> pickDay(BuildContext context, DateTime initial) async {
                     date.month == initial.month && date.day == initial.day;
                 return InkWell(
                   onTap: () => Navigator.pop(ctx, date),
-                  borderRadius: BorderRadius.circular(7),
+                  borderRadius: BorderRadius.circular(6),
                   child: Container(
                     margin: const EdgeInsets.all(2),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: selected ? OrvikColors.action : Colors.transparent,
-                      borderRadius: BorderRadius.circular(7),
+                      borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text('$day',
                         style: tabular.copyWith(
@@ -315,10 +316,10 @@ class SectionTitle extends StatelessWidget {
   final Widget? trailing;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 22, 20, 10),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
         child: Row(children: [
           Expanded(child: Text(text,
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600))),
           ?trailing,
         ]),
       );
@@ -333,10 +334,10 @@ class EmptyState extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 44),
         child: Column(children: [
-          Icon(icon, size: 40, color: OrvikColors.inkSoft),
+          Icon(icon, size: 28, color: OrvikColors.inkSoft),
           const SizedBox(height: 14),
           Text(message, textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 16, color: OrvikColors.inkSoft)),
+              style: const TextStyle(fontSize: 13, color: OrvikColors.inkSoft)),
           if (action != null) ...[const SizedBox(height: 18), action!],
         ]),
       );

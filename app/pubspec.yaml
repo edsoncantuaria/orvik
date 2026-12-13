@@ -30,13 +30,9 @@ flutter:
   assets:
     - assets/fonts/OFL.txt
   fonts:
-    - family: Barlow
+    - family: Inter
       fonts:
-        - asset: assets/fonts/Barlow-Regular.ttf
+        - asset: assets/fonts/Inter-Regular.ttf
           weight: 400
-        - asset: assets/fonts/Barlow-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/Barlow-SemiBold.ttf
+        - asset: assets/fonts/Inter-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Barlow-Bold.ttf
-          weight: 700
