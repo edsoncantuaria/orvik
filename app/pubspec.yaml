@@ -18,6 +18,7 @@ dependencies:
   shared_preferences: ^2.5.0
   intl: ^0.20.2
   url_launcher: ^6.3.0
+  flutter_svg: ^2.3.0
 
 dev_dependencies:
   flutter_test:
@@ -29,6 +30,7 @@ flutter:
   generate: true
   assets:
     - assets/fonts/OFL.txt
+    - assets/flags/
   fonts:
     - family: Inter
       fonts:

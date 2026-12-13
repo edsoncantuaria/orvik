@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../l10n/app_localizations.dart';
@@ -6,6 +7,123 @@ import 'theme.dart';
 
 /// Own components in the Orvik identity: no native-looking controls.
 /// Radius 6, 1px border, flat white surfaces, dot + label for every state.
+
+/// Bandeiras flag-icons 4x3 (lipis, MIT) embutidas como asset:
+/// pt-BR=Brasil, EN=EUA, ES=Espanha. Sem emoji e sem rede.
+const languageOptions = <({String code, String short, String name, String flag})>[
+  (code: 'pt', short: 'PT', name: 'Português', flag: 'assets/flags/br.svg'),
+  (code: 'en', short: 'EN', name: 'English', flag: 'assets/flags/us.svg'),
+  (code: 'es', short: 'ES', name: 'Español', flag: 'assets/flags/es.svg'),
+];
+
+({String code, String short, String name, String flag}) languageOptionOf(String code) =>
+    languageOptions.firstWhere((o) => o.code == code,
+        orElse: () => languageOptions.first);
+
+class FlagIcon extends StatelessWidget {
+  const FlagIcon({super.key, required this.asset});
+  final String asset;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 20, height: 15,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(3),
+        border: Border.all(color: const Color(0x382A1D21)),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(2),
+        child: SvgPicture.asset(asset, width: 20, height: 15, fit: BoxFit.cover),
+      ),
+    );
+  }
+}
+
+/// Botao compacto bandeira + codigo que abre o modal de idiomas.
+class LanguageButton extends StatelessWidget {
+  const LanguageButton({super.key, required this.localeCode, required this.label,
+      required this.onPick});
+  final String localeCode;
+  final String label;
+  final ValueChanged<String> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final current = languageOptionOf(localeCode);
+    return Semantics(
+      button: true,
+      label: '$label: ${current.name}',
+      child: InkWell(
+        borderRadius: BorderRadius.circular(6),
+        onTap: () async {
+          final code = await showLanguageSelector(context,
+              title: label, current: localeCode);
+          if (code != null) onPick(code);
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          decoration: BoxDecoration(
+            border: Border.all(color: OrvikColors.lineStrong),
+            borderRadius: BorderRadius.circular(6),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            FlagIcon(asset: current.flag),
+            const SizedBox(width: 6),
+            Text(current.short,
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600,
+                    letterSpacing: 0.4)),
+            const SizedBox(width: 2),
+            const Icon(Icons.expand_more, size: 14, color: OrvikColors.inkSoft),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// Modal proprio com as tres bandeiras; ativo com fundo e check.
+Future<String?> showLanguageSelector(BuildContext context,
+    {required String title, required String current}) {
+  return showModalBottomSheet<String>(
+    context: context,
+    backgroundColor: OrvikColors.surface,
+    shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(8))),
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+        child: Column(mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 8),
+          ...languageOptions.map((option) => Semantics(
+                button: true,
+                selected: option.code == current,
+                label: option.name,
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(6)),
+                  tileColor: option.code == current
+                      ? OrvikColors.surfaceAlt : null,
+                  leading: FlagIcon(asset: option.flag),
+                  title: Text(option.short,
+                      style: TextStyle(fontSize: 13,
+                          fontWeight: option.code == current
+                              ? FontWeight.w600 : FontWeight.w500,
+                          letterSpacing: 0.4)),
+                  trailing: option.code == current
+                      ? const Icon(Icons.check, size: 16)
+                      : null,
+                  onTap: () => Navigator.pop(ctx, option.code),
+                ),
+              )),
+        ]),
+      ),
+    ),
+  );
+}
 
 class OrvikButton extends StatelessWidget {
   const OrvikButton({super.key, required this.label, required this.onPressed,

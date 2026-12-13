@@ -141,20 +141,14 @@ class SettingsScreen extends StatelessWidget {
         SectionTitle(l10n.language),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 18),
-          child: Wrap(spacing: 10, children: [
-            for (final (code, label) in [
-              ('pt', 'Português'), ('en', 'English'), ('es', 'Español'),
-            ])
-              ChoiceChip(
-                label: Text(label),
-                selected: state.localeCode == code,
-                selectedColor: OrvikColors.surfaceAlt,
-                side: const BorderSide(color: OrvikColors.line),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(6)),
-                onSelected: (_) => state.setLocale(code),
-              ),
-          ]),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: LanguageButton(
+              localeCode: state.localeCode,
+              label: l10n.language,
+              onPick: (code) => state.setLocale(code),
+            ),
+          ),
         ),
         const SizedBox(height: 30),
         Padding(
