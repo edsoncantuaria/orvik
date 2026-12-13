@@ -17,7 +17,7 @@ el conflicto visible en vez de una sobrescritura silenciosa.
   barra inferior en el teléfono y riel en web ancha. Solo componentes
   propios: selector, calendario, fuente de foto, modal de confirmación,
   aviso y sello de estado. Barlow autoalojada. pt-BR, inglés y español
-  (gen-l10n, ARB), textos en primera persona.
+  (gen-l10n, ARB), textos impersonales.
 - **API** (`server/`): Hono en Node con `node:sqlite`. Cuentas de gestor
   y técnico, cookie de sesión HttpOnly más token en almacenamiento seguro
   del equipo, recuperación de contraseña por SMTP.

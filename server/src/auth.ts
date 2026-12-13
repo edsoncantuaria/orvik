@@ -88,7 +88,7 @@ export function authRoutes(deps: AppDeps): Hono<Env> {
       sha256(token), user.id, new Date(Date.now() + 3600_000).toISOString());
     const link = `${deps.config.publicBaseUrl}/redefinir?token=${token}`;
     await deps.mailer.send(email, 'Orvik: redefina a sua senha',
-      `Ola, ${user.name}. Recebi um pedido para redefinir a sua senha no Orvik.\n` +
+      `Ola, ${user.name}. Foi recebido um pedido para redefinir a sua senha no Orvik.\n` +
       `Abra este link em ate 1 hora: ${link}\nSe nao foi voce, ignore este e-mail.`);
     return c.json({ ok: true });
   });

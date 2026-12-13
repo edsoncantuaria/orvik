@@ -17,7 +17,7 @@ instead of silently overwritten.
   the phone, rail on wide screens. Own components only: selector sheet,
   calendar sheet, photo source sheet, confirm modal, toast and status
   stamp. Barlow, self-hosted. pt-BR, English and Spanish (gen-l10n, ARB),
-  first-person copy.
+  impersonal copy.
 - **API** (`server/`): Hono on Node with `node:sqlite`. Manager and
   technician accounts, HttpOnly session cookie plus bearer token kept in
   secure storage on the device, password recovery by SMTP.
