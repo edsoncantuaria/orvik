@@ -5,7 +5,6 @@ import '../models.dart';
 import '../store.dart';
 import '../theme.dart';
 import '../widgets.dart';
-import 'agenda.dart';
 import 'billing.dart';
 import 'clients.dart';
 import 'order_detail.dart';
@@ -31,7 +30,6 @@ class _ShellScreenState extends State<ShellScreen> {
     final wide = MediaQuery.sizeOf(context).width >= 900;
     final destinations = [
       (Icons.route_outlined, l10n.routeToday),
-      (Icons.calendar_month_outlined, l10n.agenda),
       (Icons.storefront_outlined, l10n.clients),
       (Icons.inventory_2_outlined, l10n.stock),
       (Icons.payments_outlined, l10n.billing),
@@ -39,7 +37,6 @@ class _ShellScreenState extends State<ShellScreen> {
     ];
     final pages = [
       RouteScreen(state: widget.state),
-      AgendaScreen(state: widget.state),
       ClientsScreen(state: widget.state),
       StockScreen(state: widget.state),
       BillingScreen(state: widget.state),
@@ -55,7 +52,6 @@ class _ShellScreenState extends State<ShellScreen> {
           _Rail(
             destinations: destinations, selected: _tab,
             company: widget.state.company?.name ?? 'Orvik',
-            pending: widget.state.pendingCount,
             onSelect: (i) => setState(() => _tab = i),
           ),
           Expanded(child: body),
@@ -80,9 +76,9 @@ class _ShellScreenState extends State<ShellScreen> {
 
 class _Rail extends StatelessWidget {
   const _Rail({required this.destinations, required this.selected,
-    required this.company, required this.pending, required this.onSelect});
+    required this.company, required this.onSelect});
   final List<(IconData, String)> destinations;
-  final int selected, pending;
+  final int selected;
   final String company;
   final ValueChanged<int> onSelect;
 
@@ -139,170 +135,184 @@ class _Rail extends StatelessWidget {
           );
         }),
         const Spacer(),
-        if (pending > 0)
-          Row(children: [
-            const Icon(Icons.cloud_off_outlined, color: OrvikColors.action, size: 16),
-            const SizedBox(width: 8),
-            Expanded(child: Text(
-                AppLocalizations.of(context).pendingSync(pending),
-                style: const TextStyle(color: OrvikColors.inkSoft, fontSize: 13))),
-          ]),
       ]),
     );
   }
 }
 
-class RouteScreen extends StatelessWidget {
+class RouteScreen extends StatefulWidget {
   const RouteScreen({super.key, required this.state});
   final AppState state;
+  @override
+  State<RouteScreen> createState() => _RouteScreenState();
+}
+
+class _RouteScreenState extends State<RouteScreen> {
+  DateTime _day = DateTime.now();
+  List<WorkOrder> _orders = [];
+  bool _loading = false;
+
+  bool get _isToday {
+    final now = DateTime.now();
+    return _day.year == now.year &&
+        _day.month == now.month &&
+        _day.day == now.day;
+  }
+
+  List<WorkOrder> get _visible =>
+      _isToday ? widget.state.route : _orders;
+
+  Future<void> _loadDay() async {
+    if (_isToday) return;
+    setState(() => _loading = true);
+    try {
+      _orders = await widget.state
+          .agendaFor(_day.toIso8601String().substring(0, 10));
+    } on Exception {
+      _orders = [];
+    }
+    if (mounted) setState(() => _loading = false);
+  }
+
+  String get _dayLabel =>
+      '${_day.day.toString().padLeft(2, '0')}/'
+      '${_day.month.toString().padLeft(2, '0')}/${_day.year}';
+
+  Future<void> _newOrder() async {
+    await showNewOrder(context, widget.state);
+    await _loadDay();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final state = widget.state;
+    final monday = _day.subtract(Duration(days: _day.weekday - 1));
+    final now = DateTime.now();
+    final orders = _visible;
     return Scaffold(
       appBar: AppBar(
         title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(l10n.routeToday, style: const TextStyle(fontWeight: FontWeight.w600)),
-          Text(state.today, style: tabular.copyWith(
-              fontSize: 13, color: OrvikColors.inkSoft)),
+          Text(l10n.routeToday,
+              style: const TextStyle(fontWeight: FontWeight.w600)),
+          Text(_dayLabel,
+              style: tabular.copyWith(
+                  fontSize: 13, color: OrvikColors.inkSoft)),
         ]),
-        actions: [
-          if (state.pendingCount > 0)
-            IconButton(
-              tooltip: l10n.syncNow,
-              icon: Badge(
-                label: Text('${state.pendingCount}'),
-                child: const Icon(Icons.sync_outlined),
-              ),
-              onPressed: () async {
-                await state.syncNow();
-                if (context.mounted) showToast(context, l10n.syncedOk);
-              },
-            ),
-          IconButton(
-            tooltip: l10n.newOrder,
-            icon: const Icon(Icons.add),
-            onPressed: () => showNewOrder(context, state),
-          ),
-        ],
+        actions: [SyncBadgeButton(state: state)],
       ),
-      body: RefreshIndicator(
-        onRefresh: state.refreshAll,
-        color: OrvikColors.action,
-        child: state.route.isEmpty
-            ? ListView(children: [
-                EmptyState(
-                  icon: Icons.route_outlined,
-                  message: l10n.emptyRoute,
-                  action: OrvikButton(
-                    label: l10n.newOrder, icon: Icons.add,
-                    onPressed: () => showNewOrder(context, state)),
+      body: Column(children: [
+        // Seven-day selector: the old Agenda tab, now the date picker
+        // inside the route. The chosen day feeds the same stop list.
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+          child: Row(
+            children: List.generate(7, (i) {
+              final date = monday.add(Duration(days: i));
+              final selected = date.day == _day.day &&
+                  date.month == _day.month &&
+                  date.year == _day.year;
+              final isToday = date.day == now.day &&
+                  date.month == now.month &&
+                  date.year == now.year;
+              return Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  child: InkWell(
+                    onTap: () {
+                      setState(() => _day = date);
+                      _loadDay();
+                    },
+                    borderRadius: BorderRadius.circular(6),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      decoration: BoxDecoration(
+                        color: selected
+                            ? OrvikColors.action
+                            : OrvikColors.surface,
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(
+                            color: isToday && !selected
+                                ? OrvikColors.action
+                                : OrvikColors.line),
+                      ),
+                      child: Column(children: [
+                        Text('${date.day}',
+                            style: tabular.copyWith(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: selected
+                                    ? Colors.white
+                                    : OrvikColors.ink)),
+                        Text(date.month.toString().padLeft(2, '0'),
+                            style: tabular.copyWith(
+                                fontSize: 12,
+                                color: selected
+                                    ? Colors.white70
+                                    : OrvikColors.inkSoft)),
+                      ]),
+                    ),
+                  ),
                 ),
-              ])
-            : _RouteBody(state: state),
-      ),
-    );
-  }
-}
-
-/// List + detail: on wide screens the next stop stays open beside the list.
-class _RouteBody extends StatelessWidget {
-  const _RouteBody({required this.state});
-  final AppState state;
-
-  @override
-  Widget build(BuildContext context) {
-    final list = ListView.builder(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
-      itemCount: state.route.length,
-      itemBuilder: (context, i) => _StopCard(
-          state: state, order: state.route[i], index: i,
-          last: i == state.route.length - 1),
-    );
-    if (MediaQuery.sizeOf(context).width < 1100) return list;
-    final next = state.route.firstWhere(
-      (o) => o.status != 'concluida' && o.status != 'cancelada',
-      orElse: () => state.route.first,
-    );
-    return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Expanded(flex: 5, child: list),
-      Expanded(
-        flex: 4,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(0, 16, 16, 28),
-          child: _RouteDetail(state: state, order: next),
-        ),
-      ),
-    ]);
-  }
-}
-
-class _RouteDetail extends StatelessWidget {
-  const _RouteDetail({required this.state, required this.order});
-  final AppState state;
-  final WorkOrder order;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    Widget row(String label, String value) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(
-              width: 120,
-              child: Text(label,
-                  style: const TextStyle(
-                      fontSize: 12, color: OrvikColors.inkSoft)),
-            ),
-            Expanded(child: Text(value, style: const TextStyle(fontSize: 13))),
-          ]),
-        );
-    return Material(
-      color: OrvikColors.surface,
-      borderRadius: BorderRadius.circular(6),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(6),
-        onTap: () => Navigator.push(context, MaterialPageRoute(
-            builder: (_) => OrderDetailScreen(state: state, order: order))),
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(6),
-            border: Border.all(color: OrvikColors.line),
+              );
+            }),
           ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              PhotoThumb(
-                  url: state.api.mediaUrl(order.clientPhoto), size: 40,
-                  label: order.clientName),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('${order.scheduledTime} · ${order.code}',
-                      style: tabular.copyWith(
-                          fontSize: 12, color: OrvikColors.inkSoft)),
-                  Text(order.title,
-                      style: const TextStyle(
-                          fontSize: 16, fontWeight: FontWeight.w600)),
-                ]),
-              ),
-              StatusStamp(status: order.status, small: true),
-            ]),
-            const SizedBox(height: 8),
-            const Divider(height: 1),
-            row(l10n.client, order.clientName),
-            if (order.effectiveAddress.isNotEmpty)
-              row(l10n.address, order.effectiveAddress),
-            if ((order.equipmentName ?? '').isNotEmpty)
-              row(l10n.equipment, order.equipmentName!),
-            if (order.description.isNotEmpty)
-              row(l10n.description, order.description),
-            row(l10n.checklist,
-                '${order.checklist.where((c) => c.done).length}/${order.checklist.length}'),
-          ]),
         ),
-      ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          child: SizedBox(
+            width: double.infinity,
+            child: OrvikButton(
+                label: l10n.newOrder,
+                icon: Icons.add,
+                onPressed: _newOrder),
+          ),
+        ),
+        Expanded(
+          child: RefreshIndicator(
+            onRefresh: () async {
+              if (_isToday) {
+                await state.refreshAll();
+              } else {
+                await _loadDay();
+              }
+            },
+            color: OrvikColors.action,
+            child: _loading
+                ? ListView(children: const [
+                    Padding(
+                      padding: EdgeInsets.symmetric(vertical: 44),
+                      child: Center(
+                          child: CircularProgressIndicator(
+                              color: OrvikColors.action)),
+                    ),
+                  ])
+                : orders.isEmpty
+                    ? ListView(children: [
+                        EmptyState(
+                          icon: Icons.route_outlined,
+                          message: _isToday
+                              ? l10n.emptyRoute
+                              : l10n.emptyDayOrders,
+                          action: OrvikButton(
+                              label: l10n.newOrder,
+                              icon: Icons.add,
+                              onPressed: _newOrder),
+                        ),
+                      ])
+                    : ListView.builder(
+                        padding:
+                            const EdgeInsets.fromLTRB(16, 4, 16, 28),
+                        itemCount: orders.length,
+                        itemBuilder: (context, i) => _StopCard(
+                            state: state,
+                            order: orders[i],
+                            index: i,
+                            last: i == orders.length - 1),
+                      ),
+          ),
+        ),
+      ]),
     );
   }
 }
@@ -393,15 +403,10 @@ class _StopCard extends StatelessWidget {
                     ],
                     if (order.conflictNote != null) ...[
                       const SizedBox(height: 10),
-                      Row(children: [
-                        const Icon(Icons.warning_amber_outlined, size: 16,
-                            color: OrvikColors.danger),
-                        const SizedBox(width: 6),
-                        Expanded(child: Text(
-                            AppLocalizations.of(context).conflictTitle,
-                            style: const TextStyle(color: OrvikColors.danger,
-                                fontWeight: FontWeight.w600))),
-                      ]),
+                      Icon(Icons.warning_amber_outlined, size: 16,
+                          color: OrvikColors.danger,
+                          semanticLabel:
+                              AppLocalizations.of(context).conflictTitle),
                     ],
                   ]),
                 ),
