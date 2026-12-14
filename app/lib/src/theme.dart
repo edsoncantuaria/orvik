@@ -57,13 +57,15 @@ ThemeData orvikTheme() {
           displayColor: OrvikColors.ink,
         )
         .copyWith(
-          bodyMedium: const TextStyle(fontSize: 14, height: 1.45),
-          bodyLarge: const TextStyle(fontSize: 15, height: 1.45),
+          bodyMedium: const TextStyle(fontFamily: 'Barlow', fontSize: 14, height: 1.45),
+          bodyLarge: const TextStyle(fontFamily: 'Barlow', fontSize: 15, height: 1.45),
           titleMedium: const TextStyle(
+            fontFamily: 'Barlow',
             fontSize: 15,
             fontWeight: FontWeight.w600,
           ),
           titleLarge: const TextStyle(
+            fontFamily: 'Barlow',
             fontSize: 18,
             fontWeight: FontWeight.w700,
           ),
@@ -132,7 +134,10 @@ ThemeData orvikTheme() {
   );
 }
 
-const tabular = TextStyle(fontFeatures: [FontFeature.tabularFigures()]);
+const tabular = TextStyle(
+  fontFamily: 'Barlow',
+  fontFeatures: [FontFeature.tabularFigures()],
+);
 
 String money(int cents, String locale) {
   final value = (cents / 100).toStringAsFixed(2);
