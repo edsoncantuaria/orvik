@@ -431,18 +431,20 @@ class _ProofCard extends StatelessWidget {
                           color: OrvikColors.inkSoft,
                         )),
                   ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      l10n.demoStop2Service,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          fontSize: 15.5, fontWeight: FontWeight.w600),
-                    ),
-                  ),
+                  const Spacer(),
                   StatusChip(status: status, small: true),
                 ]),
+                const SizedBox(height: 8),
+                Text(
+                  l10n.demoStop2Service,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    height: 1.2,
+                  ),
+                ),
                 const SizedBox(height: 12),
                 ...checks.indexed.map((entry) {
                   final (i, check) = entry;
