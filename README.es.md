@@ -15,9 +15,9 @@ reservado a la acción primaria y a la próxima parada. Tipografía Heebo
 autoalojada (SIL OFL 1.1), iconos del paquete Material Icons de Flutter
 y controles propios.
 
-![Landing](capturas/landing-1440.png)
-![Tablero del día](capturas/rota-1440.png)
-![Ficha de la orden en móvil](capturas/os-390.png)
+![Landing con la prueba interactiva](capturas/landing-inicial-1440.png)
+![Tablero del día](capturas/sistema-1440.png)
+![Ficha de la orden en móvil](capturas/ficha-os-390.png)
 
 ## Qué incluye
 

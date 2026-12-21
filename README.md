@@ -15,9 +15,9 @@ primary action and the next stop. Self-hosted Heebo typography (SIL OFL
 1.1), Flutter Material Icons package glyphs, and custom controls
 throughout.
 
-![Landing](capturas/landing-1440.png)
-![Day dispatch board](capturas/rota-1440.png)
-![Mobile job sheet](capturas/os-390.png)
+![Landing with the interactive proof](capturas/landing-inicial-1440.png)
+![Day dispatch board](capturas/sistema-1440.png)
+![Mobile job sheet](capturas/ficha-os-390.png)
 
 ## What is inside
 

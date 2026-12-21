@@ -14,9 +14,9 @@ reservado à ação primária e ao próximo atendimento. Tipografia Heebo
 auto-hospedada (SIL OFL 1.1), ícones do pacote Material Icons do Flutter
 e controles próprios sem componentes crus do sistema.
 
-![Landing](capturas/landing-1440.png)
-![Quadro do dia](capturas/rota-1440.png)
-![Ficha da OS no celular](capturas/os-390.png)
+![Landing com a prova interativa](capturas/landing-inicial-1440.png)
+![Quadro do dia](capturas/sistema-1440.png)
+![Ficha da OS no celular](capturas/ficha-os-390.png)
 
 ## O que tem dentro
 
