@@ -83,6 +83,11 @@ export async function seedDemo() {
     body: { companyName: 'Clima Sul Assistência', name: 'Marina Duarte', email, password },
   });
   const today = new Date().toLocaleDateString('en-CA');
+  // Segundo tecnico: o quadro do dia mostra uma coluna por tecnico.
+  const rafael = await api('/api/users', {
+    method: 'POST', token,
+    body: { name: 'Rafael Lima', email: `rafael-${Date.now()}@exemplo.com`, password: 'senha-tecnico-1', role: 'tecnico' },
+  });
   const clients = [];
   for (const [name, address, phone] of [
     ['Padaria Trigo Real', 'Av. Central, 450 - Centro', '(21) 98888-1001'],
@@ -125,6 +130,7 @@ export async function seedDemo() {
       method: 'POST', token,
       body: {
         title, clientId: clients[i].id, equipmentId: i === 0 ? equipment.id : undefined,
+        technicianId: i >= 2 ? rafael.user.id : undefined,
         scheduledDate: today, scheduledTime: time, routeOrder: i + 1,
         address: clients[i].address, description: 'Atendimento com dados fictícios de demonstração.',
         checklist: ['Conferir energia e disjuntor', 'Fotografar antes do serviço', 'Testar com o cliente'],
