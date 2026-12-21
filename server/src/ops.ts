@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import {
-  num, readBody, requireGestor, requireUser, saveImage, str, type AppDeps, type Ctx, type Env,
+  num, ownedBy, readBody, requireGestor, requireUser, saveImage, str, validDate, validTime,
+  type AppDeps, type Ctx, type Env,
 } from './ctx.js';
 import { all, newId, nowIso, one, run, type Db } from './db.js';
 
@@ -77,6 +78,7 @@ export function opsRoutes(deps: AppDeps): Hono<Env> {
   app.post('/equipments', async (c) => {
     const body = await readBody(c);
     if (!str(body.name) || !str(body.clientId)) return c.json({ error: 'dados_invalidos' }, 422);
+    if (!ownedBy(db, 'clients', str(body.clientId), companyId(c))) return c.json({ error: 'cliente_invalido' }, 422);
     const id = str(body.id) || newId();
     run(db, `INSERT INTO equipments (id, company_id, client_id, name, brand, model, serial, notes, created_at, updated_at)
              VALUES (?,?,?,?,?,?,?,?,?,?)`,
@@ -94,6 +96,9 @@ export function opsRoutes(deps: AppDeps): Hono<Env> {
     const denied = requireGestor(c); if (denied) return denied;
     const body = await readBody(c);
     if (!str(body.name)) return c.json({ error: 'nome_obrigatorio' }, 422);
+    if (Math.trunc(num(body.stock)) < 0 || Math.trunc(num(body.priceCents)) < 0) {
+      return c.json({ error: 'dados_invalidos' }, 422);
+    }
     const id = str(body.id) || newId();
     run(db, `INSERT INTO parts (id, company_id, sku, name, unit, stock, min_stock, price_cents, created_at, updated_at)
              VALUES (?,?,?,?,?,?,?,?,?,?)`,
@@ -105,12 +110,15 @@ export function opsRoutes(deps: AppDeps): Hono<Env> {
   app.post('/parts/:id/stock', async (c) => {
     const denied = requireGestor(c); if (denied) return denied;
     const body = await readBody(c);
+    const current = one<Row>(db, 'SELECT * FROM parts WHERE id = ? AND company_id = ?',
+      (c.req.param('id') as string), companyId(c));
+    if (!current) return c.json({ error: 'nao_encontrado' }, 404);
+    const delta = Math.trunc(num(body.delta));
+    if (Number(current.stock) + delta < 0) return c.json({ error: 'estoque_negativo' }, 409);
     run(db, `UPDATE parts SET stock = stock + ?, updated_at = ?, version = version + 1
              WHERE id = ? AND company_id = ?`,
-      Math.trunc(num(body.delta)), nowIso(), (c.req.param('id') as string), companyId(c));
-    const part = one<Row>(db, 'SELECT * FROM parts WHERE id = ?', (c.req.param('id') as string));
-    if (!part) return c.json({ error: 'nao_encontrado' }, 404);
-    return c.json({ part: camel(part) });
+      delta, nowIso(), String(current.id), companyId(c));
+    return c.json({ part: camel(one<Row>(db, 'SELECT * FROM parts WHERE id = ?', String(current.id)) as Row) });
   });
   app.post('/parts/:id/photo', async (c) => photoUpload(deps, c, 'parts', (c.req.param('id') as string)));
 
@@ -135,6 +143,14 @@ export function opsRoutes(deps: AppDeps): Hono<Env> {
     const body = await readBody(c);
     if (!str(body.title) || !str(body.clientId) || !str(body.scheduledDate)) {
       return c.json({ error: 'dados_invalidos' }, 422);
+    }
+    if (!validDate(str(body.scheduledDate)) || !validTime(str(body.scheduledTime, '08:00'))) {
+      return c.json({ error: 'horario_invalido' }, 422);
+    }
+    if (!ownedBy(db, 'clients', str(body.clientId), companyId(c))
+      || (str(body.equipmentId) && !ownedBy(db, 'equipments', str(body.equipmentId), companyId(c)))
+      || (str(body.technicianId) && !ownedBy(db, 'users', str(body.technicianId), companyId(c)))) {
+      return c.json({ error: 'referencia_invalida' }, 422);
     }
     const id = str(body.id) || newId();
     const count = one<{ n: number }>(db,
@@ -169,6 +185,13 @@ export function opsRoutes(deps: AppDeps): Hono<Env> {
     const body = await readBody(c);
     const status = str(body.status, String(order.status));
     if (!STATUSES.includes(status)) return c.json({ error: 'status_invalido' }, 422);
+    if (!validDate(str(body.scheduledDate, String(order.scheduled_date)))
+      || !validTime(str(body.scheduledTime, String(order.scheduled_time)))) {
+      return c.json({ error: 'horario_invalido' }, 422);
+    }
+    if (str(body.technicianId) && !ownedBy(db, 'users', str(body.technicianId), companyId(c))) {
+      return c.json({ error: 'referencia_invalida' }, 422);
+    }
     const startedAt = status === 'em_execucao' && !order.started_at ? nowIso() : (order.started_at as string | null);
     const finishedAt = status === 'concluida' ? nowIso() : (order.finished_at as string | null);
     run(db, `UPDATE work_orders SET status=?, title=?, description=?, scheduled_date=?,
@@ -299,7 +322,7 @@ export function opsRoutes(deps: AppDeps): Hono<Env> {
         }
         const status = STATUSES.includes(str(payload.status)) ? str(payload.status) : String(order.status);
         run(db, `UPDATE work_orders SET status=?, travel_minutes=?, execution_minutes=?,
-                 description=?, updated_at=?, version=version+1 WHERE id=?`,
+                 description=?, conflict_note=NULL, updated_at=?, version=version+1 WHERE id=?`,
           status,
           payload.travelMinutes === undefined ? (order.travel_minutes as number | null) : Math.trunc(num(payload.travelMinutes)),
           payload.executionMinutes === undefined ? (order.execution_minutes as number | null) : Math.trunc(num(payload.executionMinutes)),

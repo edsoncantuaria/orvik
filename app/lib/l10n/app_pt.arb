@@ -189,5 +189,16 @@
   "proofDayBar": "Rota do dia · 4 paradas",
   "proofReceiptPaid": "Pago integral · Pix 3x",
   "nextStepCharge": "Próximo passo: gerar a cobrança da OS.",
-  "nextStepSignalBack": "Próximo passo: sincronizar quando o sinal voltar."
+  "nextStepSignalBack": "Próximo passo: sincronizar quando o sinal voltar.",
+  "chargeOpen": "Aberta",
+  "chargePartial": "Parcial",
+  "chargePaid": "Paga",
+  "chargeCancelled": "Cancelada",
+  "cancelCharge": "Cancelar cobrança",
+  "cancelChargeBody": "O saldo deixa de ser devido. Pagamentos já recebidos e seus recibos continuam registrados.",
+  "chargeCancelledToast": "Cobrança cancelada. Recibos mantidos.",
+  "chargeCancelledNote": "Cancelada, valor pago mantido",
+  "conflictKeepMine": "Reenviar minha edição",
+  "conflictKeepServer": "Manter versão do servidor",
+  "conflictResolvedToast": "Conflito resolvido."
 }

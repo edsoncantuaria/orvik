@@ -31,20 +31,23 @@ class _ShellScreenState extends State<ShellScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final wide = MediaQuery.sizeOf(context).width >= 900;
+    // Cobranca e orcamento sao do gestor (a API devolve 403 ao tecnico).
+    final manager = widget.state.user?.isManager ?? true;
     final destinations = [
       (Icons.route_outlined, l10n.routeToday),
       (Icons.storefront_outlined, l10n.clients),
       (Icons.inventory_2_outlined, l10n.stock),
-      (Icons.payments_outlined, l10n.billing),
+      if (manager) (Icons.payments_outlined, l10n.billing),
       (Icons.settings_outlined, l10n.settings),
     ];
     final pages = [
       RouteScreen(state: widget.state),
       ClientsScreen(state: widget.state),
       StockScreen(state: widget.state),
-      BillingScreen(state: widget.state),
+      if (manager) BillingScreen(state: widget.state),
       SettingsScreen(state: widget.state),
     ];
+    if (_tab >= pages.length) _tab = 0;
     final body = AnimatedSwitcher(
       duration: reducedMotion(context)
           ? Duration.zero

@@ -181,8 +181,11 @@ class _BillingScreenState extends State<BillingScreen> {
   Widget _chargeCard(BuildContext context, Charge charge) {
     final l10n = AppLocalizations.of(context);
     final hasCheckout = charge.checkoutUrl != null;
-    final canPay = charge.remainingCents > 0;
-    final primary = hasCheckout ? 'checkout' : (canPay ? 'pay' : 'receipt');
+    final cancelled = charge.status == 'cancelada';
+    final canPay = charge.remainingCents > 0 && !cancelled;
+    final primary = cancelled
+        ? 'receipt'
+        : hasCheckout ? 'checkout' : (canPay ? 'pay' : 'receipt');
     return Container(
       margin: const EdgeInsets.fromLTRB(18, 0, 18, 10),
       padding: const EdgeInsets.all(15),
@@ -202,8 +205,12 @@ class _BillingScreenState extends State<BillingScreen> {
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Text(money(charge.amountCents, state.localeCode),
                 style: tabular.copyWith(fontWeight: FontWeight.w600, fontSize: 13)),
-            Text(charge.status, style: TextStyle(
-                color: charge.status == 'paga' ? OrvikColors.ok : OrvikColors.warn,
+            Text(_chargeStatusLabel(l10n, charge.status), style: TextStyle(
+                color: switch (charge.status) {
+                  'paga' => OrvikColors.ok,
+                  'cancelada' => OrvikColors.danger,
+                  _ => OrvikColors.warn,
+                },
                 fontWeight: FontWeight.w600)),
           ]),
         ]),
@@ -211,7 +218,7 @@ class _BillingScreenState extends State<BillingScreen> {
         Text(l10n.paidOf(money(charge.paidCents, state.localeCode),
             money(charge.amountCents, state.localeCode)),
             style: tabular.copyWith(color: OrvikColors.inkSoft)),
-        if (charge.pixPayload != null) ...[
+        if (charge.pixPayload != null && !cancelled) ...[
           const SizedBox(height: 10),
           OrvikButton(
             label: l10n.copyPix, filled: false,
@@ -238,20 +245,46 @@ class _BillingScreenState extends State<BillingScreen> {
                 await _payPartial(context, charge);
               } else if (value == 'receipt') {
                 await _showReceipt(context, charge);
+              } else if (value == 'cancel') {
+                await _cancelCharge(context, charge);
               }
             },
             options: [
-              if (hasCheckout && primary != 'checkout')
+              if (hasCheckout && !cancelled && primary != 'checkout')
                 ('checkout', l10n.openCheckout, Icons.open_in_new_outlined),
               if (canPay && primary != 'pay')
                 ('pay', l10n.payPartial, Icons.payments_outlined),
               if (primary != 'receipt')
                 ('receipt', l10n.receipt, Icons.receipt_long_outlined),
+              if (charge.status != 'paga' && !cancelled)
+                ('cancel', l10n.cancelCharge, Icons.block_outlined),
             ],
           ),
         ]),
       ]),
     );
+  }
+
+  String _chargeStatusLabel(AppLocalizations l10n, String status) => switch (status) {
+        'paga' => l10n.chargePaid,
+        'parcial' => l10n.chargePartial,
+        'cancelada' => l10n.chargeCancelled,
+        _ => l10n.chargeOpen,
+      };
+
+  Future<void> _cancelCharge(BuildContext context, Charge charge) async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await showConfirm(context,
+        title: l10n.cancelCharge, body: l10n.cancelChargeBody,
+        confirmLabel: l10n.cancelCharge);
+    if (!ok || !context.mounted) return;
+    try {
+      await state.api.post('/api/charges/${charge.id}/cancel', {});
+      await state.refreshAll();
+      if (context.mounted) showToast(context, l10n.chargeCancelledToast);
+    } on Exception {
+      if (context.mounted) showToast(context, l10n.errorGeneric, error: true);
+    }
   }
 
   Widget _primaryChargeAction(BuildContext context, Charge charge) {

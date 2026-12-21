@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import {
-  num, readBody, requireGestor, requireUser, str, type AppDeps, type Ctx, type Env,
+  num, ownedBy, readBody, requireGestor, requireUser, str, type AppDeps, type Ctx, type Env,
 } from './ctx.js';
 import { all, newId, nowIso, one, run, type Db } from './db.js';
 import {
@@ -25,13 +25,25 @@ function applyPayment(db: Db, chargeId: string, amountCents: number, method: str
   return { receiptCode, paidCents: paid, status };
 }
 
+/** Webhook settlement: ignores cancelled charges and replays of the same provider reference. */
+function settleFromProvider(db: Db, chargeId: string, amountCents: number | null, method: string,
+  providerRef: string | null): void {
+  const charge = one<Row>(db, 'SELECT * FROM charges WHERE id = ?', chargeId);
+  if (!charge || charge.status === 'paga' || charge.status === 'cancelada') return;
+  if (providerRef && one(db, 'SELECT id FROM payments WHERE charge_id = ? AND provider_ref = ?',
+    chargeId, providerRef)) return;
+  const remaining = Number(charge.amount_cents) - Number(charge.paid_cents);
+  const amount = amountCents && amountCents > 0 ? Math.min(amountCents, remaining) : remaining;
+  applyPayment(db, chargeId, amount, method, providerRef);
+}
+
 export function billingRoutes(deps: AppDeps): Hono<Env> {
   const app = new Hono<Env>();
   const { db, config } = deps;
   const companyId = (c: Ctx): string => c.get('user').company_id;
 
   // ---- orcamentos com aprovacao do cliente por link assinado ----
-  app.get('/quotes', requireUser(deps), (c) => c.json({
+  app.get('/quotes', requireUser(deps), (c) => requireGestor(c) ?? c.json({
     quotes: all<Row>(db, `SELECT q.*, c.name AS client_name FROM quotes q
       JOIN clients c ON c.id = q.client_id WHERE q.company_id = ? ORDER BY q.created_at DESC`,
       companyId(c)).map((q) => ({ ...camel(q), items: JSON.parse(String(q.items_json)) })),
@@ -44,6 +56,10 @@ export function billingRoutes(deps: AppDeps): Hono<Env> {
       sum + Math.trunc(num(item.quantity, 1)) * Math.trunc(num(item.unitPriceCents)), 0);
     if (!str(body.title) || !str(body.clientId) || total <= 0) {
       return c.json({ error: 'dados_invalidos' }, 422);
+    }
+    if (!ownedBy(db, 'clients', str(body.clientId), companyId(c))
+      || (str(body.orderId) && !ownedBy(db, 'work_orders', str(body.orderId), companyId(c)))) {
+      return c.json({ error: 'referencia_invalida' }, 422);
     }
     const id = newId();
     run(db, `INSERT INTO quotes (id, company_id, client_id, order_id, title, items_json, total_cents,
@@ -87,7 +103,7 @@ export function billingRoutes(deps: AppDeps): Hono<Env> {
   });
 
   // ---- cobrancas: Pix, Mercado Pago, Stripe, 1-12x, parcial ----
-  app.get('/charges', requireUser(deps), (c) => c.json({
+  app.get('/charges', requireUser(deps), (c) => requireGestor(c) ?? c.json({
     charges: all<Row>(db, `SELECT ch.*, c.name AS client_name FROM charges ch
       JOIN clients c ON c.id = ch.client_id WHERE ch.company_id = ? ORDER BY ch.created_at DESC`,
       companyId(c)).map(camel),
@@ -102,6 +118,10 @@ export function billingRoutes(deps: AppDeps): Hono<Env> {
     const client = one<Row>(db, 'SELECT * FROM clients WHERE id = ? AND company_id = ?',
       str(body.clientId), companyId(c));
     if (!client || amountCents <= 0) return c.json({ error: 'dados_invalidos' }, 422);
+    if ((str(body.orderId) && !ownedBy(db, 'work_orders', str(body.orderId), companyId(c)))
+      || (str(body.quoteId) && !ownedBy(db, 'quotes', str(body.quoteId), companyId(c)))) {
+      return c.json({ error: 'referencia_invalida' }, 422);
+    }
     const id = newId();
     let checkout;
     try {
@@ -126,6 +146,7 @@ export function billingRoutes(deps: AppDeps): Hono<Env> {
     const charge = one<Row>(db, 'SELECT * FROM charges WHERE id = ? AND company_id = ?',
       (c.req.param('id') as string), companyId(c));
     if (!charge) return c.json({ error: 'nao_encontrado' }, 404);
+    if (charge.status === 'cancelada') return c.json({ error: 'cobranca_cancelada' }, 409);
     const body = await readBody(c);
     const amountCents = Math.trunc(num(body.amountCents));
     const remaining = Number(charge.amount_cents) - Number(charge.paid_cents);
@@ -135,6 +156,18 @@ export function billingRoutes(deps: AppDeps): Hono<Env> {
       charge: camel(one<Row>(db, 'SELECT * FROM charges WHERE id = ?', String(charge.id)) as Row),
       receipt: result,
     }, 201);
+  });
+
+  // Cancelar nunca apaga o que ja foi pago: pagamentos e recibos ficam, so o saldo deixa de ser devido.
+  app.post('/charges/:id/cancel', requireUser(deps), (c) => {
+    const denied = requireGestor(c); if (denied) return denied;
+    const charge = one<Row>(db, 'SELECT * FROM charges WHERE id = ? AND company_id = ?',
+      (c.req.param('id') as string), companyId(c));
+    if (!charge) return c.json({ error: 'nao_encontrado' }, 404);
+    if (charge.status === 'paga') return c.json({ error: 'cobranca_paga' }, 409);
+    run(db, `UPDATE charges SET status = 'cancelada', updated_at = ?, version = version + 1 WHERE id = ?`,
+      nowIso(), String(charge.id));
+    return c.json({ charge: camel(one<Row>(db, 'SELECT * FROM charges WHERE id = ?', String(charge.id)) as Row) });
   });
 
   app.get('/charges/:id/receipt', requireUser(deps), (c) => {
@@ -157,11 +190,7 @@ export function billingRoutes(deps: AppDeps): Hono<Env> {
     const event = JSON.parse(body) as Row;
     const object = ((event.data as Row)?.object ?? {}) as Row;
     if (event.type === 'checkout.session.completed' && str(object.client_reference_id)) {
-      const charge = one<Row>(db, 'SELECT * FROM charges WHERE id = ?', str(object.client_reference_id));
-      if (charge && charge.status !== 'paga') {
-        applyPayment(db, String(charge.id),
-          Number(charge.amount_cents) - Number(charge.paid_cents), 'stripe', str(object.id));
-      }
+      settleFromProvider(db, str(object.client_reference_id), null, 'stripe', str(object.id) || null);
     }
     return c.json({ received: true });
   });
@@ -175,11 +204,7 @@ export function billingRoutes(deps: AppDeps): Hono<Env> {
     const event = JSON.parse(body || '{}') as Row;
     const chargeId = str((event.data as Row)?.external_reference) || str(event.external_reference);
     if (chargeId) {
-      const charge = one<Row>(db, 'SELECT * FROM charges WHERE id = ?', chargeId);
-      if (charge && charge.status !== 'paga') {
-        applyPayment(db, chargeId,
-          Number(charge.amount_cents) - Number(charge.paid_cents), 'mercadopago', dataId);
-      }
+      settleFromProvider(db, chargeId, null, 'mercadopago', dataId || null);
     }
     return c.json({ received: true });
   });
@@ -189,17 +214,14 @@ export function billingRoutes(deps: AppDeps): Hono<Env> {
       return c.json({ error: 'assinatura_invalida' }, 400);
     }
     const event = JSON.parse(body) as Row;
-    const charge = one<Row>(db, 'SELECT * FROM charges WHERE id = ?', str(event.chargeId));
-    if (charge && charge.status !== 'paga') {
-      const amount = Math.trunc(num(event.amountCents)) ||
-        Number(charge.amount_cents) - Number(charge.paid_cents);
-      applyPayment(db, String(charge.id), amount, 'pix', str(event.txid) || null);
-    }
+    settleFromProvider(db, str(event.chargeId), Math.trunc(num(event.amountCents)), 'pix',
+      str(event.txid) || null);
     return c.json({ received: true });
   });
 
   // ---- relatorios CSV ----
   app.get('/reports/orders.csv', requireUser(deps), (c) => {
+    const denied = requireGestor(c); if (denied) return denied;
     const rows = all<Row>(db, `SELECT o.code, o.title, o.status, o.priority, o.scheduled_date,
       o.scheduled_time, c.name AS client_name, u.name AS technician_name,
       o.travel_minutes, o.execution_minutes, o.signed_by
@@ -215,6 +237,7 @@ export function billingRoutes(deps: AppDeps): Hono<Env> {
       'content-disposition': 'attachment; filename="ordens.csv"' });
   });
   app.get('/reports/charges.csv', requireUser(deps), (c) => {
+    const denied = requireGestor(c); if (denied) return denied;
     const rows = all<Row>(db, `SELECT ch.description, ch.method, ch.status, ch.installments,
       ch.amount_cents, ch.paid_cents, c.name AS client_name, ch.due_date, ch.created_at
       FROM charges ch JOIN clients c ON c.id = ch.client_id WHERE ch.company_id = ?

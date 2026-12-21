@@ -153,12 +153,14 @@ class AppState extends ChangeNotifier {
       final partsRes = await api.get('/api/parts');
       parts = ((partsRes['parts'] as List?) ?? [])
           .map((e) => Part.fromJson(e as Json)).toList();
-      final quotesRes = await api.get('/api/quotes');
-      quotes = ((quotesRes['quotes'] as List?) ?? [])
-          .map((e) => Quote.fromJson(e as Json)).toList();
-      final chargesRes = await api.get('/api/charges');
-      charges = ((chargesRes['charges'] as List?) ?? [])
-          .map((e) => Charge.fromJson(e as Json)).toList();
+      if (user?.isManager ?? true) {
+        final quotesRes = await api.get('/api/quotes');
+        quotes = ((quotesRes['quotes'] as List?) ?? [])
+            .map((e) => Quote.fromJson(e as Json)).toList();
+        final chargesRes = await api.get('/api/charges');
+        charges = ((chargesRes['charges'] as List?) ?? [])
+            .map((e) => Charge.fromJson(e as Json)).toList();
+      }
       final usersRes = await api.get('/api/users');
       team = ((usersRes['users'] as List?) ?? [])
           .map((e) => User.fromJson(e as Json)).toList();
@@ -230,14 +232,52 @@ class AppState extends ChangeNotifier {
     if (index >= 0) route[index] = fresh;
   }
 
+  /// Resolves a version conflict without losing what was typed on the device:
+  /// keepMine rebases the queued edits on the server version and resends them;
+  /// otherwise the queued edits for that order are dropped and the note cleared.
+  Future<bool> resolveConflict(WorkOrder order, {required bool keepMine}) async {
+    final itemIds = order.checklist.map((i) => i.id).toSet();
+    await refreshAll();
+    if (!online) return false;
+    final fresh = route.firstWhere((o) => o.id == order.id, orElse: () => order);
+    if (keepMine) {
+      queue = queue.map((m) => m.type == 'work_order.update' && m.entityId == order.id
+          ? Mutation(id: m.id, type: m.type, entityId: m.entityId,
+              baseVersion: fresh.version, payload: m.payload)
+          : m).toList();
+    } else {
+      queue = queue
+          .where((m) => m.entityId != order.id && !itemIds.contains(m.entityId))
+          .toList();
+      try {
+        await api.patch('/api/work-orders/${order.id}', {'status': fresh.status});
+      } on Exception {
+        online = false;
+        notifyListeners();
+        return false;
+      }
+    }
+    conflicts = conflicts.where((c) => c.entityId != order.id).toList();
+    await _persistQueue();
+    await syncNow();
+    return online;
+  }
+
   Future<void> syncNow() async {
     if (queue.isEmpty) {
       await refreshAll();
       return;
     }
-    final res = await api.post('/api/sync', {
-      'mutations': queue.map((m) => m.toJson()).toList(),
-    });
+    final Json res;
+    try {
+      res = await api.post('/api/sync', {
+        'mutations': queue.map((m) => m.toJson()).toList(),
+      });
+    } on Exception {
+      online = false; // queue stays on the device
+      notifyListeners();
+      return;
+    }
     final applied = ((res['applied'] as List?) ?? []).cast<String>().toSet();
     final found = ((res['conflicts'] as List?) ?? []).map((e) {
       final c = e as Json;

@@ -147,6 +147,15 @@ class _OrderDetailBodyState extends State<OrderDetailBody> {
     );
   }
 
+  Future<void> _resolveConflict({required bool keepMine}) async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await widget.state.resolveConflict(_order, keepMine: keepMine);
+    if (!mounted) return;
+    setState(() => _order = widget.state.route
+        .firstWhere((o) => o.id == _order.id, orElse: () => _order));
+    showToast(context, ok ? l10n.conflictResolvedToast : l10n.savedOffline);
+  }
+
   Future<void> _cancelOrder() async {
     final l10n = AppLocalizations.of(context);
     final confirmed = await showConfirm(
@@ -260,6 +269,13 @@ class _OrderDetailBodyState extends State<OrderDetailBody> {
                     Text(l10n.conflictBody, style: const TextStyle(fontSize: 13)),
                     Text(_order.conflictNote!, style: const TextStyle(
                         fontSize: 13, color: OrvikColors.inkSoft)),
+                    const SizedBox(height: 10),
+                    Wrap(spacing: 10, runSpacing: 8, children: [
+                      OrvikButton(label: l10n.conflictKeepMine, icon: Icons.sync_outlined,
+                          onPressed: () => _resolveConflict(keepMine: true)),
+                      OrvikButton(label: l10n.conflictKeepServer, filled: false,
+                          onPressed: () => _resolveConflict(keepMine: false)),
+                    ]),
                   ])),
                 ]),
               ),

@@ -542,4 +542,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextStepSignalBack => 'Next step: sync when the signal returns.';
+
+  @override
+  String get chargeOpen => 'Open';
+
+  @override
+  String get chargePartial => 'Partial';
+
+  @override
+  String get chargePaid => 'Paid';
+
+  @override
+  String get chargeCancelled => 'Cancelled';
+
+  @override
+  String get cancelCharge => 'Cancel charge';
+
+  @override
+  String get cancelChargeBody =>
+      'The balance stops being due. Payments already received and their receipts are kept.';
+
+  @override
+  String get chargeCancelledToast => 'Charge cancelled. Receipts kept.';
+
+  @override
+  String get chargeCancelledNote => 'Cancelled, paid amount kept';
+
+  @override
+  String get conflictKeepMine => 'Resend my edit';
+
+  @override
+  String get conflictKeepServer => 'Keep server version';
+
+  @override
+  String get conflictResolvedToast => 'Conflict resolved.';
 }

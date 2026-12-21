@@ -96,6 +96,17 @@ export const str = (v: unknown, fallback = ''): string =>
 export const num = (v: unknown, fallback = 0): number =>
   typeof v === 'number' && Number.isFinite(v) ? v : fallback;
 
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+export const validDate = (v: string): boolean => DATE_RE.test(v) && !Number.isNaN(Date.parse(v));
+export const validTime = (v: string): boolean => TIME_RE.test(v);
+
+/** True when the row exists and belongs to the company (isolation guard for foreign ids). */
+export function ownedBy(db: Db, table: 'clients' | 'equipments' | 'users' | 'work_orders' | 'quotes',
+  id: string, companyId: string): boolean {
+  return Boolean(one(db, `SELECT id FROM ${table} WHERE id = ? AND company_id = ?`, id, companyId));
+}
+
 const attempts = new Map<string, { count: number; resetAt: number }>();
 
 /** Small in-memory rate limit for sensitive routes. */

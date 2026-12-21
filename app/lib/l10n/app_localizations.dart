@@ -1138,6 +1138,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next step: sync when the signal returns.'**
   String get nextStepSignalBack;
+
+  /// No description provided for @chargeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get chargeOpen;
+
+  /// No description provided for @chargePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial'**
+  String get chargePartial;
+
+  /// No description provided for @chargePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get chargePaid;
+
+  /// No description provided for @chargeCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get chargeCancelled;
+
+  /// No description provided for @cancelCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel charge'**
+  String get cancelCharge;
+
+  /// No description provided for @cancelChargeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance stops being due. Payments already received and their receipts are kept.'**
+  String get cancelChargeBody;
+
+  /// No description provided for @chargeCancelledToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Charge cancelled. Receipts kept.'**
+  String get chargeCancelledToast;
+
+  /// No description provided for @chargeCancelledNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled, paid amount kept'**
+  String get chargeCancelledNote;
+
+  /// No description provided for @conflictKeepMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend my edit'**
+  String get conflictKeepMine;
+
+  /// No description provided for @conflictKeepServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep server version'**
+  String get conflictKeepServer;
+
+  /// No description provided for @conflictResolvedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict resolved.'**
+  String get conflictResolvedToast;
 }
 
 class _AppLocalizationsDelegate

@@ -189,5 +189,16 @@
   "proofDayBar": "Day route · 4 stops",
   "proofReceiptPaid": "Fully paid · Pix 3x",
   "nextStepCharge": "Next step: create the charge for this job.",
-  "nextStepSignalBack": "Next step: sync when the signal returns."
+  "nextStepSignalBack": "Next step: sync when the signal returns.",
+  "chargeOpen": "Open",
+  "chargePartial": "Partial",
+  "chargePaid": "Paid",
+  "chargeCancelled": "Cancelled",
+  "cancelCharge": "Cancel charge",
+  "cancelChargeBody": "The balance stops being due. Payments already received and their receipts are kept.",
+  "chargeCancelledToast": "Charge cancelled. Receipts kept.",
+  "chargeCancelledNote": "Cancelled, paid amount kept",
+  "conflictKeepMine": "Resend my edit",
+  "conflictKeepServer": "Keep server version",
+  "conflictResolvedToast": "Conflict resolved."
 }

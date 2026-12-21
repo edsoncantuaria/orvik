@@ -543,6 +543,40 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get nextStepSignalBack =>
       'Próximo passo: sincronizar quando o sinal voltar.';
+
+  @override
+  String get chargeOpen => 'Aberta';
+
+  @override
+  String get chargePartial => 'Parcial';
+
+  @override
+  String get chargePaid => 'Paga';
+
+  @override
+  String get chargeCancelled => 'Cancelada';
+
+  @override
+  String get cancelCharge => 'Cancelar cobrança';
+
+  @override
+  String get cancelChargeBody =>
+      'O saldo deixa de ser devido. Pagamentos já recebidos e seus recibos continuam registrados.';
+
+  @override
+  String get chargeCancelledToast => 'Cobrança cancelada. Recibos mantidos.';
+
+  @override
+  String get chargeCancelledNote => 'Cancelada, valor pago mantido';
+
+  @override
+  String get conflictKeepMine => 'Reenviar minha edição';
+
+  @override
+  String get conflictKeepServer => 'Manter versão do servidor';
+
+  @override
+  String get conflictResolvedToast => 'Conflito resolvido.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1083,4 +1117,38 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get nextStepSignalBack =>
       'Próximo passo: sincronizar quando o sinal voltar.';
+
+  @override
+  String get chargeOpen => 'Aberta';
+
+  @override
+  String get chargePartial => 'Parcial';
+
+  @override
+  String get chargePaid => 'Paga';
+
+  @override
+  String get chargeCancelled => 'Cancelada';
+
+  @override
+  String get cancelCharge => 'Cancelar cobrança';
+
+  @override
+  String get cancelChargeBody =>
+      'O saldo deixa de ser devido. Pagamentos já recebidos e seus recibos continuam registrados.';
+
+  @override
+  String get chargeCancelledToast => 'Cobrança cancelada. Recibos mantidos.';
+
+  @override
+  String get chargeCancelledNote => 'Cancelada, valor pago mantido';
+
+  @override
+  String get conflictKeepMine => 'Reenviar minha edição';
+
+  @override
+  String get conflictKeepServer => 'Manter versão do servidor';
+
+  @override
+  String get conflictResolvedToast => 'Conflito resolvido.';
 }
