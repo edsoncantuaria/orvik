@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -587,7 +588,9 @@ class _DayStrip extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              date.month.toString().padLeft(2, '0'),
+                              DateFormat.E(Localizations.localeOf(context).toString())
+                                  .format(date)
+                                  .replaceAll('.', ''),
                               style: tabular.copyWith(
                                 fontSize: 11.5,
                                 color: selected
@@ -957,7 +960,7 @@ class _BoardBlock extends StatelessWidget {
             child: Row(children: [
               Container(
                 width: 3.5,
-                height: 44,
+                height: 62,
                 decoration: BoxDecoration(
                   color: _edge,
                   borderRadius: BorderRadius.circular(2),
@@ -990,6 +993,8 @@ class _BoardBlock extends StatelessWidget {
                       style: const TextStyle(
                           fontSize: 12, color: OrvikColors.inkSoft),
                     ),
+                    const SizedBox(height: 4),
+                    StatusChip(status: order.status, small: true),
                   ],
                 ),
               ),

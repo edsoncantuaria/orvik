@@ -17,7 +17,7 @@ async function shot(name, width, height, actions) {
     }
   });
   await page.goto(`${WEB}/?semantics=1`);
-  await page.getByText('Dia na rua, numa ficha só').waitFor({ timeout: 30_000 });
+  await page.getByText('O dia da equipe num quadro só, do despacho ao recibo').waitFor({ timeout: 30_000 });
   await page.waitForTimeout(600);
   if (actions) await actions(page);
   await page.waitForTimeout(600);
@@ -59,6 +59,10 @@ await shot('landing', 1440, 900);
 await shot('landing', 390, 844);
 await shot('rota', 1440, 900, login);
 await shot('rota', 390, 844, login);
+await shot('quadro', 1440, 900, async (page) => {
+  await login(page);
+  await page.waitForTimeout(1200);
+});
 await shot('os', 390, 844, async (page) => {
   await login(page);
   await page.evaluate(() => {
@@ -80,7 +84,7 @@ await shot('cobranca', 1440, 900, async (page) => {
 });
 await shot('estoque', 390, 844, async (page) => {
   await login(page);
-  await page.getByRole('tab', { name: 'Estoque' }).click();
+  await page.getByText('Estoque').first().click();
   await page.waitForTimeout(1500);
 });
 

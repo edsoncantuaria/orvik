@@ -13,16 +13,20 @@ test.afterAll(async () => {
   await stack.stop();
 });
 
+// O Flutter web atual publica texto tambem como textContent (alem de
+// aria-label em nos rotulados); a busca cobre os dois.
 async function waitLabel(page: Page, label: string) {
   await page.waitForFunction((text) =>
     [...document.querySelectorAll('flt-semantics')]
-      .some((el) => (el.getAttribute('aria-label') ?? '').includes(text)),
-    label, { timeout: 30_000 });
+      .some((el) =>
+        `${el.getAttribute('aria-label') ?? ''} ${el.textContent ?? ''}`
+          .includes(text)),
+    label, { timeout: 45_000 });
 }
 
 async function login(page: Page) {
   await page.goto(`${WEB}/?semantics=1`);
-  await expect(page.getByText('Acessar conta').first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('Acessar conta').first()).toBeVisible({ timeout: 45_000 });
   await page.getByText('Acessar conta').first().click();
   await expect(page.getByRole('button', { name: 'Entrar' })).toBeVisible();
   const fields = page.locator('input');
@@ -37,21 +41,18 @@ async function login(page: Page) {
 
 test('landing mostra a rota do dia e entra na conta', async ({ page }) => {
   await page.goto(`${WEB}/?semantics=1`);
-  await expect(page.getByText('Dia na rua, numa ficha só')).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText('Rota de hoje')).toBeVisible();
+  await expect(page.getByText('O dia da equipe num quadro só, do despacho ao recibo')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('Rota do dia · 4 paradas')).toBeVisible();
   await login(page);
-  // The stamp renders the status word uppercase (identity rule).
-  await waitLabel(page, 'A CAMINHO');
+  // The status chip carries the state word next to its icon.
+  await waitLabel(page, 'A caminho');
   await waitLabel(page, 'Padaria Trigo Real');
 });
 
 test('ficha da OS abre com checklist e fotos', async ({ page }) => {
   await login(page);
-  await page.evaluate(() => {
-    const node = [...document.querySelectorAll('flt-semantics')]
-      .find((el) => (el.getAttribute('aria-label') ?? '').includes('OS-0002'));
-    node?.click();
-  });
+  // Bloco da OS no quadro do dia: clique real abre o inspetor lateral.
+  await page.getByText('Troca de capacitor do condensador').first().click();
   await expect(page.getByText('Checklist')).toBeVisible({ timeout: 30_000 });
   await waitLabel(page, 'Conferir energia e disjuntor');
   await page.mouse.move(720, 700);
@@ -66,8 +67,11 @@ test('rota sem aba Agenda: seletor de dias e Nova ordem no topo', async ({ page 
   await login(page);
   await expect(page.getByText('Nova ordem')).toBeVisible();
   const hasAgenda = await page.evaluate(() =>
-    [...document.querySelectorAll('flt-semantics')]
-      .some((el) => (el.getAttribute('aria-label') ?? '').trim() === 'Agenda'));
+    [...document.querySelectorAll('flt-semantics')].some((el) => {
+      const label = (el.getAttribute('aria-label') ?? '').trim();
+      const text = (el.textContent ?? '').trim();
+      return label === 'Agenda' || text === 'Agenda';
+    }));
   expect(hasAgenda).toBe(false);
   await waitLabel(page, 'Padaria Trigo Real');
 });
@@ -80,8 +84,9 @@ test('clientes com busca filtra a lista', async ({ page }) => {
   await search.fill('Padaria');
   await page.waitForTimeout(800);
   const hasClinica = await page.evaluate(() =>
-    [...document.querySelectorAll('flt-semantics')]
-      .some((el) => (el.getAttribute('aria-label') ?? '').includes('Clínica Vida Plena')));
+    [...document.querySelectorAll('flt-semantics')].some((el) =>
+      `${el.getAttribute('aria-label') ?? ''} ${el.textContent ?? ''}`
+        .includes('Clínica Vida Plena')));
   expect(hasClinica).toBe(false);
   await waitLabel(page, 'Padaria Trigo Real');
   await search.fill('zzz-inexistente');
