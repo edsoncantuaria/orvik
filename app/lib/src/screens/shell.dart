@@ -245,7 +245,9 @@ class _BottomBar extends StatelessWidget {
                         onTap: () => onSelect(entry.$1),
                         child: Container(
                           constraints: const BoxConstraints(minHeight: 56),
+                          padding: const EdgeInsets.symmetric(vertical: 6),
                           child: Column(
+                            mainAxisSize: MainAxisSize.min,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Container(
@@ -447,7 +449,25 @@ class _RouteScreenState extends State<RouteScreen> {
                             orders: orders,
                             nextAction: _nextAction,
                             onAdvance: _advance,
-                            onSelect: (id) => setState(() => _selectedId = id),
+                            onSelect: (id) {
+                              if (wide) {
+                                setState(() => _selectedId = id);
+                              } else {
+                                final target = orders
+                                    .where((o) => o.id == id)
+                                    .firstOrNull;
+                                if (target == null) return;
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => OrderDetailScreen(
+                                      state: state,
+                                      order: target,
+                                    ),
+                                  ),
+                                );
+                              }
+                            },
                           ),
           ),
         ),
@@ -545,75 +565,90 @@ class _DayStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Padding(
-      padding: EdgeInsets.fromLTRB(16, 14, 16, wide ? 12 : 6),
-      child: Row(
-        children: [
-          Expanded(
-            child: Row(
-              children: List.generate(7, (i) {
-                final date = monday.add(Duration(days: i));
-                final selected = date.day == day.day &&
-                    date.month == day.month &&
-                    date.year == day.year;
-                final isToday = date.day == now.day &&
-                    date.month == now.month &&
-                    date.year == now.year;
-                return Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 3),
-                    child: InkWell(
-                      onTap: () => onSelect(date),
-                      borderRadius: BorderRadius.circular(4),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 9),
-                        decoration: BoxDecoration(
-                          color: selected
-                              ? OrvikColors.band
-                              : OrvikColors.surface,
-                          borderRadius: BorderRadius.circular(4),
-                          border: Border.all(
-                            color: isToday && !selected
-                                ? OrvikColors.action
-                                : OrvikColors.line,
-                          ),
-                        ),
-                        child: Column(
-                          children: [
-                            Text(
-                              '${date.day}',
-                              style: tabular.copyWith(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                color: selected
-                                    ? OrvikColors.onBand
-                                    : OrvikColors.ink,
-                              ),
-                            ),
-                            Text(
-                              DateFormat.E(Localizations.localeOf(context).toString())
-                                  .format(date)
-                                  .replaceAll('.', ''),
-                              style: tabular.copyWith(
-                                fontSize: 11.5,
-                                color: selected
-                                    ? OrvikColors.onBandSoft
-                                    : OrvikColors.inkSoft,
-                              ),
-                            ),
-                          ],
-                        ),
+    final daysRow = Row(
+      children: List.generate(7, (i) {
+        final date = monday.add(Duration(days: i));
+        final selected = date.day == day.day &&
+            date.month == day.month &&
+            date.year == day.year;
+        final isToday = date.day == now.day &&
+            date.month == now.month &&
+            date.year == now.year;
+        return Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 2.5),
+            child: InkWell(
+              onTap: () => onSelect(date),
+              borderRadius: BorderRadius.circular(4),
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 9),
+                decoration: BoxDecoration(
+                  color: selected ? OrvikColors.band : OrvikColors.surface,
+                  borderRadius: BorderRadius.circular(4),
+                  border: Border.all(
+                    color: isToday && !selected
+                        ? OrvikColors.action
+                        : OrvikColors.line,
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      '${date.day}',
+                      maxLines: 1,
+                      softWrap: false,
+                      style: tabular.copyWith(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color:
+                            selected ? OrvikColors.onBand : OrvikColors.ink,
                       ),
                     ),
-                  ),
-                );
-              }),
+                    Text(
+                      DateFormat.E(Localizations.localeOf(context).toString())
+                          .format(date)
+                          .replaceAll('.', ''),
+                      maxLines: 1,
+                      softWrap: false,
+                      overflow: TextOverflow.clip,
+                      style: tabular.copyWith(
+                        fontSize: 11,
+                        color: selected
+                            ? OrvikColors.onBandSoft
+                            : OrvikColors.inkSoft,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
-          const SizedBox(width: 12),
-          OrvikButton(label: l10n.newOrder, icon: Icons.add, onPressed: onNewOrder),
-        ],
-      ),
+        );
+      }),
+    );
+    final newBtn = OrvikButton(
+      label: l10n.newOrder,
+      icon: Icons.add,
+      onPressed: onNewOrder,
+    );
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16, 14, 16, wide ? 12 : 8),
+      child: wide
+          ? Row(
+              children: [
+                Expanded(child: daysRow),
+                const SizedBox(width: 12),
+                newBtn,
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                daysRow,
+                const SizedBox(height: 10),
+                newBtn,
+              ],
+            ),
     );
   }
 }

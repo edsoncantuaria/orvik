@@ -196,6 +196,8 @@ class _PhotoBand extends StatelessWidget {
       child: Image.asset(
         'assets/photos/tecnico-campo.jpg',
         fit: BoxFit.cover,
+        alignment: const Alignment(0, -0.25),
+        width: double.infinity,
         height: wide ? 420 : 260,
         semanticLabel: l10n.photoCaption,
       ),
