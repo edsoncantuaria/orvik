@@ -177,8 +177,6 @@
   "ruleOffline": "Without signal the work continues: sheet, checklist and photos stay on the device.",
   "ruleConflict": "Two diverging versions become a visible conflict on the sheet, never a silent overwrite.",
   "ruleSync": "When the signal returns the queue syncs once, without duplicates.",
-  "photoCaption": "Technician installing an air unit in the field",
-  "photoCredit": "Photo: SuperTech HVAC Services · Flickr · CC BY-SA 2.0",
   "proofTitle": "From dispatch to receipt without signal — follow the proof",
   "proofStepOpen": "Open sheet",
   "proofStepPhoto": "Photos",

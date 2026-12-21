@@ -6,11 +6,11 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'auth.dart';
 
-/// Landing "quadro de despacho": charcoal field, real field photo with
-/// the offline rules beside it, and an interactive proof of the actual
-/// domain rule — sheet, checklist, photos, finish offline, sync once,
-/// charge, receipt. One primary CTA per screen; reduced motion swaps
-/// states directly.
+/// Landing "quadro de despacho": charcoal field with the interactive
+/// proof as the single protagonist — the actual domain rule played step
+/// by step: sheet, checklist, photos, finish offline, sync once, charge,
+/// receipt — closed by a slim strip with the three offline rules. One
+/// primary CTA per screen; reduced motion swaps states directly.
 class LandingScreen extends StatelessWidget {
   const LandingScreen({super.key, required this.state});
   final AppState state;
@@ -25,7 +25,6 @@ class LandingScreen extends StatelessWidget {
           children: [
             _BrandBand(state: state),
             _HeroSection(state: state),
-            _PhotoBand(),
             _ProofSection(),
             _ClosingBand(state: state),
           ],
@@ -103,7 +102,7 @@ class _HeroSection extends StatelessWidget {
             wide ? 48 : 22,
             wide ? 72 : 48,
             wide ? 48 : 22,
-            wide ? 60 : 40,
+            wide ? 44 : 32,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -182,78 +181,49 @@ class _HeroSection extends StatelessWidget {
   }
 }
 
-/// Foto real de campo com as tres regras offline ao lado. A foto é
-/// asset embutido (sem CDN), com credito no pe e semantics propria.
-class _PhotoBand extends StatelessWidget {
-  const _PhotoBand();
+/// Faixa enxuta junto a prova com os tres pontos de beneficio offline:
+/// sem sinal / conflito visivel / sincroniza uma vez. Icone + texto em
+/// linha unica no largo, empilhada no estreito; sem cartoes, sem destaque
+/// que compita com a prova.
+class _RulesStrip extends StatelessWidget {
+  const _RulesStrip();
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final wide = MediaQuery.sizeOf(context).width >= 900;
-    final photo = ClipRRect(
-      borderRadius: BorderRadius.circular(6),
-      child: Image.asset(
-        'assets/photos/tecnico-campo.jpg',
-        fit: BoxFit.cover,
-        alignment: const Alignment(0, -0.25),
-        width: double.infinity,
-        height: wide ? 420 : 260,
-        semanticLabel: l10n.photoCaption,
-      ),
-    );
-    final framed = Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: OrvikColors.bandLine),
-      ),
-      child: Stack(children: [
-        photo,
-        Positioned(
-          left: 0,
-          top: 0,
-          bottom: 0,
-          child: Container(width: 4, color: OrvikColors.action),
-        ),
-      ]),
-    );
-    final rules = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _RuleRow(icon: Icons.cloud_off_outlined, text: l10n.ruleOffline),
-        _RuleRow(icon: Icons.warning_amber_outlined, text: l10n.ruleConflict),
-        _RuleRow(icon: Icons.sync_outlined, text: l10n.ruleSync),
-        const SizedBox(height: 16),
-        Text(
-          l10n.photoCredit,
-          style: const TextStyle(color: OrvikColors.onBandSoft, fontSize: 11.5),
-        ),
-      ],
-    );
+    final rules = [
+      (Icons.cloud_off_outlined, l10n.ruleOffline),
+      (Icons.warning_amber_outlined, l10n.ruleConflict),
+      (Icons.sync_outlined, l10n.ruleSync),
+    ];
     return Container(
-      color: OrvikColors.bandDeep,
-      padding: EdgeInsets.fromLTRB(
-        wide ? 48 : 22,
-        wide ? 44 : 28,
-        wide ? 48 : 22,
-        wide ? 44 : 28,
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: OrvikColors.bandLine)),
       ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1120),
-          child: wide
-              ? Row(children: [
-                  Expanded(flex: 5, child: framed),
-                  const SizedBox(width: 36),
-                  Expanded(flex: 4, child: rules),
-                ])
-              : Column(children: [
-                  framed,
-                  const SizedBox(height: 20),
-                  rules,
-                ]),
-        ),
-      ),
+      padding: EdgeInsets.only(top: wide ? 22 : 18),
+      child: wide
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final (i, rule) in rules.indexed) ...[
+                  if (i > 0) const SizedBox(width: 30),
+                  Expanded(
+                    child: _RuleRow(icon: rule.$1, text: rule.$2),
+                  ),
+                ],
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final (i, rule) in rules.indexed)
+                  Padding(
+                    padding: EdgeInsets.only(bottom: i == rules.length - 1 ? 0 : 12),
+                    child: _RuleRow(icon: rule.$1, text: rule.$2),
+                  ),
+              ],
+            ),
     );
   }
 }
@@ -265,23 +235,20 @@ class _RuleRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(icon, size: 17, color: OrvikColors.actionMark),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Text(
-            text,
-            style: const TextStyle(
-              color: OrvikColors.onBand,
-              fontSize: 14,
-              height: 1.45,
-            ),
+    return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Icon(icon, size: 17, color: OrvikColors.actionMark),
+      const SizedBox(width: 10),
+      Expanded(
+        child: Text(
+          text,
+          style: const TextStyle(
+            color: OrvikColors.onBand,
+            fontSize: 13.5,
+            height: 1.45,
           ),
         ),
-      ]),
-    );
+      ),
+    ]);
   }
 }
 
@@ -320,7 +287,7 @@ class _ProofSectionState extends State<_ProofSection> {
             wide ? 48 : 22,
             wide ? 52 : 36,
             wide ? 48 : 22,
-            wide ? 60 : 44,
+            wide ? 56 : 44,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -329,7 +296,8 @@ class _ProofSectionState extends State<_ProofSection> {
                 l10n.proofTitle,
                 style: TextStyle(
                   color: OrvikColors.onBand,
-                  fontSize: wide ? 26 : 20,
+                  fontSize: wide ? 30 : 22,
+                  height: 1.15,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -337,15 +305,17 @@ class _ProofSectionState extends State<_ProofSection> {
               Text(
                 l10n.demoNote,
                 style: const TextStyle(
-                    color: OrvikColors.onBandSoft, fontSize: 12.5),
+                    color: OrvikColors.onBandSoft, fontSize: 13),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: 24),
               _ProofCard(
                 step: _step,
                 steps: steps,
                 onAdvance: _step < _last ? _advance : null,
                 onRestart: _step > 0 ? () => setState(() => _step = 0) : null,
               ),
+              const SizedBox(height: 26),
+              const _RulesStrip(),
             ],
           ),
         ),
@@ -386,7 +356,7 @@ class _ProofCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
         border: Border.all(color: OrvikColors.bandLine),
       ),
-      padding: EdgeInsets.all(wide ? 20 : 14),
+      padding: EdgeInsets.all(wide ? 24 : 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -435,14 +405,14 @@ class _ProofCard extends StatelessWidget {
                 l10n.proofDayBar,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                    fontSize: 12, color: OrvikColors.onBandSoft),
+                    fontSize: 13, color: OrvikColors.onBandSoft),
               ),
             ),
           ]),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           // A ficha da prova sobre o carvao.
           Container(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: OrvikColors.surface,
               borderRadius: BorderRadius.circular(6),
@@ -456,7 +426,7 @@ class _ProofCard extends StatelessWidget {
                     child: Text('09:00 · OS-0000',
                         overflow: TextOverflow.ellipsis,
                         style: tabular.copyWith(
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: OrvikColors.inkSoft,
                         )),
@@ -468,7 +438,7 @@ class _ProofCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                          fontSize: 14, fontWeight: FontWeight.w600),
+                          fontSize: 15.5, fontWeight: FontWeight.w600),
                     ),
                   ),
                   StatusChip(status: status, small: true),
@@ -484,8 +454,8 @@ class _ProofCard extends StatelessWidget {
                         duration: reducedMotion(context)
                             ? Duration.zero
                             : const Duration(milliseconds: 160),
-                        width: 18,
-                        height: 18,
+                        width: 20,
+                        height: 20,
                         decoration: BoxDecoration(
                           color: done
                               ? OrvikColors.action
@@ -500,14 +470,14 @@ class _ProofCard extends StatelessWidget {
                         ),
                         child: done
                             ? const Icon(Icons.check,
-                                size: 13, color: Colors.white)
+                                size: 15, color: Colors.white)
                             : null,
                       ),
                       const SizedBox(width: 9),
                       Expanded(
                         child: Text(check,
                             style: TextStyle(
-                                fontSize: 13,
+                                fontSize: 14,
                                 color: done
                                     ? OrvikColors.inkSoft
                                     : OrvikColors.ink)),
@@ -548,7 +518,7 @@ class _ProofCard extends StatelessWidget {
                               ? l10n.syncedProofLabel
                               : l10n.offlineProofLabel,
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 13.5,
                             fontWeight: FontWeight.w600,
                             color: step >= 5
                                 ? OrvikColors.ok
@@ -559,7 +529,7 @@ class _ProofCard extends StatelessWidget {
                       if (step == 4)
                         Text('1',
                             style: tabular.copyWith(
-                              fontSize: 12.5,
+                              fontSize: 13.5,
                               fontWeight: FontWeight.w600,
                               color: OrvikColors.warn,
                             )),
@@ -582,13 +552,13 @@ class _ProofCard extends StatelessWidget {
                       const SizedBox(width: 8),
                       Text('REC-ORVK-0000',
                           style: tabular.copyWith(
-                            fontSize: 12.5,
+                            fontSize: 13.5,
                             fontWeight: FontWeight.w600,
                           )),
                       const SizedBox(width: 8),
                       Text(l10n.proofReceiptPaid,
                           style: const TextStyle(
-                              fontSize: 12.5, color: OrvikColors.inkSoft)),
+                              fontSize: 13.5, color: OrvikColors.inkSoft)),
                     ]),
                   ),
                 ],
@@ -643,10 +613,10 @@ class _ProofTag extends StatelessWidget {
         border: Border.all(color: OrvikColors.line),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon, size: 13, color: OrvikColors.inkSoft),
+        Icon(icon, size: 14, color: OrvikColors.inkSoft),
         const SizedBox(width: 6),
         Text(label,
-            style: const TextStyle(fontSize: 12, color: OrvikColors.inkSoft)),
+            style: const TextStyle(fontSize: 12.5, color: OrvikColors.inkSoft)),
       ]),
     );
   }

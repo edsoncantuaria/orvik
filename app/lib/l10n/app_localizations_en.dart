@@ -503,13 +503,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'When the signal returns the queue syncs once, without duplicates.';
 
   @override
-  String get photoCaption => 'Technician installing an air unit in the field';
-
-  @override
-  String get photoCredit =>
-      'Photo: SuperTech HVAC Services · Flickr · CC BY-SA 2.0';
-
-  @override
   String get proofTitle =>
       'From dispatch to receipt without signal — follow the proof';
 

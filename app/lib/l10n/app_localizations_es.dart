@@ -505,13 +505,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuando vuelve la señal, la fila sincroniza una sola vez, sin duplicar.';
 
   @override
-  String get photoCaption => 'Técnico instalando una unidad de aire en campo';
-
-  @override
-  String get photoCredit =>
-      'Foto: SuperTech HVAC Services · Flickr · CC BY-SA 2.0';
-
-  @override
   String get proofTitle => 'Del despacho al recibo sin señal — sigue la prueba';
 
   @override

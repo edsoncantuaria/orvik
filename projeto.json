@@ -23,7 +23,7 @@
   "forma": "quadro de despacho em colunas por técnico com blocos de horário e chip plano de estado (ícone + rótulo), raio máx. 6px, bordas 1px sem sombra decorativa e sem carimbo rotacionado",
   "navegacao": "faixa superior fina carvão sem numeração no web largo com inspetor lateral colapsável da ficha da OS (estado lembrado); barra inferior no celular com a rota primeiro",
   "movimento": "abertura/colapso do inspetor lateral da OS e prova interativa offline-sync-recibo na landing só em transform/opacity, com MediaQuery.disableAnimations aplicando estado final estático",
-  "layout": "Quadro de despacho do dia em colunas por técnico (web largo) com inspetor lateral colapsável; lista da rota do dia no celular com próximo atendimento em destaque e ação primária por estado; foto real de campo CC BY-SA 2.0 na landing com prova interativa",
+  "layout": "Quadro de despacho do dia em colunas por técnico (web largo) com inspetor lateral colapsável; lista da rota do dia no celular com próximo atendimento em destaque e ação primária por estado; landing com a prova interativa offline-sync-recibo como único protagonista no hero e faixa enxuta dos três pontos de benefício junto à prova",
   "anti_padrao": [
     "pastel dominante",
     "carimbo decorativo rotacionado",

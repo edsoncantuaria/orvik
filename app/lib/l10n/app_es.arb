@@ -177,8 +177,6 @@
   "ruleOffline": "Sin señal el trabajo sigue: ficha, checklist y fotos quedan en el aparato.",
   "ruleConflict": "Dos versiones divergentes se vuelven un conflicto visible en la ficha, nunca una sobrescritura silenciosa.",
   "ruleSync": "Cuando vuelve la señal, la fila sincroniza una sola vez, sin duplicar.",
-  "photoCaption": "Técnico instalando una unidad de aire en campo",
-  "photoCredit": "Foto: SuperTech HVAC Services · Flickr · CC BY-SA 2.0",
   "proofTitle": "Del despacho al recibo sin señal — sigue la prueba",
   "proofStepOpen": "Abrir ficha",
   "proofStepPhoto": "Fotos",

@@ -1061,18 +1061,6 @@ abstract class AppLocalizations {
   /// **'When the signal returns the queue syncs once, without duplicates.'**
   String get ruleSync;
 
-  /// No description provided for @photoCaption.
-  ///
-  /// In en, this message translates to:
-  /// **'Technician installing an air unit in the field'**
-  String get photoCaption;
-
-  /// No description provided for @photoCredit.
-  ///
-  /// In en, this message translates to:
-  /// **'Photo: SuperTech HVAC Services · Flickr · CC BY-SA 2.0'**
-  String get photoCredit;
-
   /// No description provided for @proofTitle.
   ///
   /// In en, this message translates to:

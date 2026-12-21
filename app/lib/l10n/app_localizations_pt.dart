@@ -504,13 +504,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Com o sinal de volta, a fila sincroniza uma vez só, sem duplicar.';
 
   @override
-  String get photoCaption => 'Técnico instalando unidade de ar em campo';
-
-  @override
-  String get photoCredit =>
-      'Foto: SuperTech HVAC Services · Flickr · CC BY-SA 2.0';
-
-  @override
   String get proofTitle => 'Do despacho ao recibo sem sinal — siga a prova';
 
   @override
@@ -1076,13 +1069,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get ruleSync =>
       'Com o sinal de volta, a fila sincroniza uma vez só, sem duplicar.';
-
-  @override
-  String get photoCaption => 'Técnico instalando unidade de ar em campo';
-
-  @override
-  String get photoCredit =>
-      'Foto: SuperTech HVAC Services · Flickr · CC BY-SA 2.0';
 
   @override
   String get proofTitle => 'Do despacho ao recibo sem sinal — siga a prova';

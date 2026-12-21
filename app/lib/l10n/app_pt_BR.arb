@@ -177,8 +177,6 @@
   "ruleOffline": "Sem sinal, o serviço continua: ficha, checklist e fotos ficam no aparelho.",
   "ruleConflict": "Duas versões divergentes viram conflito visível na ficha, nunca sobrescrita silenciosa.",
   "ruleSync": "Com o sinal de volta, a fila sincroniza uma vez só, sem duplicar.",
-  "photoCaption": "Técnico instalando unidade de ar em campo",
-  "photoCredit": "Foto: SuperTech HVAC Services · Flickr · CC BY-SA 2.0",
   "proofTitle": "Do despacho ao recibo sem sinal — siga a prova",
   "proofStepOpen": "Abrir ficha",
   "proofStepPhoto": "Fotos",
