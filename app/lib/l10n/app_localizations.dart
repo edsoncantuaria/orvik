@@ -116,20 +116,8 @@ abstract class AppLocalizations {
   /// No description provided for @landingTitle.
   ///
   /// In en, this message translates to:
-  /// **'Day on the road, in one sheet'**
+  /// **'The whole day on one board, from dispatch to receipt'**
   String get landingTitle;
-
-  /// No description provided for @landingBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Route, a sheet for each job, checklist, before-and-after photos, signature and charging — even offline. When the signal returns, everything syncs.'**
-  String get landingBody;
-
-  /// No description provided for @landingRoute.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s route'**
-  String get landingRoute;
 
   /// No description provided for @startNow.
   ///
@@ -884,14 +872,8 @@ abstract class AppLocalizations {
   /// No description provided for @landingSupport.
   ///
   /// In en, this message translates to:
-  /// **'Numbered route, full job sheet and charging — even without signal.'**
+  /// **'Day route, job sheet with checklist, before/after photos, parts, signature and Pix charging — even offline, with version conflicts shown instead of overwritten.'**
   String get landingSupport;
-
-  /// No description provided for @howOfflineWorks.
-  ///
-  /// In en, this message translates to:
-  /// **'How offline sync works'**
-  String get howOfflineWorks;
 
   /// No description provided for @offlineProofLabel.
   ///
@@ -904,36 +886,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Signal back — synced'**
   String get syncedProofLabel;
-
-  /// No description provided for @simulateSignal.
-  ///
-  /// In en, this message translates to:
-  /// **'Simulate signal return'**
-  String get simulateSignal;
-
-  /// No description provided for @simulateOffline.
-  ///
-  /// In en, this message translates to:
-  /// **'Simulate signal loss'**
-  String get simulateOffline;
-
-  /// No description provided for @stopLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop {number}'**
-  String stopLabel(int number);
-
-  /// No description provided for @prevStop.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous stop'**
-  String get prevStop;
-
-  /// No description provided for @nextStop.
-  ///
-  /// In en, this message translates to:
-  /// **'Next stop'**
-  String get nextStop;
 
   /// No description provided for @demoStop1Service.
   ///
@@ -1000,6 +952,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Split air filter · 35uF capacitor'**
   String get demoPartsTag;
+
+  /// No description provided for @resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume work'**
+  String get resume;
+
+  /// No description provided for @boardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day board'**
+  String get boardTitle;
+
+  /// No description provided for @unassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Unassigned'**
+  String get unassigned;
+
+  /// No description provided for @nextVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Next stop'**
+  String get nextVisit;
+
+  /// No description provided for @openSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Open full sheet'**
+  String get openSheet;
+
+  /// No description provided for @reschedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule'**
+  String get reschedule;
+
+  /// No description provided for @cancelOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get cancelOrder;
+
+  /// No description provided for @cancelOrderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The job leaves the route and the agenda. The record stays in history.'**
+  String get cancelOrderBody;
+
+  /// No description provided for @orderCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Order cancelled.'**
+  String get orderCancelled;
+
+  /// No description provided for @orderRescheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Time updated.'**
+  String get orderRescheduled;
+
+  /// No description provided for @assignedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned to'**
+  String get assignedTo;
+
+  /// No description provided for @conflictPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending version conflict'**
+  String get conflictPending;
+
+  /// No description provided for @inspectorEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a job to open its sheet here.'**
+  String get inspectorEmpty;
+
+  /// No description provided for @inspectorHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse sheet'**
+  String get inspectorHide;
+
+  /// No description provided for @technician.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician'**
+  String get technician;
+
+  /// No description provided for @ruleOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Without signal the work continues: sheet, checklist and photos stay on the device.'**
+  String get ruleOffline;
+
+  /// No description provided for @ruleConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Two diverging versions become a visible conflict on the sheet, never a silent overwrite.'**
+  String get ruleConflict;
+
+  /// No description provided for @ruleSync.
+  ///
+  /// In en, this message translates to:
+  /// **'When the signal returns the queue syncs once, without duplicates.'**
+  String get ruleSync;
+
+  /// No description provided for @photoCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician installing an air unit in the field'**
+  String get photoCaption;
+
+  /// No description provided for @photoCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo: SuperTech HVAC Services · Flickr · CC BY-SA 2.0'**
+  String get photoCredit;
+
+  /// No description provided for @proofTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From dispatch to receipt without signal — follow the proof'**
+  String get proofTitle;
+
+  /// No description provided for @proofStepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open sheet'**
+  String get proofStepOpen;
+
+  /// No description provided for @proofStepPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get proofStepPhoto;
+
+  /// No description provided for @proofStepOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish offline'**
+  String get proofStepOffline;
+
+  /// No description provided for @proofStepCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Charge'**
+  String get proofStepCharge;
+
+  /// No description provided for @proofRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get proofRestart;
+
+  /// No description provided for @proofDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof complete: sheet, photos, queue and receipt.'**
+  String get proofDone;
+
+  /// No description provided for @proofDayBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Day route · 4 stops'**
+  String get proofDayBar;
+
+  /// No description provided for @proofReceiptPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully paid · Pix 3x'**
+  String get proofReceiptPaid;
+
+  /// No description provided for @nextStepCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step: create the charge for this job.'**
+  String get nextStepCharge;
+
+  /// No description provided for @nextStepSignalBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step: sync when the signal returns.'**
+  String get nextStepSignalBack;
 }
 
 class _AppLocalizationsDelegate

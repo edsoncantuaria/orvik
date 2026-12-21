@@ -26,36 +26,16 @@ class _ClientsScreenState extends State<ClientsScreen> {
             style: const TextStyle(fontWeight: FontWeight.w600)),
         actions: [SyncBadgeButton(state: state)],
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: OrvikFab(
+        label: l10n.newClient,
+        icon: Icons.add,
         onPressed: () => _newClient(context),
-        backgroundColor: OrvikColors.action,
-        foregroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.newClient),
       ),
       body: Column(children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 4),
-          child: TextField(
-            onChanged: (value) => setState(() => _query = value),
-            decoration: InputDecoration(
-              hintText: l10n.searchClients,
-              prefixIcon: const Icon(Icons.search_outlined, size: 18),
-              filled: true,
-              fillColor: OrvikColors.surface,
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-              enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(6),
-                  borderSide:
-                      const BorderSide(color: OrvikColors.lineStrong)),
-              focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(6),
-                  borderSide: const BorderSide(
-                      color: OrvikColors.action, width: 1.5)),
-            ),
-          ),
+          child: OrvikSearchField(hint: l10n.searchClients,
+              onChanged: (value) => setState(() => _query = value)),
         ),
         Expanded(
           child: _filtered.isEmpty

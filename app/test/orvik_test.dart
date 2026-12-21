@@ -41,7 +41,7 @@ void main() {
     expect(restored.payload['status'], 'concluida');
   });
 
-  testWidgets('landing shows route sheet and neutral actions in pt-BR',
+  testWidgets('landing shows dispatch hero and interactive proof in pt-BR',
       (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
@@ -52,23 +52,24 @@ void main() {
     expect(find.text('Orvik'), findsOneWidget);
     // Primary CTA repeats on the closing band; at least one must exist.
     expect(find.text('Montar a rota do dia'), findsWidgets);
-    expect(find.text('Rota de hoje'), findsOneWidget);
-    expect(find.text('Padaria Trigo Real'), findsOneWidget);
+    expect(find.text('O dia da equipe num quadro só, do despacho ao recibo'),
+        findsOneWidget);
+    expect(find.text('Troca de capacitor do condensador'), findsOneWidget);
   });
 
-  testWidgets('status chip carries dot and label, never color alone',
+  testWidgets('status chip carries icon and label, never color alone',
       (tester) async {
     await tester.pumpWidget(MaterialApp(
       locale: const Locale('en'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const Scaffold(body: StatusStamp(status: 'concluida')),
+      home: const Scaffold(body: StatusChip(status: 'concluida')),
     ));
     await tester.pumpAndSettle();
-    // The stamp carries the uppercase word with tracking (identity rule),
-    // so the label reads DONE, never color alone.
-    expect(find.text('DONE'), findsOneWidget);
-    expect(find.byType(Container), findsWidgets);
+    // The chip carries the state word next to a check icon (identity
+    // rule): the label reads Done, never color alone.
+    expect(find.text('Done'), findsOneWidget);
+    expect(find.byIcon(Icons.check_outlined), findsOneWidget);
   });
 
   testWidgets('selector sheet is an own component with options', (tester) async {

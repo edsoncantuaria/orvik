@@ -197,21 +197,15 @@ class SettingsScreen extends StatelessWidget {
                     keyboardType: TextInputType.emailAddress),
                 OrvikField(label: l10n.password, controller: password, obscure: true),
                 Wrap(spacing: 10, children: [
-                  ChoiceChip(
-                    label: Text(l10n.roleTechnician),
+                  OrvikChoiceChip(
+                    label: l10n.roleTechnician,
                     selected: role == 'tecnico',
-                    selectedColor: OrvikColors.surfaceAlt,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(6)),
-                    onSelected: (_) => setState(() => role = 'tecnico'),
+                    onSelected: () => setState(() => role = 'tecnico'),
                   ),
-                  ChoiceChip(
-                    label: Text(l10n.roleManager),
+                  OrvikChoiceChip(
+                    label: l10n.roleManager,
                     selected: role == 'gestor',
-                    selectedColor: OrvikColors.surfaceAlt,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(6)),
-                    onSelected: (_) => setState(() => role = 'gestor'),
+                    onSelected: () => setState(() => role = 'gestor'),
                   ),
                 ]),
                 const SizedBox(height: 18),

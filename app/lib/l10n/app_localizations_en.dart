@@ -16,14 +16,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tagline => 'Field service orders that work without signal';
 
   @override
-  String get landingTitle => 'Day on the road, in one sheet';
-
-  @override
-  String get landingBody =>
-      'Route, a sheet for each job, checklist, before-and-after photos, signature and charging — even offline. When the signal returns, everything syncs.';
-
-  @override
-  String get landingRoute => 'Today\'s route';
+  String get landingTitle =>
+      'The whole day on one board, from dispatch to receipt';
 
   @override
   String get startNow => 'Build today\'s route';
@@ -409,33 +403,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get landingSupport =>
-      'Numbered route, full job sheet and charging — even without signal.';
-
-  @override
-  String get howOfflineWorks => 'How offline sync works';
+      'Day route, job sheet with checklist, before/after photos, parts, signature and Pix charging — even offline, with version conflicts shown instead of overwritten.';
 
   @override
   String get offlineProofLabel => 'No signal — saved on this device';
 
   @override
   String get syncedProofLabel => 'Signal back — synced';
-
-  @override
-  String get simulateSignal => 'Simulate signal return';
-
-  @override
-  String get simulateOffline => 'Simulate signal loss';
-
-  @override
-  String stopLabel(int number) {
-    return 'Stop $number';
-  }
-
-  @override
-  String get prevStop => 'Previous stop';
-
-  @override
-  String get nextStop => 'Next stop';
 
   @override
   String get demoStop1Service => 'Store split unit preventive service';
@@ -469,4 +443,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoPartsTag => 'Split air filter · 35uF capacitor';
+
+  @override
+  String get resume => 'Resume work';
+
+  @override
+  String get boardTitle => 'Day board';
+
+  @override
+  String get unassigned => 'Unassigned';
+
+  @override
+  String get nextVisit => 'Next stop';
+
+  @override
+  String get openSheet => 'Open full sheet';
+
+  @override
+  String get reschedule => 'Reschedule';
+
+  @override
+  String get cancelOrder => 'Cancel order';
+
+  @override
+  String get cancelOrderBody =>
+      'The job leaves the route and the agenda. The record stays in history.';
+
+  @override
+  String get orderCancelled => 'Order cancelled.';
+
+  @override
+  String get orderRescheduled => 'Time updated.';
+
+  @override
+  String get assignedTo => 'Assigned to';
+
+  @override
+  String get conflictPending => 'Pending version conflict';
+
+  @override
+  String get inspectorEmpty => 'Select a job to open its sheet here.';
+
+  @override
+  String get inspectorHide => 'Collapse sheet';
+
+  @override
+  String get technician => 'Technician';
+
+  @override
+  String get ruleOffline =>
+      'Without signal the work continues: sheet, checklist and photos stay on the device.';
+
+  @override
+  String get ruleConflict =>
+      'Two diverging versions become a visible conflict on the sheet, never a silent overwrite.';
+
+  @override
+  String get ruleSync =>
+      'When the signal returns the queue syncs once, without duplicates.';
+
+  @override
+  String get photoCaption => 'Technician installing an air unit in the field';
+
+  @override
+  String get photoCredit =>
+      'Photo: SuperTech HVAC Services · Flickr · CC BY-SA 2.0';
+
+  @override
+  String get proofTitle =>
+      'From dispatch to receipt without signal — follow the proof';
+
+  @override
+  String get proofStepOpen => 'Open sheet';
+
+  @override
+  String get proofStepPhoto => 'Photos';
+
+  @override
+  String get proofStepOffline => 'Finish offline';
+
+  @override
+  String get proofStepCharge => 'Charge';
+
+  @override
+  String get proofRestart => 'Restart';
+
+  @override
+  String get proofDone => 'Proof complete: sheet, photos, queue and receipt.';
+
+  @override
+  String get proofDayBar => 'Day route · 4 stops';
+
+  @override
+  String get proofReceiptPaid => 'Fully paid · Pix 3x';
+
+  @override
+  String get nextStepCharge => 'Next step: create the charge for this job.';
+
+  @override
+  String get nextStepSignalBack => 'Next step: sync when the signal returns.';
 }

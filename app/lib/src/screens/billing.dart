@@ -8,6 +8,46 @@ import '../store.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
+/// Icone de acao da barra que abre folha propria de opcoes; nunca
+/// PopupMenu cru do Material.
+class _BandActionIcon extends StatelessWidget {
+  const _BandActionIcon({
+    required this.tooltip,
+    required this.icon,
+    required this.onPick,
+    required this.options,
+  });
+  final String tooltip;
+  final IconData icon;
+  final ValueChanged<String> onPick;
+  final List<(String, String, IconData)> options;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: tooltip,
+      child: InkWell(
+        onTap: () async {
+          final picked = await showActionSheet<String>(
+            context,
+            title: tooltip,
+            actions: options,
+          );
+          if (picked != null) onPick(picked);
+        },
+        borderRadius: BorderRadius.circular(6),
+        child: Container(
+          width: 40,
+          height: 40,
+          alignment: Alignment.center,
+          child: Icon(icon, size: 19, color: OrvikColors.onBandSoft),
+        ),
+      ),
+    );
+  }
+}
+
 /// Quotes with a signed client-approval link, charges via Pix, Mercado
 /// Pago or Stripe (1-12 installments, partial payments, receipt) and CSV
 /// reports. Providers are configured on the server by env.
@@ -31,20 +71,18 @@ class _BillingScreenState extends State<BillingScreen> {
             style: const TextStyle(fontWeight: FontWeight.w600)),
         actions: [
           SyncBadgeButton(state: state),
-          PopupMenuButton<String>(
+          _BandActionIcon(
             tooltip: l10n.reports,
-            icon: const Icon(Icons.more_vert_outlined),
-            onSelected: (value) {
+            icon: Icons.more_vert_outlined,
+            onPick: (value) {
               final url = value == 'orders'
                   ? '${state.api.baseUrl}/api/reports/orders.csv'
                   : '${state.api.baseUrl}/api/reports/charges.csv';
               launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
             },
-            itemBuilder: (context) => [
-              PopupMenuItem(
-                  value: 'orders', child: Text(l10n.downloadOrdersCsv)),
-              PopupMenuItem(
-                  value: 'charges', child: Text(l10n.downloadChargesCsv)),
+            options: [
+              ('orders', l10n.downloadOrdersCsv, Icons.download_outlined),
+              ('charges', l10n.downloadChargesCsv, Icons.download_outlined),
             ],
           ),
         ],
@@ -54,24 +92,10 @@ class _BillingScreenState extends State<BillingScreen> {
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 4),
           child: SizedBox(
             width: double.infinity,
-            child: SegmentedButton<int>(
-              segments: [
-                ButtonSegment(value: 0, label: Text(l10n.quotes)),
-                ButtonSegment(value: 1, label: Text(l10n.charges)),
-              ],
-              selected: {_tab},
-              onSelectionChanged: (value) =>
-                  setState(() => _tab = value.first),
-              style: ButtonStyle(
-                backgroundColor: WidgetStateProperty.resolveWith((states) =>
-                    states.contains(WidgetState.selected)
-                        ? OrvikColors.action
-                        : OrvikColors.surface),
-                foregroundColor: WidgetStateProperty.resolveWith((states) =>
-                    states.contains(WidgetState.selected)
-                        ? Colors.white
-                        : OrvikColors.ink),
-              ),
+            child: OrvikTabs<int>(
+              segments: [(0, l10n.quotes), (1, l10n.charges)],
+              selected: _tab,
+              onSelect: (value) => setState(() => _tab = value),
             ),
           ),
         ),
@@ -203,10 +227,10 @@ class _BillingScreenState extends State<BillingScreen> {
         Row(children: [
           Expanded(child: _primaryChargeAction(context, charge)),
           const SizedBox(width: 10),
-          PopupMenuButton<String>(
+          _BandActionIcon(
             tooltip: l10n.moreActions,
-            icon: const Icon(Icons.more_vert_outlined),
-            onSelected: (value) async {
+            icon: Icons.more_vert_outlined,
+            onPick: (value) async {
               if (value == 'checkout' && charge.checkoutUrl != null) {
                 await launchUrl(Uri.parse(charge.checkoutUrl!),
                     mode: LaunchMode.externalApplication);
@@ -216,14 +240,13 @@ class _BillingScreenState extends State<BillingScreen> {
                 await _showReceipt(context, charge);
               }
             },
-            itemBuilder: (context) => [
+            options: [
               if (hasCheckout && primary != 'checkout')
-                PopupMenuItem(
-                    value: 'checkout', child: Text(l10n.openCheckout)),
+                ('checkout', l10n.openCheckout, Icons.open_in_new_outlined),
               if (canPay && primary != 'pay')
-                PopupMenuItem(value: 'pay', child: Text(l10n.payPartial)),
+                ('pay', l10n.payPartial, Icons.payments_outlined),
               if (primary != 'receipt')
-                PopupMenuItem(value: 'receipt', child: Text(l10n.receipt)),
+                ('receipt', l10n.receipt, Icons.receipt_long_outlined),
             ],
           ),
         ]),

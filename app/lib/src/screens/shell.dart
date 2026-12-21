@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../models.dart';
@@ -12,8 +13,9 @@ import 'order_form.dart';
 import 'settings.dart';
 import 'stock.dart';
 
-/// App shell: olive bottom bar on the phone, olive rail on wide screens
-/// (identity seal), the day route as list + detail on wide screens.
+/// App shell "quadro de despacho": charcoal top band with text
+/// destinations on wide screens, own bottom bar on the phone (route
+/// first). No numbered menu, no counters on navigation.
 class ShellScreen extends StatefulWidget {
   const ShellScreen({super.key, required this.state});
   final AppState state;
@@ -50,12 +52,13 @@ class _ShellScreenState extends State<ShellScreen> {
     );
     if (wide) {
       return Scaffold(
-        body: Row(
+        body: Column(
           children: [
-            _Rail(
+            _TopBand(
+              company: widget.state.company?.name ?? 'Orvik',
               destinations: destinations,
               selected: _tab,
-              company: widget.state.company?.name ?? 'Orvik',
+              state: widget.state,
               onSelect: (i) => setState(() => _tab = i),
             ),
             Expanded(child: body),
@@ -65,118 +68,229 @@ class _ShellScreenState extends State<ShellScreen> {
     }
     return Scaffold(
       body: body,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-        destinations: destinations
-            .map((d) => NavigationDestination(icon: Icon(d.$1), label: d.$2))
-            .toList(),
+      bottomNavigationBar: _BottomBar(
+        destinations: destinations,
+        selected: _tab,
+        onSelect: (i) => setState(() => _tab = i),
       ),
     );
   }
 }
 
-class _Rail extends StatelessWidget {
-  const _Rail({
+/// Faixa superior fina carvao: marca + destinos em texto (sem numeração,
+/// sem contadores) + selo de sync. No web largo.
+class _TopBand extends StatelessWidget {
+  const _TopBand({
+    required this.company,
     required this.destinations,
     required this.selected,
-    required this.company,
+    required this.state,
     required this.onSelect,
   });
+  final String company;
   final List<(IconData, String)> destinations;
   final int selected;
-  final String company;
+  final AppState state;
   final ValueChanged<int> onSelect;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 220,
       decoration: const BoxDecoration(
-        color: OrvikColors.field,
-        border: Border(right: BorderSide(color: OrvikColors.fieldLine)),
+        color: OrvikColors.band,
+        border: Border(bottom: BorderSide(color: OrvikColors.bandLine)),
       ),
-      padding: const EdgeInsets.fromLTRB(12, 16, 12, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      height: 58,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
         children: [
-          const Row(
+          const OrvikLogoMark(onDark: true, size: 26),
+          const SizedBox(width: 10),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              OrvikLogoMark(onDark: true),
-              SizedBox(width: 10),
-              Text(
+              const Text(
                 'Orvik',
                 style: TextStyle(
-                  color: OrvikColors.onField,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
+                  color: OrvikColors.onBand,
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w600,
+                  height: 1.0,
+                ),
+              ),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 160),
+                child: Text(
+                  company,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: OrvikColors.onBandSoft,
+                    fontSize: 11.5,
+                    height: 1.2,
+                  ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            company,
-            style: const TextStyle(
-              color: OrvikColors.onFieldSoft,
-              fontSize: 13,
+          const SizedBox(width: 26),
+          Expanded(
+            child: Row(
+              children: destinations.indexed
+                  .map((entry) => _TopDestination(
+                        icon: entry.$2.$1,
+                        label: entry.$2.$2,
+                        active: entry.$1 == selected,
+                        onTap: () => onSelect(entry.$1),
+                      ))
+                  .toList(),
             ),
-            overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: 20),
-          ...destinations.indexed.map((entry) {
-            final (i, d) = entry;
-            final active = i == selected;
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Material(
-                color: active ? OrvikColors.fieldSoft : Colors.transparent,
-                borderRadius: BorderRadius.circular(6),
-                child: InkWell(
-                  onTap: () => onSelect(i),
-                  borderRadius: BorderRadius.circular(6),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 8,
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          d.$1,
-                          size: 16,
-                          color: active
-                              ? OrvikColors.lime
-                              : OrvikColors.onFieldSoft,
-                        ),
-                        const SizedBox(width: 12),
-                        Text(
-                          d.$2,
-                          style: TextStyle(
-                            color: active
-                                ? OrvikColors.onField
-                                : OrvikColors.onFieldSoft,
-                            fontSize: 13,
-                            fontWeight: active
-                                ? FontWeight.w700
-                                : FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            );
-          }),
-          const Spacer(),
+          SyncBadgeButton(state: state),
         ],
       ),
     );
   }
 }
 
+class _TopDestination extends StatelessWidget {
+  const _TopDestination({
+    required this.icon,
+    required this.label,
+    required this.active,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String label;
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = active ? OrvikColors.onBand : OrvikColors.onBandSoft;
+    return Padding(
+      padding: const EdgeInsets.only(right: 4),
+      child: Semantics(
+        button: true,
+        selected: active,
+        label: label,
+        child: Material(
+          color: active ? OrvikColors.bandDeep : Colors.transparent,
+          borderRadius: BorderRadius.circular(6),
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(6),
+            child: Container(
+              height: 40,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(6),
+                border: Border(
+                  bottom: BorderSide(
+                    color: active ? OrvikColors.actionMark : Colors.transparent,
+                    width: 2.5,
+                  ),
+                ),
+              ),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(icon, size: 16, color: fg),
+                const SizedBox(width: 8),
+                Text(label,
+                    style: TextStyle(
+                        color: fg,
+                        fontSize: 13.5,
+                        fontWeight: active ? FontWeight.w600 : FontWeight.w400)),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Barra inferior propria no celular: carvao, rota primeiro, faixa de
+/// acao no item ativo. Alvos de 48px.
+class _BottomBar extends StatelessWidget {
+  const _BottomBar({
+    required this.destinations,
+    required this.selected,
+    required this.onSelect,
+  });
+  final List<(IconData, String)> destinations;
+  final int selected;
+  final ValueChanged<int> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        color: OrvikColors.band,
+        border: Border(top: BorderSide(color: OrvikColors.bandLine)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Row(
+          children: destinations.indexed
+              .map((entry) => Expanded(
+                    child: Semantics(
+                      button: true,
+                      selected: entry.$1 == selected,
+                      label: entry.$2.$2,
+                      child: InkWell(
+                        onTap: () => onSelect(entry.$1),
+                        child: Container(
+                          constraints: const BoxConstraints(minHeight: 56),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                width: 26,
+                                height: 3,
+                                margin: const EdgeInsets.only(bottom: 4),
+                                decoration: BoxDecoration(
+                                  color: entry.$1 == selected
+                                      ? OrvikColors.actionMark
+                                      : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(2),
+                                ),
+                              ),
+                              Icon(
+                                entry.$2.$1,
+                                size: 19,
+                                color: entry.$1 == selected
+                                    ? OrvikColors.onBand
+                                    : OrvikColors.onBandSoft,
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                entry.$2.$2,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: entry.$1 == selected
+                                      ? FontWeight.w600
+                                      : FontWeight.w400,
+                                  color: entry.$1 == selected
+                                      ? OrvikColors.onBand
+                                      : OrvikColors.onBandSoft,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ))
+              .toList(),
+        ),
+      ),
+    );
+  }
+}
+
+/// Rota do dia: no celular, lista em ordem com a proxima parada em
+/// destaque e acao primaria por estado; no web largo, quadro do dia em
+/// colunas por tecnico (gestor) com ficha em inspetor colapsavel.
 class RouteScreen extends StatefulWidget {
   const RouteScreen({super.key, required this.state});
   final AppState state;
@@ -188,6 +302,25 @@ class _RouteScreenState extends State<RouteScreen> {
   DateTime _day = DateTime.now();
   List<WorkOrder> _orders = [];
   bool _loading = false;
+  String? _selectedId;
+  bool _inspectorOpen = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _restoreInspector();
+  }
+
+  Future<void> _restoreInspector() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (mounted) setState(() => _inspectorOpen = prefs.getBool('orvik_inspector') ?? true);
+  }
+
+  Future<void> _toggleInspector() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('orvik_inspector', !_inspectorOpen);
+    if (mounted) setState(() => _inspectorOpen = !_inspectorOpen);
+  }
 
   bool get _isToday {
     final now = DateTime.now();
@@ -211,72 +344,230 @@ class _RouteScreenState extends State<RouteScreen> {
     if (mounted) setState(() => _loading = false);
   }
 
-  String get _dayLabel =>
-      '${_day.day.toString().padLeft(2, '0')}/'
-      '${_day.month.toString().padLeft(2, '0')}/${_day.year}';
-
   Future<void> _newOrder() async {
     await showNewOrder(context, widget.state);
     await _loadDay();
+  }
+
+  /// Acao primaria da OS pelo estado: A caminho, Iniciar, Retomar ou
+  /// Concluir. Alvo 48px no campo.
+  (String, IconData, String)? _nextAction(WorkOrder order) {
+    final l10n = AppLocalizations.of(context);
+    return switch (order.status) {
+      'agendada' => (l10n.iAmOnTheWay, Icons.directions_car_outlined, 'a_caminho'),
+      'a_caminho' => (l10n.iStarted, Icons.handyman_outlined, 'em_execucao'),
+      'pausada' => (l10n.resume, Icons.play_arrow_outlined, 'em_execucao'),
+      'em_execucao' => (l10n.iFinish, Icons.check_circle_outline, 'concluida'),
+      _ => null,
+    };
+  }
+
+  Future<void> _advance(WorkOrder order, String status) async {
+    final l10n = AppLocalizations.of(context);
+    final online = await widget.state.updateOrder(order, {'status': status});
+    if (!mounted) return;
+    final fresh = widget.state.route
+        .firstWhere((o) => o.id == order.id, orElse: () => order);
+    showToast(
+      context,
+      online ? l10n.syncedOk : l10n.savedOffline,
+      nextStep: online
+          ? (status == 'concluida' ? l10n.nextStepCharge : null)
+          : l10n.nextStepSignalBack,
+    );
+    setState(() => _selectedId = fresh.id);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final state = widget.state;
+    final wide = MediaQuery.sizeOf(context).width >= 900;
     final monday = _day.subtract(Duration(days: _day.weekday - 1));
     final now = DateTime.now();
     final orders = _visible;
-    return Scaffold(
-      appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.routeToday,
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
-            Text(
-              _dayLabel,
-              style: tabular.copyWith(fontSize: 13, color: OrvikColors.inkSoft),
-            ),
-          ],
+    final manager = state.user?.isManager ?? false;
+    final selected =
+        orders.where((o) => o.id == _selectedId).firstOrNull;
+    final content = Column(
+      children: [
+        _DayStrip(
+          day: _day,
+          monday: monday,
+          now: now,
+          wide: wide,
+          state: state,
+          onSelect: (d) {
+            setState(() => _day = d);
+            _loadDay();
+          },
+          onNewOrder: _newOrder,
         ),
-        actions: [SyncBadgeButton(state: state)],
+        Expanded(
+          child: RefreshIndicator(
+            onRefresh: () async {
+              if (_isToday) {
+                await state.refreshAll();
+              } else {
+                await _loadDay();
+              }
+            },
+            color: OrvikColors.action,
+            child: _loading
+                ? ListView(children: [
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 44),
+                      child: Center(child: OrvikSpinner()),
+                    ),
+                  ])
+                : orders.isEmpty
+                    ? ListView(children: [
+                        EmptyState(
+                          icon: Icons.route_outlined,
+                          message: _isToday ? l10n.emptyRoute : l10n.emptyDayOrders,
+                          action: OrvikButton(
+                            label: l10n.newOrder,
+                            icon: Icons.add,
+                            onPressed: _newOrder,
+                          ),
+                        ),
+                      ])
+                    : wide && manager
+                        ? _DispatchBoard(
+                            orders: orders,
+                            selectedId: selected?.id,
+                            onSelect: (id) => setState(() => _selectedId = id),
+                          )
+                        : _RouteList(
+                            state: state,
+                            orders: orders,
+                            nextAction: _nextAction,
+                            onAdvance: _advance,
+                            onSelect: (id) => setState(() => _selectedId = id),
+                          ),
+          ),
+        ),
+      ],
+    );
+
+    final body = Scaffold(
+      appBar: AppBar(
+        title: Text(
+          wide && manager ? l10n.boardTitle : l10n.routeToday,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        actions: [SyncBadgeButton(state: state), const SizedBox(width: 8)],
       ),
-      body: Column(
+      body: content,
+    );
+
+    if (!wide) return body;
+    final inspectorVisible = _inspectorOpen && selected != null;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(child: body),
+        if (_inspectorOpen)
+          _InspectorPanel(
+            state: state,
+            order: selected,
+            collapsed: !inspectorVisible,
+            onToggle: _toggleInspector,
+          )
+        else
+          _InspectorRail(onToggle: _toggleInspector),
+      ],
+    );
+  }
+}
+
+/// Filete vertical para reabrir o inspetor recolhido.
+class _InspectorRail extends StatelessWidget {
+  const _InspectorRail({required this.onToggle});
+  final VoidCallback onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Container(
+      width: 28,
+      decoration: const BoxDecoration(
+        color: OrvikColors.surface,
+        border: Border(left: BorderSide(color: OrvikColors.line)),
+      ),
+      child: Column(
         children: [
-          // Seven-day selector: the old Agenda tab, now the date picker
-          // inside the route. The chosen day feeds the same stop list.
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+          const SizedBox(height: 10),
+          Semantics(
+            button: true,
+            label: l10n.inspectorHide,
+            child: InkWell(
+              onTap: onToggle,
+              borderRadius: BorderRadius.circular(4),
+              child: Container(
+                width: 24,
+                height: 44,
+                alignment: Alignment.center,
+                child: const Icon(Icons.chevron_left,
+                    size: 18, color: OrvikColors.inkSoft),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Seletor de sete dias + Nova ordem, no topo da rota.
+class _DayStrip extends StatelessWidget {
+  const _DayStrip({
+    required this.day,
+    required this.monday,
+    required this.now,
+    required this.wide,
+    required this.state,
+    required this.onSelect,
+    required this.onNewOrder,
+  });
+  final DateTime day;
+  final DateTime monday;
+  final DateTime now;
+  final bool wide;
+  final AppState state;
+  final ValueChanged<DateTime> onSelect;
+  final VoidCallback onNewOrder;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16, 14, 16, wide ? 12 : 6),
+      child: Row(
+        children: [
+          Expanded(
             child: Row(
               children: List.generate(7, (i) {
                 final date = monday.add(Duration(days: i));
-                final selected =
-                    date.day == _day.day &&
-                    date.month == _day.month &&
-                    date.year == _day.year;
-                final isToday =
-                    date.day == now.day &&
+                final selected = date.day == day.day &&
+                    date.month == day.month &&
+                    date.year == day.year;
+                final isToday = date.day == now.day &&
                     date.month == now.month &&
                     date.year == now.year;
                 return Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 3),
                     child: InkWell(
-                      onTap: () {
-                        setState(() => _day = date);
-                        _loadDay();
-                      },
-                      borderRadius: BorderRadius.circular(6),
+                      onTap: () => onSelect(date),
+                      borderRadius: BorderRadius.circular(4),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        padding: const EdgeInsets.symmetric(vertical: 9),
                         decoration: BoxDecoration(
                           color: selected
-                              ? OrvikColors.action
+                              ? OrvikColors.band
                               : OrvikColors.surface,
-                          borderRadius: BorderRadius.circular(6),
+                          borderRadius: BorderRadius.circular(4),
                           border: Border.all(
                             color: isToday && !selected
                                 ? OrvikColors.action
@@ -291,16 +582,16 @@ class _RouteScreenState extends State<RouteScreen> {
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                                 color: selected
-                                    ? Colors.white
+                                    ? OrvikColors.onBand
                                     : OrvikColors.ink,
                               ),
                             ),
                             Text(
                               date.month.toString().padLeft(2, '0'),
                               style: tabular.copyWith(
-                                fontSize: 12,
+                                fontSize: 11.5,
                                 color: selected
-                                    ? Colors.white70
+                                    ? OrvikColors.onBandSoft
                                     : OrvikColors.inkSoft,
                               ),
                             ),
@@ -313,70 +604,52 @@ class _RouteScreenState extends State<RouteScreen> {
               }),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-            child: SizedBox(
-              width: double.infinity,
-              child: OrvikButton(
-                label: l10n.newOrder,
-                icon: Icons.add,
-                onPressed: _newOrder,
-              ),
-            ),
-          ),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: () async {
-                if (_isToday) {
-                  await state.refreshAll();
-                } else {
-                  await _loadDay();
-                }
-              },
-              color: OrvikColors.action,
-              child: _loading
-                  ? ListView(
-                      children: const [
-                        Padding(
-                          padding: EdgeInsets.symmetric(vertical: 44),
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              color: OrvikColors.action,
-                            ),
-                          ),
-                        ),
-                      ],
-                    )
-                  : orders.isEmpty
-                  ? ListView(
-                      children: [
-                        EmptyState(
-                          icon: Icons.route_outlined,
-                          message: _isToday
-                              ? l10n.emptyRoute
-                              : l10n.emptyDayOrders,
-                          action: OrvikButton(
-                            label: l10n.newOrder,
-                            icon: Icons.add,
-                            onPressed: _newOrder,
-                          ),
-                        ),
-                      ],
-                    )
-                  : ListView.builder(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
-                      itemCount: orders.length,
-                      itemBuilder: (context, i) => _StopCard(
-                        state: state,
-                        order: orders[i],
-                        index: i,
-                        last: i == orders.length - 1,
-                      ),
-                    ),
-            ),
-          ),
+          const SizedBox(width: 12),
+          OrvikButton(label: l10n.newOrder, icon: Icons.add, onPressed: onNewOrder),
         ],
       ),
+    );
+  }
+}
+
+/// Lista da rota no celular e para o tecnico: proximo atendimento em
+/// destaque com faixa laranja e acao primaria por estado no cartao.
+class _RouteList extends StatelessWidget {
+  const _RouteList({
+    required this.state,
+    required this.orders,
+    required this.nextAction,
+    required this.onAdvance,
+    required this.onSelect,
+  });
+  final AppState state;
+  final List<WorkOrder> orders;
+  final (String, IconData, String)? Function(WorkOrder) nextAction;
+  final void Function(WorkOrder, String) onAdvance;
+  final ValueChanged<String> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final nextIndex = orders
+        .indexWhere((o) => o.status != 'concluida' && o.status != 'cancelada');
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+      itemCount: orders.length,
+      itemBuilder: (context, i) {
+        final order = orders[i];
+        final isNext = i == nextIndex;
+        final action = nextAction(order);
+        return _StopCard(
+          state: state,
+          order: order,
+          isNext: isNext,
+          nextLabel: isNext ? l10n.nextVisit : null,
+          action: action,
+          onAdvance: action == null ? null : () => onAdvance(order, action.$3),
+          onTap: () => onSelect(order.id),
+        );
+      },
     );
   }
 }
@@ -385,164 +658,458 @@ class _StopCard extends StatelessWidget {
   const _StopCard({
     required this.state,
     required this.order,
-    required this.index,
-    required this.last,
+    required this.isNext,
+    this.nextLabel,
+    this.action,
+    this.onAdvance,
+    required this.onTap,
   });
   final AppState state;
   final WorkOrder order;
-  final int index;
-  final bool last;
+  final bool isNext;
+  final String? nextLabel;
+  final (String, IconData, String)? action;
+  final VoidCallback? onAdvance;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final active = order.status == 'a_caminho' || order.status == 'em_execucao';
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(
-            width: 32,
+    final l10n = AppLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: OrvikColors.surface,
+        borderRadius: BorderRadius.circular(6),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(6),
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(
+                color: isNext ? OrvikColors.action : OrvikColors.line,
+                width: isNext ? 1.25 : 1,
+              ),
+            ),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 24,
-                  height: 24,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: active ? OrvikColors.action : OrvikColors.surface,
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: active ? OrvikColors.action : OrvikColors.line,
-                      width: 1,
+                Row(
+                  children: [
+                    PhotoThumb(
+                      url: state.api.mediaUrl(order.clientPhoto),
+                      size: 40,
+                      label: order.clientName,
                     ),
-                  ),
-                  child: Text(
-                    '${index + 1}',
-                    style: tabular.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: active ? Colors.white : OrvikColors.ink,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${order.scheduledTime} · ${order.code}',
+                            style: tabular.copyWith(
+                              fontSize: 13,
+                              color: OrvikColors.inkSoft,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          Text(
+                            order.title,
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          Text(
+                            order.clientName,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: OrvikColors.inkSoft,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
+                    StatusChip(status: order.status, small: true),
+                  ],
                 ),
-                if (!last)
-                  Expanded(child: Container(width: 1, color: OrvikColors.line)),
+                if (nextLabel != null) ...[
+                  const SizedBox(height: 8),
+                  Row(children: [
+                    Container(
+                      width: 6,
+                      height: 6,
+                      decoration: const BoxDecoration(
+                        color: OrvikColors.action,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      nextLabel!,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: OrvikColors.action,
+                        letterSpacing: 0.3,
+                      ),
+                    ),
+                  ]),
+                ],
+                if (order.effectiveAddress.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.place_outlined,
+                        size: 16,
+                        color: OrvikColors.inkSoft,
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          order.effectiveAddress,
+                          style: const TextStyle(fontSize: 13),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+                if (order.conflictNote != null) ...[
+                  const SizedBox(height: 10),
+                  Row(children: [
+                    const Icon(
+                      Icons.warning_amber_outlined,
+                      size: 16,
+                      color: OrvikColors.warn,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        l10n.conflictPending,
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          color: OrvikColors.warn,
+                        ),
+                      ),
+                    ),
+                  ]),
+                ],
+                if (action != null) ...[
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OrvikButton(
+                      label: action!.$1,
+                      icon: action!.$2,
+                      onPressed: onAdvance,
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Material(
-                color: OrvikColors.surface,
-                borderRadius: BorderRadius.circular(6),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(6),
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          OrderDetailScreen(state: state, order: order),
-                    ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Quadro do dia no web largo para o gestor: colunas por tecnico, OS
+/// como blocos de horario com cliente e faixa de estado. Tocar abre a
+/// ficha no inspetor. Arrastar-remarcar fica na ficha (Remarcar).
+class _DispatchBoard extends StatelessWidget {
+  const _DispatchBoard({
+    required this.orders,
+    required this.selectedId,
+    required this.onSelect,
+  });
+  final List<WorkOrder> orders;
+  final String? selectedId;
+  final ValueChanged<String> onSelect;
+
+  List<MapEntry<String?, List<WorkOrder>>> get _columns {
+    final map = <String?, List<WorkOrder>>{};
+    for (final order in orders) {
+      map.putIfAbsent(order.technicianName, () => []).add(order);
+    }
+    return map.entries.toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final columns = _columns;
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: 420),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (i, column) in columns.indexed) ...[
+              if (i > 0) const SizedBox(width: 12),
+              Expanded(
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: OrvikColors.surfaceAlt.withValues(alpha: 0.5),
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(color: OrvikColors.line),
                   ),
-                  child: Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: OrvikColors.line),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            PhotoThumb(
-                              url: state.api.mediaUrl(order.clientPhoto),
-                              size: 40,
-                              label: order.clientName,
+                  padding: const EdgeInsets.all(10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(children: [
+                        CircleAvatar(
+                          radius: 12,
+                          backgroundColor: OrvikColors.band,
+                          child: Text(
+                            (column.key ?? '?').isEmpty
+                                ? '?'
+                                : column.key![0].toUpperCase(),
+                            style: const TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w600,
+                              color: OrvikColors.onBand,
                             ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    '${order.scheduledTime} · ${order.code}',
-                                    style: tabular.copyWith(
-                                      fontSize: 13,
-                                      color: OrvikColors.inkSoft,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  Text(
-                                    order.title,
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  Text(
-                                    order.clientName,
-                                    style: const TextStyle(
-                                      fontSize: 13,
-                                      color: OrvikColors.inkSoft,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            if (MediaQuery.sizeOf(context).width >= 600)
-                              StatusStamp(status: order.status, small: true),
-                          ],
+                          ),
                         ),
-                        if (MediaQuery.sizeOf(context).width < 600) ...[
-                          const SizedBox(height: 10),
-                          Align(
-                            alignment: Alignment.centerLeft,
-                            child: StatusStamp(
-                              status: order.status,
-                              small: true,
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            column.key == null || column.key!.isEmpty
+                                ? l10n.unassigned
+                                : column.key!,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                        ],
-                        if (order.effectiveAddress.isNotEmpty) ...[
-                          const SizedBox(height: 10),
-                          Row(
-                            children: [
-                              const Icon(
-                                Icons.place_outlined,
-                                size: 16,
-                                color: OrvikColors.inkSoft,
-                              ),
-                              const SizedBox(width: 6),
-                              Expanded(
-                                child: Text(
-                                  order.effectiveAddress,
-                                  style: const TextStyle(fontSize: 13),
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
+                        ),
+                        Text(
+                          '${column.value.length}',
+                          style: tabular.copyWith(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: OrvikColors.inkSoft,
                           ),
-                        ],
-                        if (order.conflictNote != null) ...[
-                          const SizedBox(height: 10),
-                          Icon(
-                            Icons.warning_amber_outlined,
-                            size: 16,
-                            color: OrvikColors.danger,
-                            semanticLabel: AppLocalizations.of(context)
-                                .conflictTitle,
-                          ),
-                        ],
-                      ],
-                    ),
+                        ),
+                      ]),
+                      const SizedBox(height: 10),
+                      ...column.value.map(
+                        (order) => _BoardBlock(
+                          order: order,
+                          selected: order.id == selectedId,
+                          onTap: () => onSelect(order.id),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _BoardBlock extends StatelessWidget {
+  const _BoardBlock({required this.order, required this.selected, required this.onTap});
+  final WorkOrder order;
+  final bool selected;
+  final VoidCallback onTap;
+
+  Color get _edge => switch (order.status) {
+        'a_caminho' || 'em_execucao' => OrvikColors.action,
+        'concluida' => OrvikColors.ok,
+        'pausada' => OrvikColors.warn,
+        'cancelada' => OrvikColors.danger,
+        _ => OrvikColors.lineStrong,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Material(
+        color: OrvikColors.surface,
+        borderRadius: BorderRadius.circular(6),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(6),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(
+                color: selected ? OrvikColors.action : OrvikColors.line,
+                width: selected ? 1.25 : 1,
+              ),
             ),
+            child: Row(children: [
+              Container(
+                width: 3.5,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: _edge,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${order.scheduledTime} · ${order.code}',
+                      style: tabular.copyWith(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: OrvikColors.inkSoft,
+                      ),
+                    ),
+                    Text(
+                      order.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 13, fontWeight: FontWeight.w600),
+                    ),
+                    Text(
+                      order.clientName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 12, color: OrvikColors.inkSoft),
+                    ),
+                  ],
+                ),
+              ),
+              if (order.conflictNote != null)
+                const Icon(Icons.warning_amber_outlined,
+                    size: 15, color: OrvikColors.warn),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Inspetor lateral colapsavel da OS no web largo: ficha completa na
+/// identidade, estado lembrado entre sessoes. Referencia de movimento:
+/// transitions.dev "panel reveal" (free, inspecionado), reescrito com
+/// tokens do produto e reduced-motion direto.
+class _InspectorPanel extends StatelessWidget {
+  const _InspectorPanel({
+    required this.state,
+    required this.order,
+    required this.collapsed,
+    required this.onToggle,
+  });
+  final AppState state;
+  final WorkOrder? order;
+  final bool collapsed;
+  final VoidCallback onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Container(
+      width: 400,
+      decoration: const BoxDecoration(
+        color: OrvikColors.surface,
+        border: Border(left: BorderSide(color: OrvikColors.line)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            height: 46,
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            decoration: const BoxDecoration(
+              color: OrvikColors.band,
+              border: Border(bottom: BorderSide(color: OrvikColors.bandLine)),
+            ),
+            child: Row(children: [
+              const SizedBox(width: 4),
+              const Icon(Icons.description_outlined,
+                  size: 16, color: OrvikColors.onBandSoft),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  order == null
+                      ? l10n.inspectorEmpty
+                      : '${order!.code} · ${order!.scheduledTime}',
+                  style: tabular.copyWith(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    color: OrvikColors.onBand,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              _BandIconButton(
+                icon: Icons.chevron_right,
+                tooltip: l10n.inspectorHide,
+                onTap: onToggle,
+              ),
+            ]),
+          ),
+          Expanded(
+            child: collapsed || order == null
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(
+                        l10n.inspectorEmpty,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            fontSize: 13, color: OrvikColors.inkSoft),
+                      ),
+                    ),
+                  )
+                : OrderDetailBody(state: state, order: order!, inspector: true),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Botao de icone proprio da faixa carvao (44px de alvo).
+class _BandIconButton extends StatelessWidget {
+  const _BandIconButton({
+    required this.icon,
+    required this.tooltip,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: tooltip,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(4),
+        child: Container(
+          width: 36,
+          height: 36,
+          alignment: Alignment.center,
+          child: Icon(icon, size: 18, color: OrvikColors.onBandSoft),
+        ),
       ),
     );
   }

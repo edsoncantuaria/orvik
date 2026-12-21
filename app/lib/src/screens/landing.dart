@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -8,11 +6,11 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'auth.dart';
 
-/// The day route IS the page: a deep-olive field with a winding road of
-/// numbered stops; the open stop shows its job sheet (light paper over the
-/// olive) with the status stamp settling in. Stop 3 proves offline: saved
-/// on device, then synced. Advance by tap or by the prev/next controls;
-/// the active stop node lights lime. Reduced motion swaps states directly.
+/// Landing "quadro de despacho": charcoal field, real field photo with
+/// the offline rules beside it, and an interactive proof of the actual
+/// domain rule — sheet, checklist, photos, finish offline, sync once,
+/// charge, receipt. One primary CTA per screen; reduced motion swaps
+/// states directly.
 class LandingScreen extends StatelessWidget {
   const LandingScreen({super.key, required this.state});
   final AppState state;
@@ -20,14 +18,15 @@ class LandingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: OrvikColors.field,
+      backgroundColor: OrvikColors.band,
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _BrandBand(state: state),
             _HeroSection(state: state),
-            _RouteSection(),
+            _PhotoBand(),
+            _ProofSection(),
             _ClosingBand(state: state),
           ],
         ),
@@ -36,38 +35,37 @@ class LandingScreen extends StatelessWidget {
   }
 }
 
-/// Deep structural band on top: brand + language over the darker olive.
+/// Faixa estrutural no topo: marca + idioma sobre carvao.
 class _BrandBand extends StatelessWidget {
   const _BrandBand({required this.state});
   final AppState state;
 
   @override
   Widget build(BuildContext context) {
-    final wide = MediaQuery.sizeOf(context).width >= 900;
     final l10n = AppLocalizations.of(context);
     return Container(
-      color: OrvikColors.fieldDeep,
+      decoration: const BoxDecoration(
+        color: OrvikColors.bandDeep,
+        border: Border(bottom: BorderSide(color: OrvikColors.bandLine)),
+      ),
       child: SafeArea(
         bottom: false,
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1120),
             child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: wide ? 48 : 22,
-                vertical: 14,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
               child: Row(
                 children: [
-                  const OrvikLogoMark(onDark: true),
+                  const OrvikLogoMark(onDark: true, size: 28),
                   const SizedBox(width: 12),
                   const Text(
                     'Orvik',
                     style: TextStyle(
-                      color: OrvikColors.onField,
+                      color: OrvikColors.onBand,
                       fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.4,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.3,
                     ),
                   ),
                   const Spacer(),
@@ -87,8 +85,8 @@ class _BrandBand extends StatelessWidget {
   }
 }
 
-/// First screen: heavy Barlow display over the olive field, one short
-/// support line, one primary verb+object CTA.
+/// Primeira dobra: manchete Heebo 600 sobre carvao, uma linha de apoio,
+/// um CTA primario laranja (verbo+objeto) e acesso secundario.
 class _HeroSection extends StatelessWidget {
   const _HeroSection({required this.state});
   final AppState state;
@@ -103,9 +101,9 @@ class _HeroSection extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.fromLTRB(
             wide ? 48 : 22,
-            wide ? 64 : 44,
+            wide ? 72 : 48,
             wide ? 48 : 22,
-            wide ? 56 : 36,
+            wide ? 60 : 40,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,39 +111,39 @@ class _HeroSection extends StatelessWidget {
               Text(
                 l10n.tagline.toUpperCase(),
                 style: const TextStyle(
-                  color: OrvikColors.lime,
+                  color: OrvikColors.actionMark,
                   fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.6,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 1.8,
                 ),
               ),
               const SizedBox(height: 14),
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 760),
+                constraints: const BoxConstraints(maxWidth: 780),
                 child: Text(
                   l10n.landingTitle,
                   style: TextStyle(
-                    color: OrvikColors.onField,
-                    fontSize: wide ? 54 : 34,
-                    height: 1.06,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.6,
+                    color: OrvikColors.onBand,
+                    fontSize: wide ? 52 : 32,
+                    height: 1.08,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: -0.5,
                   ),
                 ),
               ),
               const SizedBox(height: 14),
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 620),
+                constraints: const BoxConstraints(maxWidth: 640),
                 child: Text(
                   l10n.landingSupport,
                   style: TextStyle(
-                    color: OrvikColors.onFieldSoft,
+                    color: OrvikColors.onBandSoft,
                     fontSize: wide ? 16 : 15,
-                    height: 1.45,
+                    height: 1.5,
                   ),
                 ),
               ),
-              const SizedBox(height: 26),
+              const SizedBox(height: 28),
               Wrap(
                 spacing: 12,
                 runSpacing: 12,
@@ -159,8 +157,7 @@ class _HeroSection extends StatelessWidget {
                     onPressed: () => Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) =>
-                            AuthScreen(state: state, register: true),
+                        builder: (_) => AuthScreen(state: state, register: true),
                       ),
                     ),
                   ),
@@ -171,8 +168,7 @@ class _HeroSection extends StatelessWidget {
                     onPressed: () => Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) =>
-                            AuthScreen(state: state, register: false),
+                        builder: (_) => AuthScreen(state: state, register: false),
                       ),
                     ),
                   ),
@@ -186,97 +182,167 @@ class _HeroSection extends StatelessWidget {
   }
 }
 
-class _RouteSection extends StatefulWidget {
-  @override
-  State<_RouteSection> createState() => _RouteSectionState();
-}
-
-class _RouteSectionState extends State<_RouteSection> {
-  int _active = 1; // stop 2 is "a caminho" on load
-  bool _offline = true; // stop 3 offline proof state
-
-  void _move(int delta) =>
-      setState(() => _active = (_active + delta).clamp(0, 3));
+/// Foto real de campo com as tres regras offline ao lado. A foto é
+/// asset embutido (sem CDN), com credito no pe e semantics propria.
+class _PhotoBand extends StatelessWidget {
+  const _PhotoBand();
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final wide = MediaQuery.sizeOf(context).width >= 900;
+    final photo = ClipRRect(
+      borderRadius: BorderRadius.circular(6),
+      child: Image.asset(
+        'assets/photos/tecnico-campo.jpg',
+        fit: BoxFit.cover,
+        height: wide ? 420 : 260,
+        semanticLabel: l10n.photoCaption,
+      ),
+    );
+    final framed = Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: OrvikColors.bandLine),
+      ),
+      child: Stack(children: [
+        photo,
+        Positioned(
+          left: 0,
+          top: 0,
+          bottom: 0,
+          child: Container(width: 4, color: OrvikColors.action),
+        ),
+      ]),
+    );
+    final rules = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _RuleRow(icon: Icons.cloud_off_outlined, text: l10n.ruleOffline),
+        _RuleRow(icon: Icons.warning_amber_outlined, text: l10n.ruleConflict),
+        _RuleRow(icon: Icons.sync_outlined, text: l10n.ruleSync),
+        const SizedBox(height: 16),
+        Text(
+          l10n.photoCredit,
+          style: const TextStyle(color: OrvikColors.onBandSoft, fontSize: 11.5),
+        ),
+      ],
+    );
+    return Container(
+      color: OrvikColors.bandDeep,
+      padding: EdgeInsets.fromLTRB(
+        wide ? 48 : 22,
+        wide ? 44 : 28,
+        wide ? 48 : 22,
+        wide ? 44 : 28,
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1120),
+          child: wide
+              ? Row(children: [
+                  Expanded(flex: 5, child: framed),
+                  const SizedBox(width: 36),
+                  Expanded(flex: 4, child: rules),
+                ])
+              : Column(children: [
+                  framed,
+                  const SizedBox(height: 20),
+                  rules,
+                ]),
+        ),
+      ),
+    );
+  }
+}
+
+class _RuleRow extends StatelessWidget {
+  const _RuleRow({required this.icon, required this.text});
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(icon, size: 17, color: OrvikColors.actionMark),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            text,
+            style: const TextStyle(
+              color: OrvikColors.onBand,
+              fontSize: 14,
+              height: 1.45,
+            ),
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+/// Prova interativa com a regra real do dominio: abrir ficha, checklist,
+/// fotos, concluir sem sinal (fila 1), sincronizar uma vez, cobrar,
+/// recibo. Dados ficticios; reduced-motion troca direto.
+class _ProofSection extends StatefulWidget {
+  @override
+  State<_ProofSection> createState() => _ProofSectionState();
+}
+
+class _ProofSectionState extends State<_ProofSection> {
+  int _step = 0; // 0..7 conforme as etapas da prova
+  static const _last = 7;
+
+  void _advance() => setState(() => _step = (_step + 1).clamp(0, _last));
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+    final steps = [
+      l10n.proofStepOpen,
+      l10n.checklist,
+      l10n.proofStepPhoto,
+      l10n.proofStepOffline,
+      l10n.syncNow,
+      l10n.proofStepCharge,
+      l10n.receipt,
+    ];
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 1120),
         child: Padding(
           padding: EdgeInsets.fromLTRB(
             wide ? 48 : 22,
-            0,
+            wide ? 52 : 36,
             wide ? 48 : 22,
-            wide ? 48 : 36,
+            wide ? 60 : 44,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      l10n.landingRoute,
-                      style: TextStyle(
-                        color: OrvikColors.onField,
-                        fontSize: wide ? 24 : 19,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  Tooltip(
-                    message: l10n.landingBody,
-                    triggerMode: TooltipTriggerMode.tap,
-                    child: const Padding(
-                      padding: EdgeInsets.all(8),
-                      child: Icon(
-                        Icons.info_outline,
-                        size: 18,
-                        color: OrvikColors.onFieldSoft,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  _StopNavButton(
-                    icon: Icons.chevron_left,
-                    tooltip: l10n.prevStop,
-                    onTap: _active > 0 ? () => _move(-1) : null,
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    child: Text(
-                      '${_active + 1}/4',
-                      style: tabular.copyWith(
-                        color: OrvikColors.onField,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  _StopNavButton(
-                    icon: Icons.chevron_right,
-                    tooltip: l10n.nextStop,
-                    onTap: _active < 3 ? () => _move(1) : null,
-                  ),
-                ],
+              Text(
+                l10n.proofTitle,
+                style: TextStyle(
+                  color: OrvikColors.onBand,
+                  fontSize: wide ? 26 : 20,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               const SizedBox(height: 6),
               Text(
                 l10n.demoNote,
                 style: const TextStyle(
-                  color: OrvikColors.onFieldSoft,
-                  fontSize: 12,
-                ),
+                    color: OrvikColors.onBandSoft, fontSize: 12.5),
               ),
-              const SizedBox(height: 18),
-              _Road(
-                active: _active,
-                offlineSynced: !_offline,
-                onActivate: (i) => setState(() => _active = i),
-                onToggleOffline: () => setState(() => _offline = !_offline),
+              const SizedBox(height: 22),
+              _ProofCard(
+                step: _step,
+                steps: steps,
+                onAdvance: _step < _last ? _advance : null,
+                onRestart: _step > 0 ? () => setState(() => _step = 0) : null,
               ),
             ],
           ),
@@ -286,627 +352,305 @@ class _RouteSectionState extends State<_RouteSection> {
   }
 }
 
-/// Nav chevrons: 44px targets on the olive field, full label in tooltip
-/// and semantics.
-class _StopNavButton extends StatelessWidget {
-  const _StopNavButton({required this.icon, required this.tooltip, this.onTap});
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: Semantics(
-        button: true,
-        label: tooltip,
-        child: Material(
-          color: onTap == null ? OrvikColors.fieldDeep : OrvikColors.field,
-          borderRadius: BorderRadius.circular(6),
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(6),
-            child: Container(
-              constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: OrvikColors.fieldLine),
-              ),
-              child: Icon(
-                icon,
-                size: 22,
-                color: onTap == null
-                    ? OrvikColors.onFieldSoft
-                    : OrvikColors.onField,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// The road: numbered stops connected by a dashed winding line; the open
-/// stop shows its sheet and its node lights lime.
-class _Road extends StatelessWidget {
-  const _Road({
-    required this.active,
-    required this.offlineSynced,
-    required this.onActivate,
-    required this.onToggleOffline,
+class _ProofCard extends StatelessWidget {
+  const _ProofCard({
+    required this.step,
+    required this.steps,
+    required this.onAdvance,
+    required this.onRestart,
   });
-  final int active;
-  final bool offlineSynced;
-  final ValueChanged<int> onActivate;
-  final VoidCallback onToggleOffline;
+  final int step;
+  final List<String> steps;
+  final VoidCallback? onAdvance;
+  final VoidCallback? onRestart;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final stops = [
-      ('08:00', 'Padaria Trigo Real', 'concluida', l10n.demoStop1Service),
-      ('10:30', 'Condomínio Vista Alegre', 'a_caminho', l10n.demoStop2Service),
-      ('13:00', 'Mercado Bom Preço', 'agendada', l10n.demoStop3Service),
-      ('15:30', 'Clínica Vida Plena', 'agendada', l10n.demoStop4Service),
-    ];
-    final reduced = reducedMotion(context);
-    return Column(
-      children: [
-        for (final (i, stop) in stops.indexed)
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(
-                  width: 56,
-                  child: Column(
-                    children: [
-                      _StopNode(
-                        number: i + 1,
-                        label: l10n.stopLabel(i + 1),
-                        state: i == active
-                            ? 'active'
-                            : i < active
-                            ? 'done'
-                            : 'scheduled',
-                        reduced: reduced,
-                      ),
-                      if (i < stops.length - 1)
-                        Expanded(
-                          child: CustomPaint(
-                            size: const Size(double.infinity, double.infinity),
-                            painter: _RoadPainter(
-                              color: i < active
-                                  ? OrvikColors.lime
-                                  : OrvikColors.fieldLine,
-                              sway: i.isEven,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 14),
-                    child: i == active
-                        ? _StopSheet(
-                            key: ValueKey('sheet-$i'),
-                            time: stop.$1,
-                            place: stop.$2,
-                            service: stop.$4,
-                            status: stop.$3,
-                            showOfflineProof: i == 2,
-                            offline: i == 2 ? !offlineSynced : false,
-                            reduced: reduced,
-                            onToggleOffline: i == 2 ? onToggleOffline : null,
-                          )
-                        : _StopRow(
-                            time: stop.$1,
-                            place: stop.$2,
-                            status: stop.$3,
-                            onTap: () => onActivate(i),
-                          ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-/// Rounded-square node (radius 8, never a pill): the active stop lights
-/// lime and scales slightly; done stops carry the deep olive fill.
-class _StopNode extends StatelessWidget {
-  const _StopNode({
-    required this.number,
-    required this.label,
-    required this.state,
-    required this.reduced,
-  });
-  final int number;
-  final String label;
-  final String state;
-  final bool reduced;
-
-  @override
-  Widget build(BuildContext context) {
-    final active = state == 'active';
-    final done = state == 'done';
-    return Semantics(
-      label: label,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 2),
-        child: AnimatedScale(
-          duration: reduced ? Duration.zero : const Duration(milliseconds: 220),
-          scale: active && !reduced ? 1.08 : 1.0,
-          child: AnimatedContainer(
-            duration: reduced
-                ? Duration.zero
-                : const Duration(milliseconds: 220),
-            width: 44,
-            height: 44,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: active
-                  ? OrvikColors.lime
-                  : done
-                  ? OrvikColors.fieldSoft
-                  : Colors.transparent,
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(
-                color: active ? OrvikColors.lime : OrvikColors.fieldLine,
-                width: 1.25,
-              ),
-            ),
-            child: Text(
-              '$number',
-              style: tabular.copyWith(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: active
-                    ? OrvikColors.limeInk
-                    : done
-                    ? OrvikColors.onField
-                    : OrvikColors.onFieldSoft,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Dashed road segment with a gentle alternating sway (transform-only
-/// look, static geometry).
-class _RoadPainter extends CustomPainter {
-  _RoadPainter({required this.color, required this.sway});
-  final Color color;
-  final bool sway;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final cx = size.width / 2;
-    final dx = sway ? 6.0 : -6.0;
-    final path = Path()
-      ..moveTo(cx, 0)
-      ..cubicTo(
-        cx + dx,
-        size.height * 0.3,
-        cx - dx,
-        size.height * 0.7,
-        cx,
-        size.height,
-      );
-    final stroke = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.5
-      ..strokeCap = StrokeCap.round
-      ..color = color;
-    for (final metric in path.computeMetrics(forceClosed: false)) {
-      var start = 0.0;
-      while (start < metric.length) {
-        final end = math.min(start + 7, metric.length);
-        canvas.drawPath(metric.extractPath(start, end), stroke);
-        start += 13;
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_RoadPainter oldDelegate) =>
-      color != oldDelegate.color || sway != oldDelegate.sway;
-}
-
-/// Compact stop: time, place and a small stamp; tap to open the sheet.
-class _StopRow extends StatelessWidget {
-  const _StopRow({
-    required this.time,
-    required this.place,
-    required this.status,
-    required this.onTap,
-  });
-  final String time;
-  final String place;
-  final String status;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: '$time $place',
-      child: Material(
-        color: OrvikColors.surface.withValues(alpha: 0.82),
-        borderRadius: BorderRadius.circular(8),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(8),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 56),
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: OrvikColors.fieldLine),
-            ),
-            child: Row(
-              children: [
-                Text(
-                  time,
-                  style: tabular.copyWith(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: OrvikColors.inkSoft,
-                  ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Text(
-                    place,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: OrvikColors.ink,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                StatusStamp(status: status, small: true, animate: false),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// The open stop: light job-sheet paper over the olive, status stamp
-/// settling on the corner, checklist, proof tags and the offline strip.
-class _StopSheet extends StatelessWidget {
-  const _StopSheet({
-    super.key,
-    required this.time,
-    required this.place,
-    required this.service,
-    required this.status,
-    required this.showOfflineProof,
-    required this.offline,
-    required this.reduced,
-    this.onToggleOffline,
-  });
-  final String time;
-  final String place;
-  final String service;
-  final String status;
-  final bool showOfflineProof;
-  final bool offline;
-  final bool reduced;
-  final VoidCallback? onToggleOffline;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
+    final wide = MediaQuery.sizeOf(context).width >= 900;
     final checks = [l10n.demoCheck1, l10n.demoCheck2, l10n.demoCheck3];
-    final tags = [
-      (Icons.photo_camera_outlined, l10n.demoPhotoTag),
-      (Icons.draw_outlined, l10n.demoSignedTag),
-      (Icons.build_outlined, l10n.demoPartsTag),
-      (Icons.payments_outlined, l10n.demoChargeTag),
-    ];
-    // Stacked header on narrow sheets (mobile 390): the stamp settles
-    // under the title; wide sheets keep it on the corner. Screen width
-    // instead of LayoutBuilder: the sheet lives inside an IntrinsicHeight,
-    // which does not support intrinsic dimensions.
-    final narrow = MediaQuery.sizeOf(context).width < 480;
-    final header = narrow
-        ? Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    time,
-                    style: tabular.copyWith(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: OrvikColors.action,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  const Icon(
-                    Icons.place_outlined,
-                    size: 14,
-                    color: OrvikColors.inkSoft,
-                  ),
-                  const SizedBox(width: 4),
-                  Expanded(
-                    child: Text(
-                      place,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: OrvikColors.inkSoft,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              Text(
-                service,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: OrvikColors.ink,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Align(
-                alignment: Alignment.centerRight,
-                child: StatusStamp(status: status),
-              ),
-            ],
-          )
-        : Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          time,
-                          style: tabular.copyWith(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: OrvikColors.action,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        const Icon(
-                          Icons.place_outlined,
-                          size: 14,
-                          color: OrvikColors.inkSoft,
-                        ),
-                        const SizedBox(width: 4),
-                        Flexible(
-                          child: Text(
-                            place,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              color: OrvikColors.inkSoft,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      service,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: OrvikColors.ink,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 10),
-              StatusStamp(status: status),
-            ],
-          );
-    return Material(
-      color: OrvikColors.surface,
-      borderRadius: BorderRadius.circular(8),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: OrvikColors.lineStrong, width: 1.25),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            header,
-            const SizedBox(height: 12),
-            ...checks.map(
-              (check) => Padding(
-                padding: const EdgeInsets.only(bottom: 6),
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.check_box_outlined,
-                      size: 18,
-                      color: OrvikColors.action,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        check,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          color: OrvikColors.ink,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: tags
-                  .map(
-                    (tag) => Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: OrvikColors.surfaceAlt,
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(color: OrvikColors.line),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(tag.$1, size: 14, color: OrvikColors.inkSoft),
-                          const SizedBox(width: 6),
-                          Flexible(
-                            child: Text(
-                              tag.$2,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              softWrap: false,
-                              style: const TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: OrvikColors.inkSoft,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  )
-                  .toList(),
-            ),
-            if (showOfflineProof) ...[
-              const SizedBox(height: 12),
-              _OfflineStrip(
-                offline: offline,
-                reduced: reduced,
-                onToggle: onToggleOffline,
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Offline proof on the sheet: saved on device, then synced — short
-/// labels, reversible, swap is direct under reduced motion.
-class _OfflineStrip extends StatelessWidget {
-  const _OfflineStrip({
-    required this.offline,
-    required this.reduced,
-    this.onToggle,
-  });
-  final bool offline;
-  final bool reduced;
-  final VoidCallback? onToggle;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final label = Row(
-      children: [
-        Icon(
-          offline ? Icons.cloud_off_outlined : Icons.sync_outlined,
-          size: 16,
-          color: offline ? OrvikColors.warn : OrvikColors.ok,
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Text(
-            offline ? l10n.offlineProofLabel : l10n.syncedProofLabel,
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: OrvikColors.ink,
-            ),
-          ),
-        ),
-      ],
-    );
-    final toggle = TextButton(
-      onPressed: onToggle,
-      style: TextButton.styleFrom(
-        foregroundColor: OrvikColors.action,
-        minimumSize: const Size(0, 40),
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-      ),
-      child: Text(
-        offline ? l10n.simulateSignal : l10n.simulateOffline,
-        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
-      ),
-    );
-    final child = Container(
-      padding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
+    final status = switch (step) {
+      0 => 'agendada',
+      1 || 2 => 'a_caminho',
+      >= 3 && <= 5 => step == 5 ? 'concluida' : 'em_execucao',
+      _ => 'concluida',
+    };
+    final nextLabel = step < steps.length
+        ? steps[step]
+        : steps.last;
+    return Container(
       decoration: BoxDecoration(
-        color: OrvikColors.surfaceAlt,
+        color: OrvikColors.bandDeep,
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: offline ? OrvikColors.warn : OrvikColors.ok),
+        border: Border.all(color: OrvikColors.bandLine),
       ),
-      // Stacked on narrow screens so the action keeps a 44px target.
-      child: MediaQuery.sizeOf(context).width < 480
-          ? Column(
+      padding: EdgeInsets.all(wide ? 20 : 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Faixa de progresso do dia: 4 paradas, a segunda é a prova.
+          Row(children: [
+            for (final (i, _) in [0, 1, 2, 3].indexed) ...[
+              if (i > 0)
+                Expanded(
+                  child: Container(
+                    height: 2,
+                    color: i == 1 && step >= 5
+                        ? OrvikColors.ok
+                        : OrvikColors.bandLine,
+                  ),
+                ),
+              Container(
+                width: 22,
+                height: 22,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: i == 0 || (i == 1 && step >= 5)
+                      ? OrvikColors.ok.withValues(alpha: 0.25)
+                      : i == 1
+                          ? OrvikColors.action
+                          : Colors.transparent,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: i == 1
+                        ? OrvikColors.action
+                        : OrvikColors.bandLine,
+                  ),
+                ),
+                child: Text('${i + 1}',
+                    style: tabular.copyWith(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: i == 1 && step < 5
+                          ? Colors.white
+                          : OrvikColors.onBandSoft,
+                    )),
+              ),
+            ],
+            const SizedBox(width: 10),
+            Flexible(
+              child: Text(
+                l10n.proofDayBar,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                    fontSize: 12, color: OrvikColors.onBandSoft),
+              ),
+            ),
+          ]),
+          const SizedBox(height: 14),
+          // A ficha da prova sobre o carvao.
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: OrvikColors.surface,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: OrvikColors.lineStrong),
+            ),
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                label,
-                Align(alignment: Alignment.centerLeft, child: toggle),
-              ],
-            )
-          : Row(children: [label, toggle]),
-    );
-    if (reduced) return child;
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 260),
-      transitionBuilder: (child, animation) => FadeTransition(
-        opacity: animation,
-        child: SlideTransition(
-          position: Tween(
-            begin: const Offset(0, 0.06),
-            end: Offset.zero,
-          ).animate(animation),
-          child: child,
-        ),
+                Row(children: [
+                  Flexible(
+                    child: Text('09:00 · OS-0000',
+                        overflow: TextOverflow.ellipsis,
+                        style: tabular.copyWith(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: OrvikColors.inkSoft,
+                        )),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      l10n.demoStop2Service,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 14, fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                  StatusChip(status: status, small: true),
+                ]),
+                const SizedBox(height: 12),
+                ...checks.indexed.map((entry) {
+                  final (i, check) = entry;
+                  final done = step >= 2 || (step >= 1 && i == 0);
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Row(children: [
+                      AnimatedContainer(
+                        duration: reducedMotion(context)
+                            ? Duration.zero
+                            : const Duration(milliseconds: 160),
+                        width: 18,
+                        height: 18,
+                        decoration: BoxDecoration(
+                          color: done
+                              ? OrvikColors.action
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(3),
+                          border: Border.all(
+                            color: done
+                                ? OrvikColors.action
+                                : OrvikColors.lineStrong,
+                            width: 1.4,
+                          ),
+                        ),
+                        child: done
+                            ? const Icon(Icons.check,
+                                size: 13, color: Colors.white)
+                            : null,
+                      ),
+                      const SizedBox(width: 9),
+                      Expanded(
+                        child: Text(check,
+                            style: TextStyle(
+                                fontSize: 13,
+                                color: done
+                                    ? OrvikColors.inkSoft
+                                    : OrvikColors.ink)),
+                      ),
+                    ]),
+                  );
+                }),
+                const SizedBox(height: 6),
+                Wrap(spacing: 8, runSpacing: 8, children: [
+                  if (step >= 3) _ProofTag(icon: Icons.photo_camera_outlined, label: l10n.demoPhotoTag),
+                  if (step >= 3) _ProofTag(icon: Icons.draw_outlined, label: l10n.demoSignedTag),
+                  if (step >= 4) _ProofTag(icon: Icons.inventory_2_outlined, label: l10n.demoPartsTag),
+                  if (step >= 6) _ProofTag(icon: Icons.payments_outlined, label: l10n.demoChargeTag),
+                ]),
+                if (step >= 4) ...[
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10, vertical: 7),
+                    decoration: BoxDecoration(
+                      color: (step >= 5 ? OrvikColors.ok : OrvikColors.warn)
+                          .withValues(alpha: 0.10),
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(
+                        color: step >= 5 ? OrvikColors.ok : OrvikColors.warn,
+                      ),
+                    ),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(
+                        step >= 5 ? Icons.sync : Icons.cloud_off_outlined,
+                        size: 15,
+                        color: step >= 5 ? OrvikColors.ok : OrvikColors.warn,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          step >= 5
+                              ? l10n.syncedProofLabel
+                              : l10n.offlineProofLabel,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            color: step >= 5
+                                ? OrvikColors.ok
+                                : OrvikColors.warn,
+                          ),
+                        ),
+                      ),
+                      if (step == 4)
+                        Text('1',
+                            style: tabular.copyWith(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                              color: OrvikColors.warn,
+                            )),
+                    ]),
+                  ),
+                ],
+                if (step >= 7) ...[
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10, vertical: 7),
+                    decoration: BoxDecoration(
+                      color: OrvikColors.surfaceAlt,
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(color: OrvikColors.line),
+                    ),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      const Icon(Icons.receipt_long_outlined,
+                          size: 15, color: OrvikColors.ok),
+                      const SizedBox(width: 8),
+                      Text('REC-ORVK-0000',
+                          style: tabular.copyWith(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                          )),
+                      const SizedBox(width: 8),
+                      Text(l10n.proofReceiptPaid,
+                          style: const TextStyle(
+                              fontSize: 12.5, color: OrvikColors.inkSoft)),
+                    ]),
+                  ),
+                ],
+              ]),
+          ),
+          const SizedBox(height: 16),
+          Wrap(spacing: 12, runSpacing: 10, crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+            if (onAdvance != null)
+              OrvikButton(
+                label: nextLabel,
+                icon: Icons.arrow_forward,
+                onDark: true,
+                large: true,
+                onPressed: onAdvance,
+              ),
+            if (onRestart != null)
+              OrvikButton(
+                label: l10n.proofRestart,
+                filled: false,
+                onDark: true,
+                onPressed: onRestart,
+              ),
+            if (step >= _ProofSectionState._last)
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                const Icon(Icons.check_circle_outline,
+                    size: 16, color: OrvikColors.ok),
+                const SizedBox(width: 8),
+                Text(l10n.proofDone,
+                    style: const TextStyle(
+                        fontSize: 13, color: OrvikColors.onBandSoft)),
+              ]),
+          ]),
+        ],
       ),
-      child: KeyedSubtree(key: ValueKey(offline), child: child),
     );
   }
 }
 
-/// Deep structural band closing the page: the primary CTA again, no new
-/// claims.
+class _ProofTag extends StatelessWidget {
+  const _ProofTag({required this.icon, required this.label});
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: OrvikColors.surfaceAlt,
+        borderRadius: BorderRadius.circular(4),
+        border: Border.all(color: OrvikColors.line),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, size: 13, color: OrvikColors.inkSoft),
+        const SizedBox(width: 6),
+        Text(label,
+            style: const TextStyle(fontSize: 12, color: OrvikColors.inkSoft)),
+      ]),
+    );
+  }
+}
+
+/// Fecho: marca + CTA primario, sem novas promessas.
 class _ClosingBand extends StatelessWidget {
   const _ClosingBand({required this.state});
   final AppState state;
@@ -916,7 +660,10 @@ class _ClosingBand extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final wide = MediaQuery.sizeOf(context).width >= 900;
     return Container(
-      color: OrvikColors.fieldDeep,
+      decoration: const BoxDecoration(
+        color: OrvikColors.bandDeep,
+        border: Border(top: BorderSide(color: OrvikColors.bandLine)),
+      ),
       child: SafeArea(
         top: false,
         child: Center(
@@ -924,10 +671,7 @@ class _ClosingBand extends StatelessWidget {
             constraints: const BoxConstraints(maxWidth: 1120),
             child: Padding(
               padding: EdgeInsets.fromLTRB(
-                wide ? 48 : 22,
-                36,
-                wide ? 48 : 22,
-                28,
+                wide ? 48 : 22, 36, wide ? 48 : 22, 28,
               ),
               child: Column(
                 children: [

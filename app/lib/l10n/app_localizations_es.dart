@@ -16,14 +16,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tagline => 'Órdenes de servicio de campo que funcionan sin señal';
 
   @override
-  String get landingTitle => 'Día en la calle, en una sola ficha';
-
-  @override
-  String get landingBody =>
-      'Ruta, ficha de cada trabajo, lista de verificación, fotos de antes y después, firma y cobro — incluso sin internet. Cuando vuelve la señal, sincronización de todo.';
-
-  @override
-  String get landingRoute => 'Ruta de hoy';
+  String get landingTitle =>
+      'El día completo en un tablero, del despacho al recibo';
 
   @override
   String get startNow => 'Armar la ruta del día';
@@ -411,33 +405,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get landingSupport =>
-      'Ruta numerada, ficha completa y cobro — incluso sin señal.';
-
-  @override
-  String get howOfflineWorks => 'Cómo funciona sin señal';
+      'Ruta del día, ficha de orden con checklist, fotos antes y después, repuestos, firma y cobro Pix — incluso sin señal, con conflicto de versión visible.';
 
   @override
   String get offlineProofLabel => 'Sin señal — guardado en este equipo';
 
   @override
   String get syncedProofLabel => 'Señal de vuelta — sincronizado';
-
-  @override
-  String get simulateSignal => 'Simular regreso de señal';
-
-  @override
-  String get simulateOffline => 'Simular pérdida de señal';
-
-  @override
-  String stopLabel(int number) {
-    return 'Parada $number';
-  }
-
-  @override
-  String get prevStop => 'Parada anterior';
-
-  @override
-  String get nextStop => 'Siguiente parada';
 
   @override
   String get demoStop1Service => 'Mantenimiento preventivo del split del local';
@@ -471,4 +445,103 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get demoPartsTag => 'Filtro de aire split · Capacitor 35uF';
+
+  @override
+  String get resume => 'Reanudar servicio';
+
+  @override
+  String get boardTitle => 'Tablero del día';
+
+  @override
+  String get unassigned => 'Sin técnico';
+
+  @override
+  String get nextVisit => 'Próxima visita';
+
+  @override
+  String get openSheet => 'Abrir ficha completa';
+
+  @override
+  String get reschedule => 'Reprogramar';
+
+  @override
+  String get cancelOrder => 'Cancelar orden';
+
+  @override
+  String get cancelOrderBody =>
+      'La orden sale de la ruta y de la agenda. El registro queda en el historial.';
+
+  @override
+  String get orderCancelled => 'Orden cancelada.';
+
+  @override
+  String get orderRescheduled => 'Horario actualizado.';
+
+  @override
+  String get assignedTo => 'Responsable';
+
+  @override
+  String get conflictPending => 'Conflicto de versión pendiente';
+
+  @override
+  String get inspectorEmpty => 'Seleccionar una orden abre la ficha aquí.';
+
+  @override
+  String get inspectorHide => 'Plegar ficha';
+
+  @override
+  String get technician => 'Técnico';
+
+  @override
+  String get ruleOffline =>
+      'Sin señal el trabajo sigue: ficha, checklist y fotos quedan en el aparato.';
+
+  @override
+  String get ruleConflict =>
+      'Dos versiones divergentes se vuelven un conflicto visible en la ficha, nunca una sobrescritura silenciosa.';
+
+  @override
+  String get ruleSync =>
+      'Cuando vuelve la señal, la fila sincroniza una sola vez, sin duplicar.';
+
+  @override
+  String get photoCaption => 'Técnico instalando una unidad de aire en campo';
+
+  @override
+  String get photoCredit =>
+      'Foto: SuperTech HVAC Services · Flickr · CC BY-SA 2.0';
+
+  @override
+  String get proofTitle => 'Del despacho al recibo sin señal — sigue la prueba';
+
+  @override
+  String get proofStepOpen => 'Abrir ficha';
+
+  @override
+  String get proofStepPhoto => 'Fotos';
+
+  @override
+  String get proofStepOffline => 'Concluir sin señal';
+
+  @override
+  String get proofStepCharge => 'Cobrar';
+
+  @override
+  String get proofRestart => 'Reiniciar';
+
+  @override
+  String get proofDone => 'Prueba completa: ficha, fotos, fila y recibo.';
+
+  @override
+  String get proofDayBar => 'Ruta del día · 4 paradas';
+
+  @override
+  String get proofReceiptPaid => 'Pago total · Pix 3x';
+
+  @override
+  String get nextStepCharge => 'Próximo paso: generar el cobro de la orden.';
+
+  @override
+  String get nextStepSignalBack =>
+      'Próximo paso: sincronizar cuando vuelva la señal.';
 }
