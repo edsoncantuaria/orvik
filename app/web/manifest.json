@@ -1,11 +1,11 @@
 {
-    "name": "orvik",
-    "short_name": "orvik",
+    "name": "Orvik",
+    "short_name": "Orvik",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#1F2328",
-    "theme_color": "#1F2328",
-    "description": "A new Flutter project.",
+    "background_color": "#1E2A32",
+    "theme_color": "#1E2A32",
+    "description": "Ordens de servico de campo offline-first para tecnicos e gestores.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

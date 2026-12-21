@@ -13,3 +13,7 @@ app/.flutter-plugins-dependencies
 app/android/local.properties
 app/ios/Pods/
 .DS_Store
+capturas-antes/
+capturas-depois/
+test-results/
+e2e/capturas-antes.mjs
