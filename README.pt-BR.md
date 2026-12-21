@@ -135,12 +135,6 @@ obrigatório:
 
 ## Créditos
 
-- Foto da landing (`app/assets/photos/tecnico-campo.jpg`): *"HVAC
-  Technician installing air handler"* por **SuperTech HVAC Services**
-  ([Flickr](https://www.flickr.com/photos/192720500@N06/51311243908/)),
-  licenciada sob
-  [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/),
-  embutida localmente sem CDN.
 - Fonte **Heebo**: SIL Open Font License 1.1 (`app/assets/fonts/OFL.txt`).
 - Bandeiras de idioma: `flag-icons` (`app/assets/flags/LICENSE-flag-icons.txt`).
 

@@ -30,7 +30,6 @@ flutter:
   assets:
     - assets/fonts/OFL.txt
     - assets/flags/
-    - assets/photos/
   fonts:
     - family: Heebo
       fonts:

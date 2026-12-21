@@ -133,12 +133,6 @@ webhooks for real cross-product flows without forced coupling:
 
 ## Credits
 
-- Landing photo (`app/assets/photos/tecnico-campo.jpg`): *"HVAC
-  Technician installing air handler"* by **SuperTech HVAC Services**
-  ([Flickr](https://www.flickr.com/photos/192720500@N06/51311243908/)),
-  licensed under
-  [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/),
-  bundled locally with no CDN.
 - **Heebo** font: SIL Open Font License 1.1 (`app/assets/fonts/OFL.txt`).
 - Language flags: `flag-icons` (`app/assets/flags/LICENSE-flag-icons.txt`).
 
