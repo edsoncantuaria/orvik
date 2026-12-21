@@ -570,7 +570,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get chargeCancelledNote => 'Cancelada, valor pago mantido';
 
   @override
-  String get conflictKeepMine => 'Reenviar minha edição';
+  String get conflictKeepMine => 'Reenviar a edição do aparelho';
 
   @override
   String get conflictKeepServer => 'Manter versão do servidor';
@@ -1144,7 +1144,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get chargeCancelledNote => 'Cancelada, valor pago mantido';
 
   @override
-  String get conflictKeepMine => 'Reenviar minha edição';
+  String get conflictKeepMine => 'Reenviar a edição do aparelho';
 
   @override
   String get conflictKeepServer => 'Manter versão do servidor';

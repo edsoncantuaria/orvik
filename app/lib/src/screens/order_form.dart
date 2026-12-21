@@ -4,6 +4,7 @@ import '../../l10n/app_localizations.dart';
 import '../models.dart';
 import '../store.dart';
 import '../theme.dart';
+import '../time_picker.dart';
 import '../widgets.dart';
 
 /// New job sheet form, shared by route and board. Technician and
@@ -12,7 +13,7 @@ Future<void> showNewOrder(BuildContext context, AppState state) async {
   final l10n = AppLocalizations.of(context);
   final title = TextEditingController();
   final description = TextEditingController();
-  final time = TextEditingController(text: '08:00');
+  var time = '08:00';
   Client? client = state.clients.firstOrNull;
   Equipment? equipment;
   User? technician;
@@ -90,7 +91,14 @@ Future<void> showNewOrder(BuildContext context, AppState state) async {
                   },
                 )),
                 const SizedBox(width: 14),
-                Expanded(child: OrvikField(label: l10n.scheduledTime, controller: time)),
+                Expanded(child: PickerRow(
+                  label: l10n.scheduledTime,
+                  value: time,
+                  onTap: () async {
+                    final picked = await pickTime(ctx, time);
+                    if (picked != null) setState(() => time = picked);
+                  },
+                )),
               ]),
               PickerRow(
                 label: l10n.priority, value: priority,
@@ -131,7 +139,7 @@ Future<void> showNewOrder(BuildContext context, AppState state) async {
                             'title': title.text, 'clientId': client!.id,
                             'description': description.text, 'priority': priority,
                             'scheduledDate': date.toIso8601String().substring(0, 10),
-                            'scheduledTime': time.text,
+                            'scheduledTime': time,
                             'routeOrder': state.route.length + 1,
                             'checklist': [l10n.photosBefore, l10n.photosAfter],
                             if (equipment != null) 'equipmentId': equipment!.id,

@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import {
-  createSession, rateLimited, readBody, requireGestor, requireUser, saveImage, str,
+  cookieSecure, createSession, rateLimited, readBody, requireGestor, requireUser, saveImage, sessionToken, str,
   SESSION_COOKIE, type AppDeps, type Env, type UserRow,
 } from './ctx.js';
 import { all, newId, nowIso, one, run } from './db.js';
@@ -25,7 +25,7 @@ export function authRoutes(deps: AppDeps): Hono<Env> {
     const token = newToken();
     createSession(db, user.id, token);
     c.header('Set-Cookie',
-      `${SESSION_COOKIE}=${token}; HttpOnly; Path=/; Max-Age=${30 * 86400}; SameSite=Lax`);
+      `${SESSION_COOKIE}=${token}; HttpOnly; Path=/; Max-Age=${30 * 86400}; SameSite=Lax${cookieSecure(deps)}`);
     const company = one<CompanyRow>(db, 'SELECT * FROM companies WHERE id = ?', user.company_id);
     return c.json({ token, user: publicUser(user), company: company ? publicCompany(company) : null });
   };
@@ -62,9 +62,9 @@ export function authRoutes(deps: AppDeps): Hono<Env> {
   });
 
   app.post('/auth/logout', requireUser(deps), async (c) => {
-    const auth = c.req.header('authorization') ?? '';
-    if (auth.startsWith('Bearer ')) run(db, 'DELETE FROM sessions WHERE token_hash = ?', sha256(auth.slice(7)));
-    c.header('Set-Cookie', `${SESSION_COOKIE}=; HttpOnly; Path=/; Max-Age=0; SameSite=Lax`);
+    const token = sessionToken(c);
+    if (token) run(db, 'DELETE FROM sessions WHERE token_hash = ?', sha256(token));
+    c.header('Set-Cookie', `${SESSION_COOKIE}=; HttpOnly; Path=/; Max-Age=0; SameSite=Lax${cookieSecure(deps)}`);
     return c.json({ ok: true });
   });
 

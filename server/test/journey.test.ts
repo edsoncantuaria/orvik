@@ -318,4 +318,59 @@ describe('jornada completa com dado criado no fluxo', () => {
     const done = (await call(token, 'GET', `/work-orders/${os.id}`)).data.order;
     expect(done.checklist[0].done).toBeTruthy();
   });
+
+  it('links publicos do e-mail abrem de verdade: orcamento e redefinicao de senha', async () => {
+    const { app, call, signUp } = boot();
+    const token = await signUp('Empresa F', 'f@exemplo.com');
+    const client = (await call(token, 'POST', '/clients', { name: 'Cliente <F>' })).data.client;
+    const quote = (await call(token, 'POST', '/quotes', {
+      title: 'Placa <b>x</b>', clientId: client.id, items: [{ label: 'Placa', quantity: 2, unitPriceCents: 10000 }],
+    })).data;
+    const path = new URL(quote.approvalUrl).pathname;
+    const page = await app.request(path, { headers: { 'accept-language': 'pt-BR' } });
+    expect(page.status).toBe(200);
+    expect(page.headers.get('content-type')).toContain('text/html');
+    expect(page.headers.get('content-security-policy')).toContain("default-src 'none'");
+    const body = await page.text();
+    expect(body).toContain('Aprovar orçamento');
+    expect(body).toContain('R$');
+    expect(body).not.toContain('<b>x</b>'); // escapado no HTML e no JSON do script
+    expect(body).not.toMatch(/\b(alert|confirm|prompt)\(/);
+    const en = await (await app.request(`${path}?lang=en`)).text();
+    expect(en).toContain('Approve quote');
+    // adulterado: pagina de link invalido
+    const bad = await app.request(`${path}x`);
+    expect(bad.status).toBe(404);
+    expect(await bad.text()).toContain('Link inválido');
+    // depois de decidido a pagina mostra o resultado e nao oferece decidir de novo
+    await call(null, 'POST', `/public/quotes/${quote.approvalToken}/decide`, { approve: true, name: 'X' });
+    const decided = await (await app.request(path)).text();
+    expect(decided).toContain('Orçamento aprovado');
+    expect(decided).not.toContain('id="a"');
+    expect((await call(null, 'POST', `/public/quotes/${quote.approvalToken}/decide`, { approve: false })).status).toBe(409);
+
+    const reset = await app.request('/redefinir?token=abc123&lang=es');
+    expect(reset.status).toBe(200);
+    expect(await reset.text()).toContain('Guardar contraseña');
+  });
+
+  it('logout por cookie encerra a sessao e cookie Secure so com https', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'orvik-cookie-'));
+    const config = loadConfig({ ...process.env, DB_PATH: ':memory:', UPLOAD_DIR: dir, APP_SECRET: 's',
+      PUBLIC_BASE_URL: 'https://orvik.exemplo.com', CORS_ORIGINS: 'https://orvik.exemplo.com' });
+    const app = createApp({ db: openDb(':memory:'), config, mailer: { configured: false, async send() { /* */ } } });
+    const res = await app.request('/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ companyName: 'G', name: 'G', email: 'g@exemplo.com', password: 'senha-forte-1' }) });
+    const cookie = res.headers.get('set-cookie') as string;
+    expect(cookie).toContain('Secure');
+    expect(cookie).toContain('HttpOnly');
+    const pair = cookie.split(';')[0] as string;
+    expect((await app.request('/api/me', { headers: { cookie: pair } })).status).toBe(200);
+    await app.request('/api/auth/logout', { method: 'POST', headers: { cookie: pair } });
+    expect((await app.request('/api/me', { headers: { cookie: pair } })).status).toBe(401);
+    const cors = await app.request('/api/health', { headers: { origin: 'https://evil.exemplo.com' } });
+    expect(cors.headers.get('access-control-allow-origin')).toBeNull();
+    const ok = await app.request('/api/health', { headers: { origin: 'https://orvik.exemplo.com' } });
+    expect(ok.headers.get('access-control-allow-origin')).toBe('https://orvik.exemplo.com');
+  });
 });

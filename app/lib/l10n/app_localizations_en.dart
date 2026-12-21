@@ -569,7 +569,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chargeCancelledNote => 'Cancelled, paid amount kept';
 
   @override
-  String get conflictKeepMine => 'Resend my edit';
+  String get conflictKeepMine => 'Resend the device edit';
 
   @override
   String get conflictKeepServer => 'Keep server version';

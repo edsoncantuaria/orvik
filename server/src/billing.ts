@@ -25,6 +25,16 @@ function applyPayment(db: Db, chargeId: string, amountCents: number, method: str
   return { receiptCode, paidCents: paid, status };
 }
 
+/** Quote behind a signed approval link (null when forged, expired or unknown). */
+export function findPublicQuote(db: Db, secret: string, token: string): Row | null {
+  const data = readPublicToken<{ quoteId: string; exp: number }>(secret, token);
+  if (!data || data.exp < Date.now()) return null;
+  const quote = one<Row>(db, `SELECT q.*, c.name AS client_name, co.name AS company_name,
+    co.logo_path AS company_logo FROM quotes q JOIN clients c ON c.id = q.client_id
+    JOIN companies co ON co.id = q.company_id WHERE q.id = ?`, data.quoteId);
+  return quote ?? null;
+}
+
 /** Webhook settlement: ignores cancelled charges and replays of the same provider reference. */
 function settleFromProvider(db: Db, chargeId: string, amountCents: number | null, method: string,
   providerRef: string | null): void {
@@ -74,14 +84,7 @@ export function billingRoutes(deps: AppDeps): Hono<Env> {
     }, 201);
   });
 
-  const publicQuote = (token: string): Row | null => {
-    const data = readPublicToken<{ quoteId: string; exp: number }>(config.appSecret, token);
-    if (!data || data.exp < Date.now()) return null;
-    const quote = one<Row>(db, `SELECT q.*, c.name AS client_name, co.name AS company_name,
-      co.logo_path AS company_logo FROM quotes q JOIN clients c ON c.id = q.client_id
-      JOIN companies co ON co.id = q.company_id WHERE q.id = ?`, data.quoteId);
-    return quote ?? null;
-  };
+  const publicQuote = (token: string): Row | null => findPublicQuote(db, config.appSecret, token);
   app.get('/public/quotes/:token', (c) => {
     const quote = publicQuote((c.req.param('token') as string));
     if (!quote) return c.json({ error: 'link_invalido' }, 404);

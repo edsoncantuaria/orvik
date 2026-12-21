@@ -1190,7 +1190,7 @@ abstract class AppLocalizations {
   /// No description provided for @conflictKeepMine.
   ///
   /// In en, this message translates to:
-  /// **'Resend my edit'**
+  /// **'Resend the device edit'**
   String get conflictKeepMine;
 
   /// No description provided for @conflictKeepServer.

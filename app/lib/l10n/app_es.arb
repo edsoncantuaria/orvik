@@ -198,7 +198,7 @@
   "cancelChargeBody": "El saldo deja de ser exigible. Los pagos ya recibidos y sus recibos se conservan.",
   "chargeCancelledToast": "Cobro cancelado. Recibos conservados.",
   "chargeCancelledNote": "Cancelado, valor pagado conservado",
-  "conflictKeepMine": "Reenviar mi edición",
+  "conflictKeepMine": "Reenviar la edición del dispositivo",
   "conflictKeepServer": "Mantener versión del servidor",
   "conflictResolvedToast": "Conflicto resuelto."
 }

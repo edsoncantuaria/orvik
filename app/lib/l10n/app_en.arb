@@ -198,7 +198,7 @@
   "cancelChargeBody": "The balance stops being due. Payments already received and their receipts are kept.",
   "chargeCancelledToast": "Charge cancelled. Receipts kept.",
   "chargeCancelledNote": "Cancelled, paid amount kept",
-  "conflictKeepMine": "Resend my edit",
+  "conflictKeepMine": "Resend the device edit",
   "conflictKeepServer": "Keep server version",
   "conflictResolvedToast": "Conflict resolved."
 }

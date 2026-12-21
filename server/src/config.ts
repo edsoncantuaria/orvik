@@ -4,6 +4,7 @@ export interface Config {
   uploadDir: string;
   appSecret: string;
   publicBaseUrl: string;
+  corsOrigins: string[];
   mapLinkTemplate: string;
   smtp: { host: string; port: number; user: string; pass: string; from: string } | null;
   mercadoPagoToken: string;
@@ -24,6 +25,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     uploadDir: env.UPLOAD_DIR ?? 'data/uploads',
     appSecret: env.APP_SECRET ?? 'dev-only-change-me',
     publicBaseUrl: (env.PUBLIC_BASE_URL ?? 'http://localhost:8787').replace(/\/$/, ''),
+    corsOrigins: (env.CORS_ORIGINS ?? '').split(',').map((o) => o.trim()).filter(Boolean),
     mapLinkTemplate:
       env.MAP_LINK_TEMPLATE ?? 'https://www.google.com/maps/dir/?api=1&destination={address}',
     smtp: smtpHost

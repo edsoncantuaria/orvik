@@ -25,6 +25,18 @@ export type Ctx = Context<Env>;
 export const SESSION_COOKIE = 'orvik_session';
 export const SESSION_DAYS = 30;
 
+/** `; Secure` quando a URL publica e https (cookie nunca viaja em http em producao). */
+export const cookieSecure = (deps: AppDeps): string =>
+  deps.config.publicBaseUrl.startsWith('https://') ? '; Secure' : '';
+
+export function sessionToken(c: Ctx): string | null {
+  const auth = c.req.header('authorization') ?? '';
+  if (auth.startsWith('Bearer ')) return auth.slice(7);
+  const cookie = (c.req.header('cookie') ?? '').split(';').map((p) => p.trim())
+    .find((p) => p.startsWith(`${SESSION_COOKIE}=`));
+  return cookie ? cookie.slice(SESSION_COOKIE.length + 1) : null;
+}
+
 export function createSession(db: Db, userId: string, token: string): void {
   const expires = new Date(Date.now() + SESSION_DAYS * 86400_000).toISOString();
   run(db, 'INSERT INTO sessions (token_hash, user_id, expires_at, created_at) VALUES (?,?,?,?)',

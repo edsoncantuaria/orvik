@@ -198,7 +198,7 @@
   "cancelChargeBody": "O saldo deixa de ser devido. Pagamentos já recebidos e seus recibos continuam registrados.",
   "chargeCancelledToast": "Cobrança cancelada. Recibos mantidos.",
   "chargeCancelledNote": "Cancelada, valor pago mantido",
-  "conflictKeepMine": "Reenviar minha edição",
+  "conflictKeepMine": "Reenviar a edição do aparelho",
   "conflictKeepServer": "Manter versão do servidor",
   "conflictResolvedToast": "Conflito resolvido."
 }

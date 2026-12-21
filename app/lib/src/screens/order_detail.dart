@@ -5,6 +5,7 @@ import '../../l10n/app_localizations.dart';
 import '../models.dart';
 import '../store.dart';
 import '../theme.dart';
+import '../time_picker.dart';
 import '../widgets.dart';
 import 'signature.dart';
 
@@ -95,7 +96,7 @@ class _OrderDetailBodyState extends State<OrderDetailBody> {
   Future<void> _reschedule() async {
     final l10n = AppLocalizations.of(context);
     var date = DateTime.tryParse(_order.scheduledDate) ?? DateTime.now();
-    final time = TextEditingController(text: _order.scheduledTime);
+    var time = _order.scheduledTime;
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -122,14 +123,20 @@ class _OrderDetailBodyState extends State<OrderDetailBody> {
                   if (picked != null) setState(() => date = picked);
                 },
               ),
-              OrvikField(label: l10n.scheduledTime, controller: time,
-                  keyboardType: TextInputType.datetime),
+              PickerRow(
+                label: l10n.scheduledTime,
+                value: time,
+                onTap: () async {
+                  final picked = await pickTime(ctx, time);
+                  if (picked != null) setState(() => time = picked);
+                },
+              ),
               SizedBox(width: double.infinity, child: OrvikButton(
                 label: l10n.save, icon: Icons.event_outlined,
                 onPressed: () async {
                   final online = await widget.state.updateOrder(_order, {
                     'scheduledDate': date.toIso8601String().substring(0, 10),
-                    'scheduledTime': time.text,
+                    'scheduledTime': time,
                   });
                   if (!ctx.mounted) return;
                   Navigator.pop(ctx);

@@ -571,7 +571,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chargeCancelledNote => 'Cancelado, valor pagado conservado';
 
   @override
-  String get conflictKeepMine => 'Reenviar mi edición';
+  String get conflictKeepMine => 'Reenviar la edición del dispositivo';
 
   @override
   String get conflictKeepServer => 'Mantener versión del servidor';
