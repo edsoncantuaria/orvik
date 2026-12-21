@@ -3,13 +3,15 @@
 - **Name**: Orvik — coined, short, works in PT/EN/ES. Checked against the
   portfolio identity table and existing repositories; no collision there.
   Domain registration is a separate, paid step and was not done.
-- **Identity**: deep olive field (hue ~109) on the landing and the wide
-  rail, dense neutral app with olive/lime as contained accent, Barlow as
-  the single family (self-hosted, OFL). Form: job sheet with a rotated
-  status stamp and the day route as a numbered line of stops. Navigation:
-  standard bottom bar on the phone, rail on wide web. Anti-patterns: hero
-  in two columns, identical card grid, default sidebar, pastel field,
-  cloned semantic trio (states carry icon + label, never color alone).
+- **Identity**: dispatch board ("quadro de despacho") — deep charcoal-blue
+  structural band (`#1E2A32`) on the top bar and landing, cold work paper
+  (`#EEF1F2`/`#F7F9FA`), ink `#17242B`, contained safety orange (`#C75109`)
+  reserved for primary actions and next stop, Heebo self-hosted (OFL, weight
+  cap 600, radius cap 6, no decorative shadow). Form: day board in columns by
+  technician with collapsible lateral job-sheet inspector on wide screens,
+  ordered route list with primary state action on mobile, flat status chips
+  with icon + label (no rotated stamp, no numbered navigation). Navigation:
+  thin top bar on wide web, bottom bar on phone with route first.
 - **State management**: a single `ChangeNotifier` (`AppState`) instead of
   Riverpod/BLoC. The app has one session, one route cache and one offline
   queue; a framework would add ceremony without removing complexity. The

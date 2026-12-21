@@ -3,7 +3,7 @@
 ```text
 Flutter app (Android / web / iOS)
   lib/main.dart            entry, locale, semantics opt-in (?semantics=1)
-  lib/src/theme.dart       olive identity tokens, tabular numbers
+  lib/src/theme.dart       dispatch-board identity tokens, tabular numbers
   lib/src/widgets.dart     own components: button, field, stamp, selector,
                            calendar, photo source, confirm, toast
   lib/src/models.dart      typed mirrors of the API payloads

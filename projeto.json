@@ -1,1 +1,35 @@
-{"anti_padrao":["hero em 2 colunas","grade de cards iguais","sidebar padrão","pastel dominante","trio clonado"],"campo":"oliva profundo matiz 109 na landing e no trilho, app neutro denso com oliva e lima contidos em ação, foco e carimbo","descricao":"Ordens de serviço de campo offline-first para técnicos e gestores: rota do dia, ficha da OS com checklist, fotos, assinatura, peças, orçamento e cobrança.","fontes":["Barlow"],"forma":"ficha de OS com carimbo de status rotacionado e linha da rota do dia com paradas numeradas, raio 6-8 sem pílula","layout":"Forma: ficha de OS com carimbo de status e rota do dia com paradas numeradas, raio 6-8; Navegação: rota do dia como tela principal, barra inferior no celular e trilho no web; Anti-padrão: hero em 2 colunas, grade de cards iguais, sidebar padrão, pastel dominante, trio clonado; Campo: oliva profundo matiz 109 na landing e app neutro denso com oliva/lima contidos; ordens de serviço de campo offline-first em Flutter (Android, web e iOS no CI) com backend Hono e node:sqlite, foto de fachada, equipamento, peça e logo da empresa; animação-assinatura: o carimbo de status assenta na ficha ao mudar o estado, reduced-motion troca direto","navegacao":"rota do dia como tela principal, barra inferior padrão no celular e trilho oliva no web largo","nome":"Orvik","paleta":["#1E4A14 campo-oliva-profundo","#122E0B campo-profundo","#3F6B1A acao-oliva","#B9D96B lima-contido","#E9EBE2 app-fundo","#F8F9F4 superficie","#1B2114 tinta","#4E5942 tinta-secundaria","#3F6B1A ok-oliva","#7A5A08 aviso-ocre-oliva","#A33B12 erro-ferrugem"],"slug":"orvik"}
+{
+  "nome": "Orvik",
+  "slug": "orvik",
+  "descricao": "Ordens de serviço de campo offline-first para técnicos e gestores: quadro de despacho do dia em colunas por técnico, ficha da OS com checklist, fotos antes/depois, peças, assinatura, orçamento por link e cobrança.",
+  "campo": "carvão azulado profundo #1E2A32 na faixa superior e na landing, papel frio #EEF1F2 e superfície #F7F9FA no trabalho, tinta #17242B, laranja de segurança contido #C75109 só na ação primária e no próximo atendimento",
+  "paleta": [
+    "#1E2A32 faixa-carvao",
+    "#17242B tinta-e-carvao-profundo",
+    "#2E3E47 divisoria-carvao",
+    "#EEF1F2 papel-frio",
+    "#F7F9FA superficie-ficha",
+    "#52636D tinta-secundaria",
+    "#D8DFE2 borda-1px",
+    "#C75109 laranja-seguranca-acao",
+    "#E8802F laranja-marca-sobre-carvao",
+    "#1F7A3D ok-concluido-pago",
+    "#9A6A00 aviso-atraso-conflito",
+    "#B3271F erro-cancelado"
+  ],
+  "fontes": [
+    "Heebo"
+  ],
+  "forma": "quadro de despacho em colunas por técnico com blocos de horário e chip plano de estado (ícone + rótulo), raio máx. 6px, bordas 1px sem sombra decorativa e sem carimbo rotacionado",
+  "navegacao": "faixa superior fina carvão sem numeração no web largo com inspetor lateral colapsável da ficha da OS (estado lembrado); barra inferior no celular com a rota primeiro",
+  "movimento": "abertura/colapso do inspetor lateral da OS e prova interativa offline-sync-recibo na landing só em transform/opacity, com MediaQuery.disableAnimations aplicando estado final estático",
+  "layout": "Quadro de despacho do dia em colunas por técnico (web largo) com inspetor lateral colapsável; lista da rota do dia no celular com próximo atendimento em destaque e ação primária por estado; foto real de campo CC BY-SA 2.0 na landing com prova interativa",
+  "anti_padrao": [
+    "pastel dominante",
+    "carimbo decorativo rotacionado",
+    "numeração em itens de navegação",
+    "cards SaaS clarinhos repetidos",
+    "hero gradiente/glassmorphism/blob",
+    "trio semântico clonado sem ícone+rótulo"
+  ]
+}
